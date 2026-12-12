@@ -327,3 +327,63 @@ Generated outputs from future runs may remain local unless deliberately added to
 - `runs/`: committed pilot artifacts
 - `tests/`: unit tests
 
+
+## Final submission: how to reproduce the report
+
+Everything runs from the repository root. Python 3.11 or newer. Ollama is needed only to re-run the model.
+The saved run artifacts in `runs/` are the evidence for the reported numbers. A fresh model run differs slightly (see the repeat-variation table in the report), so compare a rerun with the saved runs against that spread, not for exact equality.
+
+### Versions
+
+| Item | Value |
+|---|---|
+| Model | `qwen2.5-coder:7b`, digest `dae161e27b0e`, Q4_K_M |
+| Ollama | 0.40.14 and 0.40.15 (repeat 1), 0.40.17 (repeat 2), 0.40.22 (repeats 3 and 4) |
+| Python | 3.11.9 |
+| Studied systems | Apache Ivy and Apache Commons Compress at the parent and target commit SHAs stored per task in `data/tasks.jsonl` |
+| Tasks | 23 (13 from Milestone 3, 10 added for the final report) |
+| Repeats | 4 for the 13 original tasks, 2 for the 10 added tasks |
+| Submitted version | tag `final-submission` |
+
+### Install and test
+
+```bash
+python -m pip install -e .
+python -m unittest discover -s tests              # 21 tests, OK
+python -m cia validate-manifest data/tasks.jsonl  # 23 task records
+```
+
+### Regenerate every table, figure and number in the report (no model needed)
+
+```bash
+python scripts/final_analysis.py \
+  --repeat r1=runs/m3_ivy1028,runs/m3_r1,runs/m3_compress \
+  --repeat r2=runs/m4_repeat2 \
+  --repeat r3=runs/final_r3_ivy,runs/final_r3_compress,runs/final_new_r3_ivy,runs/final_new_r3_compress \
+  --repeat r4=runs/final_r4_ivy,runs/final_r4_compress,runs/final_new_r4_ivy,runs/final_new_r4_compress \
+  --out-dir results/final
+```
+
+| Report item | File in `results/final/` |
+|---|---|
+| Rejected runs | `tab_t7.tex` |
+| Task-level F1 by condition | `tab_t2.tex` |
+| Strict versus lenient scoring | `tab_t13.tex` |
+| Paired comparison with C0 | `tab_t3.tex` |
+| First-file rank (MRR) | `tab_t14.tex`, `tab_t15.tex`, `fig_mrr.pdf` |
+| Seed anchoring | `tab_t12.tex` |
+| Cost | `tab_t4.tex`, `fig_tradeoff.pdf` |
+| Changed paths by kind | `tab_t8.tex`, `missed_paths.csv` |
+| Repeat variation and Ollama versions | `tab_t6.tex`, `tab_t17.tex`, `fig_repeat.pdf` |
+| Appendix tables | `tab_t10.tex`, `tab_t11.tex` |
+| Every number quoted in the text | `numbers.tex` |
+| All tables in readable form | `summary.md` |
+
+### Re-run the model (optional)
+
+```bash
+python -m cia run-batch --repository <path to ant-ivy clone> --output-dir runs/<new> --repeats 1 --task-id <id> ...
+python -m cia run-batch --repository <path to commons-compress clone> --output-dir runs/<new> --repeats 1 --task-id <id> ...
+```
+
+No paid service or API key is needed. The optional Groq probe reads `GROQ_API_KEY` from the environment only.
