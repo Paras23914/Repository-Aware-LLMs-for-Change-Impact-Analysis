@@ -387,3 +387,7 @@ python -m cia run-batch --repository <path to commons-compress clone> --output-d
 ```
 
 No paid service or API key is needed. The optional Groq probe reads `GROQ_API_KEY` from the environment only.
+
+### Analysis dependencies
+
+The final analysis (`scripts/final_analysis.py`) was run with Python 3.11.9, numpy 2.4.6, scipy 1.17.1 and matplotlib 3.11.2. Install them with `pip install numpy scipy matplotlib`.
