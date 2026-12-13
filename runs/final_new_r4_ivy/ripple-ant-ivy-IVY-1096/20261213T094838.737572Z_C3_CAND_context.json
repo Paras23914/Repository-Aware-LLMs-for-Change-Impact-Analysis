@@ -1,0 +1,1178 @@
+{
+  "task_id": "ripple-ant-ivy-IVY-1096",
+  "condition": "C3_CAND",
+  "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+  "prompt_file": "20261213T094838.737572Z_C3_CAND_prompt.txt",
+  "prompt_sha256": "119aa1f579dc6009ab53184f0c1028248a01ec11f1e4e9e3a01e0f5eab40bca7",
+  "prompt_char_count": 60070,
+  "items": [
+    {
+      "kind": "issue",
+      "path": null,
+      "reason": "request supplied for analysis",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "b0502693130f90c0de07e4065148b992cdb63f2a3761a3f2c2cae8eb1e48b636",
+      "char_count": 305
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/resolve/ResolveEngine.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/resolve/IvyNode.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/parser/xml/XmlModuleDescriptorParser.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/module/descriptor/ModuleDescriptor.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/parser/xml/XmlModuleDescriptorUpdater.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/resolve/VisitNode.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/cache/DefaultRepositoryCacheManager.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/cache/RepositoryCacheManager.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/settings/XmlSettingsParser.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/Ivy.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/module/id/ModuleRules.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/parser/m2/PomModuleDescriptorBuilder.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/resolver/DependencyResolver.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/resolver/BasicResolver.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/ant/IvyBuildList.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/sort/ModuleInSort.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/IvyContext.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/deliver/DeliverOptions.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/module/descriptor/DefaultDependencyDescriptor.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/module/descriptor/DefaultModuleDescriptor.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/settings/IvySettings.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/module/id/ModuleId.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/parser/xml/XmlModuleDescriptorWriter.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/search/SearchEngine.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/report/XmlReportParser.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/repository/RepositoryManagementEngine.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/Main.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/retrieve/RetrieveEngine.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/report/ConfigurationResolveReport.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/ant/IvyPostResolveTask.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/repository/TransferEvent.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/util/url/URLHandler.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/resolve/IvyNodeEviction.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/conflict/LatestCompatibleConflictManager.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/report/ResolveReport.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/resolve/ResolveOptions.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/publish/PublishEngine.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/resolver/IBiblioResolver.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/resolve/ResolveData.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/version/VersionMatcher.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/resolve/IvyNodeUsage.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/module/descriptor/DependencyDescriptor.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/resolve/ResolvedModuleRevision.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/module/id/ModuleRevisionId.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/resolver/AbstractSshBasedResolver.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/util/url/ApacheURLLister.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/IvyPatternHelper.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/repository/Repository.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/util/extendable/ExtendableItem.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/repository/ssh/Scp.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/repository/ssh/SshCache.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/resolver/SshResolver.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/module/descriptor/Artifact.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/ant/IvyRepositoryReport.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/ant/IvyDeliver.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/util/FileUtil.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/repository/ssh/AbstractSshBasedRepository.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/resolver/AbstractPatternsBasedResolver.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/parser/m2/PomReader.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/repository/Resource.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/parser/m2/PomModuleDescriptorParser.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/ant/IvyCacheFileset.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/event/resolve/EndResolveDependencyEvent.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/lock/LockStrategy.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/deliver/DeliverEngine.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/core/cache/ModuleDescriptorMemoryCache.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/repository/ssh/SshRepository.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/resolver/RepositoryResolver.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/ant/IvyReport.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/parser/AbstractModuleDescriptorParser.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/parser/ModuleDescriptorParser.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/ant/IvyTask.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/plugins/resolver/FileSystemResolver.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/ant/IvyResolve.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "src/java/org/apache/ivy/util/Configurator.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "test/java/org/apache/ivy/core/resolve/ResolveTest.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "test/java/org/apache/ivy/core/publish/PublishEventsTest.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "test/java/org/apache/ivy/TestHelper.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "test/java/org/apache/ivy/plugins/resolver/FileSystemResolverTest.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "test/java/org/apache/ivy/plugins/resolver/ChainResolverTest.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "test/java/org/apache/ivy/core/settings/XmlSettingsParserTest.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "test/java/org/apache/ivy/ant/IvyRetrieveTest.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "test/java/org/apache/ivy/plugins/parser/xml/XmlModuleDescriptorParserTest.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "test/java/org/apache/ivy/plugins/parser/m2/PomModuleDescriptorParserTest.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "test/java/org/apache/ivy/core/sort/SortTest.java",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "CHANGES.txt",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "LICENSE",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "RELEASE_NOTES",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "build.xml",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "build-release.xml",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "README",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "ivy.xml",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "build-for-bin-distrib.xml",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "version.properties",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "build.properties",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "ivysettings-signtask.xml",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "NOTICE",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "doc/settings/triggers.html",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "doc/concept.html",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "candidate_path",
+      "path": "doc/ivyfile/dependency.html",
+      "reason": "candidate selected from the pre-change repository tree (pool sizes: {'production_java': 75, 'test_java': 10, 'non_java': 15})",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": null,
+      "char_count": 0
+    },
+    {
+      "kind": "seed_source",
+      "path": "src/java/org/apache/ivy/core/resolve/ResolveEngine.java",
+      "reason": "lexically ranked from request against parent-revision source",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "5853d542a29316c7a5529464b66632b3031a2ca08105c873730095e1ec308206",
+      "char_count": 8016
+    },
+    {
+      "kind": "retrieved_source",
+      "path": "src/java/org/apache/ivy/core/resolve/IvyNode.java",
+      "reason": "lexically ranked from request against parent-revision source",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "84c7facad8aa4b512089a2e504bf359c4e83319ad99e6b9b65c5d5f2838f6f24",
+      "char_count": 8016
+    },
+    {
+      "kind": "retrieved_source",
+      "path": "src/java/org/apache/ivy/plugins/parser/xml/XmlModuleDescriptorParser.java",
+      "reason": "lexically ranked from request against parent-revision source",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "6050741e475fbcb84ff336c44543814518a22d70ebf7f7e4b4626bcc616525f1",
+      "char_count": 8016
+    },
+    {
+      "kind": "retrieved_source",
+      "path": "src/java/org/apache/ivy/core/module/descriptor/ModuleDescriptor.java",
+      "reason": "lexically ranked from request against parent-revision source",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "f0e08163fe36f37a73821c2ee0570510840f2606b13887e8cf79794ac39ccb84",
+      "char_count": 7968
+    },
+    {
+      "kind": "dependency_signature",
+      "path": "src/java/org/apache/ivy/Ivy.java",
+      "reason": "direct import/type reference to or from a C1 source file",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "94ea005c2d053fd467653208367a4f87dab46cb99ee45348bbf7771fdd129d1d",
+      "char_count": 2516
+    },
+    {
+      "kind": "dependency_signature",
+      "path": "src/java/org/apache/ivy/core/IvyContext.java",
+      "reason": "direct import/type reference to or from a C1 source file",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "ba01bccbea4bb17c9e63d950e16450a26ad646cd7d3fda533da3b4584b1b13a8",
+      "char_count": 2393
+    },
+    {
+      "kind": "dependency_signature",
+      "path": "src/java/org/apache/ivy/core/LogOptions.java",
+      "reason": "direct import/type reference to or from a C1 source file",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "0b829bc8defafc36c133e0b284efc705c27bb6dc617bb36af097b3c05559f284",
+      "char_count": 410
+    },
+    {
+      "kind": "dependency_signature",
+      "path": "src/java/org/apache/ivy/core/cache/ArtifactOrigin.java",
+      "reason": "direct import/type reference to or from a C1 source file",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "52ee444d8de981c6fdcb6bd8461074b05f9f18afd65945ba232549a1ff5b1d01",
+      "char_count": 826
+    },
+    {
+      "kind": "dependency_signature",
+      "path": "src/java/org/apache/ivy/core/cache/ResolutionCacheManager.java",
+      "reason": "direct import/type reference to or from a C1 source file",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "16e8cf62e252234082a6a0b5f4bd0a43b1d64f5c8b4b873b7dceda96184cadad",
+      "char_count": 568
+    },
+    {
+      "kind": "dependency_signature",
+      "path": "src/java/org/apache/ivy/core/check/CheckEngine.java",
+      "reason": "direct import/type reference to or from a C1 source file",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "4f1e8ae45c47043675ee90e0dc619a265b308129e625bb5f593c7c0475834929",
+      "char_count": 1028
+    },
+    {
+      "kind": "dependency_signature",
+      "path": "src/java/org/apache/ivy/core/event/EventManager.java",
+      "reason": "direct import/type reference to or from a C1 source file",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "00e4d0bd611c3bcad2b5f96d1ddf8b94dcc142160f9302a9c29cf28d6f14abee",
+      "char_count": 1055
+    },
+    {
+      "kind": "dependency_signature",
+      "path": "src/java/org/apache/ivy/core/event/download/PrepareDownloadEvent.java",
+      "reason": "direct import/type reference to or from a C1 source file",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "f92e7d1d10b4326cff0643b76e159a40e0ab01120bffcd4f6f4542174938e444",
+      "char_count": 381
+    },
+    {
+      "kind": "dependency_signature",
+      "path": "src/java/org/apache/ivy/core/event/resolve/EndResolveEvent.java",
+      "reason": "direct import/type reference to or from a C1 source file",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "a2d6b6ab3db96ee596d8f54c5811986f96d2c3d37bee58be9ec62f831562b3a4",
+      "char_count": 421
+    },
+    {
+      "kind": "dependency_signature",
+      "path": "src/java/org/apache/ivy/core/event/resolve/StartResolveEvent.java",
+      "reason": "direct import/type reference to or from a C1 source file",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "48f92a4a8285bb34d60911db1d824e3a58cd835b2820330e117be4db178ef93c",
+      "char_count": 280
+    },
+    {
+      "kind": "dependency_signature",
+      "path": "src/java/org/apache/ivy/core/install/InstallEngine.java",
+      "reason": "direct import/type reference to or from a C1 source file",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "bd6c0ee5f742ba11124063ceda7101407d746fffe0dcb94a9417c5f4d5b7bb06",
+      "char_count": 138
+    },
+    {
+      "kind": "relevant_test",
+      "path": "test/java/org/apache/ivy/core/resolve/ResolveEngineTest.java",
+      "reason": "associated by declared type or package/issue terms",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "acf3a922654a19a0fc86f31766012a1a99318fa6426032e4aaf1a166a8f2da9c",
+      "char_count": 3516
+    },
+    {
+      "kind": "relevant_test",
+      "path": "test/java/org/apache/ivy/plugins/parser/xml/XmlModuleDescriptorParserTest.java",
+      "reason": "associated by declared type or package/issue terms",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "e3a8462b399b17e4c64ea98d3767ea059dfe8e8383132ba691ae7d0409b6646c",
+      "char_count": 3516
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "CHANGES.txt",
+      "reason": "co-changed with seed in 31 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "ae732775f33ea745faae62db38eaef314132f96c7dd4ea52bbef03fa84b281f2",
+      "char_count": 65
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/core/resolve/IvyNode.java",
+      "reason": "co-changed with seed in 24 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "3d5ad296c6fdea2345ce225dfeb0f188280d082c0deefda15ea3a349b23b73d1",
+      "char_count": 103
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "test/java/org/apache/ivy/core/resolve/ResolveTest.java",
+      "reason": "co-changed with seed in 23 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "d2ce22ec3207a7221dc45707d6da4309665a2be404bcfa624882ad1c53bb0e10",
+      "char_count": 108
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/core/settings/IvySettings.java",
+      "reason": "co-changed with seed in 16 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "321875f576260abff0f6146e7cc997c8c8819e5f5868009d0489fb968ab1bc8d",
+      "char_count": 108
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/Ivy.java",
+      "reason": "co-changed with seed in 14 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "297df3c2da86c7453378c50ec202d9274f6dc33bb8e428d51132200446459172",
+      "char_count": 86
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/core/retrieve/RetrieveEngine.java",
+      "reason": "co-changed with seed in 13 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "ece0446e768c0cc3f5f25702c1f03b5a2fddcfc09cfe102674bbf0bf005ba823",
+      "char_count": 111
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/plugins/resolver/AbstractResolver.java",
+      "reason": "co-changed with seed in 13 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "36dfc5ceca71a113153bafb0b4c5a5e0356f66e7b1fe3f78377bc57fd9f00dc5",
+      "char_count": 116
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/plugins/resolver/BasicResolver.java",
+      "reason": "co-changed with seed in 13 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "2e332ce20b7eab98cb9cd9567420fc18e7706d3ba599709f13e48fd96cd17416",
+      "char_count": 113
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/ant/IvyResolve.java",
+      "reason": "co-changed with seed in 12 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "adf13bd40e43263112ce611770233a23adf46d842fe2f9f14810d6ac1bf048fb",
+      "char_count": 97
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/core/install/InstallEngine.java",
+      "reason": "co-changed with seed in 12 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "71d0e171dfc4992e03b42d07ca7e8b67376fc981c00c2803a52e475968ff6003",
+      "char_count": 109
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/core/resolve/DownloadOptions.java",
+      "reason": "co-changed with seed in 12 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "0ab44b101d974ad41bba1fb125a230964c0038263adefb3e0d06342b4f0ff657",
+      "char_count": 111
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/core/resolve/ResolveData.java",
+      "reason": "co-changed with seed in 12 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "09d9bedcc56927fefd9b6a6191475a2972b21b1aab34ef33ec58308b239fdf62",
+      "char_count": 107
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/core/report/ResolveReport.java",
+      "reason": "co-changed with seed in 11 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "e688f8b9f839ed9ae27e3fc5b8a17dc84a18da183029ef2e6fc015d55a0a3940",
+      "char_count": 108
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/core/resolve/ResolveOptions.java",
+      "reason": "co-changed with seed in 11 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "cef9f76d11cae54288a544ec8c833bca9878fcd14bc883f3499d876c373c2e1e",
+      "char_count": 110
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/core/resolve/VisitNode.java",
+      "reason": "co-changed with seed in 11 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "b8b1c7d43c745c554e3d871dc36de7ec2d458204bccbc143bd8a4e505e05ffb3",
+      "char_count": 105
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/Ivy14.java",
+      "reason": "co-changed with seed in 10 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "e808c748715a1929d95dbf9cbba0bea3515fd511e2ec51530c2fa833e41082c4",
+      "char_count": 88
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/core/report/ConfigurationResolveReport.java",
+      "reason": "co-changed with seed in 10 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "13bd937afa6e183d3deec2f50ab3aa50757c9471f51fda632b907c4fad4271c2",
+      "char_count": 121
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/core/resolve/IvyNodeEviction.java",
+      "reason": "co-changed with seed in 10 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "1e453905cfc5aa0f85b9b00ed2b2290003661239fd9731b7efa49c1e379a90da",
+      "char_count": 111
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/plugins/resolver/CacheResolver.java",
+      "reason": "co-changed with seed in 10 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "2400ee3280425372eb85037334a6ac86a3c7ce423f8383098330783faf7371e5",
+      "char_count": 113
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/Main.java",
+      "reason": "co-changed with seed in 9 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "b0a7891cc9596c6aa4259f1259ce5b1dfde23573cb7a2a06e4fd65e57bf1c0a7",
+      "char_count": 86
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/ant/IvyArtifactReport.java",
+      "reason": "co-changed with seed in 9 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "2473b9bcae1a92e4ead34375bd0b02c99cd3c7f3017622e7630f20444bcf3947",
+      "char_count": 103
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/ant/IvyRepositoryReport.java",
+      "reason": "co-changed with seed in 9 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "cc20c5d8a6bae708b493f3bd4ac7afc8d26989399cd53998e1a2c8c9f28604bc",
+      "char_count": 105
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/core/check/CheckEngine.java",
+      "reason": "co-changed with seed in 9 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "3f49447aef06b594d11dacfe0d45428700aa0e2997f98248767f21537fc33531",
+      "char_count": 104
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/core/publish/PublishEngine.java",
+      "reason": "co-changed with seed in 9 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "b26a0ec8199528a030016187e9772ecf82687815fbe6d7b71f930568617409e7",
+      "char_count": 108
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/plugins/parser/m2/PomModuleDescriptorParser.java",
+      "reason": "co-changed with seed in 9 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "a4d247e9893cf69fa56639d8a84e1fc46f54935c8cfdc0a8448a8ed1fa9e8dc3",
+      "char_count": 125
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/core/IvyContext.java",
+      "reason": "co-changed with seed in 8 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "2a72987ad736fb337c96f55a80867d1663939cf7a6edcf58c3d4507b7eaaeae8",
+      "char_count": 97
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/core/resolve/IvyNodeCallers.java",
+      "reason": "co-changed with seed in 8 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "afd5dacef9984866f1261da88bf7bd083ece810d838333110d740051c3807c75",
+      "char_count": 109
+    },
+    {
+      "kind": "historical_cochange",
+      "path": "src/java/org/apache/ivy/plugins/parser/xml/XmlModuleDescriptorParser.java",
+      "reason": "co-changed with seed in 8 non-merge commits reachable from parent",
+      "source_commit": "1ac854b13d46567c4cc491203e6c5f1853ddc020",
+      "content_sha256": "8b0796d5db85621971c56bd5e8fa1922725c060f5d5d1dfc41980b54ed02783c",
+      "char_count": 126
+    }
+  ]
+}

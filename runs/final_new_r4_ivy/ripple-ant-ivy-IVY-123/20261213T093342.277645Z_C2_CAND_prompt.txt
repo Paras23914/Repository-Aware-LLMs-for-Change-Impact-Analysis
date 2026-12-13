@@ -1,0 +1,1227 @@
+You are analyzing likely file impact for a software maintenance request.
+Return only a JSON object with a 'predictions' array containing up to 10 objects of the form {"path": string, "rationale": string}, most likely first.
+Every path must be copied exactly from the candidate path list below.
+Do not output any path that is not in that list. Do not repeat paths.
+
+## Change request
+artifactproperty does not set the [conf] token in the pattern to the correct value. It is always set to 'default'.
+
+When I use the following ant task, the [conf] token is always default. 
+
+    <ivy:artifactproperty conf="src" name="[organisation].[module].[artifact]"
+          value="/[conf]/[artifact]-[revision].[ext]"/>
+
+The problem is in the way IvyArtifactProperty is calling IvyPatternHelper.substitute.
+
+public static String substitute(String pattern, Artifact artifact) {
+        return substitute(pattern, 
+                artifact.getModuleRevisionId().getOrganisation(),
+                artifact.getModuleRevisionId().getName(),
+                artifact.getModuleRevisionId().getRevision(),
+                artifact.getName(),
+                artifact.getType(),
+                artifact.getExt(),
+                null);
+    }
+
+The last parameter of null causes the [conf] token to be substituted with default.
+
+The following change to IvyArtifactProperty.execute() fixed this bug.
+
+## Allowed candidate paths (pre-change repository)
+src/java/fr/jayasoft/ivy/Ivy.java
+src/java/fr/jayasoft/ivy/IvyNode.java
+src/java/fr/jayasoft/ivy/resolver/AbstractURLResolver.java
+src/java/fr/jayasoft/ivy/resolver/BasicResolver.java
+src/java/fr/jayasoft/ivy/util/IvyPatternHelper.java
+src/java/fr/jayasoft/ivy/xml/XmlModuleDescriptorParser.java
+src/java/fr/jayasoft/ivy/util/Configurator.java
+src/java/fr/jayasoft/ivy/DefaultModuleDescriptor.java
+src/java/fr/jayasoft/ivy/resolver/AbstractResourceResolver.java
+src/java/fr/jayasoft/ivy/Main.java
+src/java/fr/jayasoft/ivy/resolver/ResolverHelper.java
+src/java/fr/jayasoft/ivy/resolver/IvyRepResolver.java
+src/java/fr/jayasoft/ivy/resolver/RepositoryResolver.java
+src/java/fr/jayasoft/ivy/ant/IvyReport.java
+src/java/fr/jayasoft/ivy/xml/XmlModuleDescriptorUpdater.java
+src/java/fr/jayasoft/ivy/resolver/DualResolver.java
+src/java/fr/jayasoft/ivy/external/m2/PomModuleDescriptorParser.java
+src/java/fr/jayasoft/ivy/resolver/IBiblioResolver.java
+src/java/fr/jayasoft/ivy/url/ApacheURLLister.java
+src/java/fr/jayasoft/ivy/repository/Repository.java
+src/java/fr/jayasoft/ivy/xml/XmlIvyConfigurationParser.java
+src/java/fr/jayasoft/ivy/resolver/AbstractResolver.java
+src/java/fr/jayasoft/ivy/ant/IvyPublish.java
+src/java/fr/jayasoft/ivy/DefaultDependencyDescriptor.java
+src/java/fr/jayasoft/ivy/ModuleDescriptor.java
+src/java/fr/jayasoft/ivy/ant/IvyDeliver.java
+src/java/fr/jayasoft/ivy/repository/TransferEvent.java
+src/java/fr/jayasoft/ivy/ant/IvyBuildList.java
+src/java/fr/jayasoft/ivy/ant/IvyArtifactProperty.java
+src/java/fr/jayasoft/ivy/repository/Resource.java
+src/java/fr/jayasoft/ivy/DependencyArtifactDescriptor.java
+src/java/fr/jayasoft/ivy/resolver/ChainResolver.java
+src/java/fr/jayasoft/ivy/url/URLHandler.java
+src/java/fr/jayasoft/ivy/ant/IvyCacheTask.java
+src/java/fr/jayasoft/ivy/xml/XmlReportParser.java
+src/java/fr/jayasoft/ivy/ModuleRevisionId.java
+src/java/fr/jayasoft/ivy/xml/XmlModuleDescriptorWriter.java
+src/java/fr/jayasoft/ivy/DependencyResolver.java
+src/java/fr/jayasoft/ivy/resolver/CacheResolver.java
+src/java/fr/jayasoft/ivy/ant/IvyTask.java
+src/java/fr/jayasoft/ivy/ant/IvyRetrieve.java
+src/java/fr/jayasoft/ivy/namespace/NameSpaceHelper.java
+src/java/fr/jayasoft/ivy/ant/IvyResolve.java
+src/java/fr/jayasoft/ivy/ant/IvyInstall.java
+src/java/fr/jayasoft/ivy/report/ConfigurationResolveReport.java
+src/java/fr/jayasoft/ivy/Configuration.java
+src/java/fr/jayasoft/ivy/DefaultArtifact.java
+src/java/fr/jayasoft/ivy/report/XmlReportOutputter.java
+src/java/fr/jayasoft/ivy/url/HttpClientHandler.java
+src/example/dependence/standalone/src/standalone/Main.java
+src/java/fr/jayasoft/ivy/ModuleDescriptorSorter.java
+src/java/fr/jayasoft/ivy/ant/IvyConfigure.java
+src/java/fr/jayasoft/ivy/DefaultDependencyArtifactDescriptor.java
+src/java/fr/jayasoft/ivy/parser/AbstractModuleDescriptorParser.java
+src/java/fr/jayasoft/ivy/ant/IvyExtractFromSources.java
+src/java/fr/jayasoft/ivy/Artifact.java
+src/java/fr/jayasoft/ivy/ArtifactId.java
+src/java/fr/jayasoft/ivy/ArtifactRevisionId.java
+src/java/fr/jayasoft/ivy/LatestStrategy.java
+src/java/fr/jayasoft/ivy/ant/IvyVar.java
+src/java/fr/jayasoft/ivy/util/Message.java
+src/java/fr/jayasoft/ivy/parser/ModuleDescriptorParserRegistry.java
+src/java/fr/jayasoft/ivy/MDArtifact.java
+src/java/fr/jayasoft/ivy/report/ArtifactDownloadReport.java
+src/java/fr/jayasoft/ivy/AbstractArtifact.java
+src/java/fr/jayasoft/ivy/latest/LatestRevisionStrategy.java
+src/java/fr/jayasoft/ivy/namespace/MRIDTransformationRule.java
+src/java/fr/jayasoft/ivy/ConflictManager.java
+src/java/fr/jayasoft/ivy/PublishingDependencyRevisionResolver.java
+src/java/fr/jayasoft/ivy/util/FileUtil.java
+src/java/fr/jayasoft/ivy/matcher/MatcherHelper.java
+src/java/fr/jayasoft/ivy/event/DownloadEvent.java
+src/java/fr/jayasoft/ivy/ModuleId.java
+src/java/fr/jayasoft/ivy/latest/LatestLexicographicStrategy.java
+src/java/fr/jayasoft/ivy/conflict/LatestConflictManager.java
+test/java/fr/jayasoft/ivy/ResolveTest.java
+test/java/fr/jayasoft/ivy/xml/XmlModuleDescriptorParserTest.java
+test/java/fr/jayasoft/ivy/resolver/FileSystemResolverTest.java
+test/java/fr/jayasoft/ivy/resolver/URLResolverTest.java
+test/java/fr/jayasoft/ivy/resolver/IBiblioResolverTest.java
+test/java/fr/jayasoft/ivy/external/m2/PomModuleDescriptorParserTest.java
+test/java/fr/jayasoft/ivy/resolver/IvyRepResolverTest.java
+test/java/fr/jayasoft/ivy/xml/XmlIvyConfigurationParserTest.java
+test/java/fr/jayasoft/ivy/RetrieveTest.java
+test/java/fr/jayasoft/ivy/resolver/ChainResolverTest.java
+CHANGES.txt
+LICENSE.txt
+ivy.xml
+build.xml
+build.properties
+src/java/fr/jayasoft/ivy/report/ivy-report.xsl
+src/example/multi-project/common/common.xml
+doc/conflict-solving-algo.html
+src/example/build-a-ivy-repository/config/ivy-maven2-ivyconf.xml
+doc/announce/announce-1.3-RC1.txt
+src/example/build-a-ivy-repository/config/ivy-maven1-ivyconf.xml
+src/example/configurations/multi-projects/filter-framework/build.xml
+doc/announce/announce-1.3-RC2.txt
+src/example/configurations/jdbc-example/ivy.xml
+src/java/fr/jayasoft/ivy/conf/ivyconf-local.xml
+
+## Seed and retrieved source files
+
+### SEED: src/java/fr/jayasoft/ivy/Ivy.java
+```java
+/*
+ * This file is subject to the license found in LICENCE.TXT in the root directory of the project.
+ * 
+ * #SNAPSHOT#
+ */
+package fr.jayasoft.ivy;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.InetAddress;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.net.UnknownHostException;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Map;
+import java.util.Properties;
+import java.util.Set;
+
+import javax.swing.event.EventListenerList;
+
+import org.xml.sax.SAXException;
+
+import fr.jayasoft.ivy.IvyNode.EvictionData;
+import fr.jayasoft.ivy.conflict.LatestConflictManager;
+import fr.jayasoft.ivy.conflict.NoConflictManager;
+import fr.jayasoft.ivy.conflict.StrictConflictManager;
+import fr.jayasoft.ivy.event.IvyEvent;
+import fr.jayasoft.ivy.event.IvyListener;
+import fr.jayasoft.ivy.event.PrepareDownloadEvent;
+import fr.jayasoft.ivy.filter.Filter;
+import fr.jayasoft.ivy.filter.FilterHelper;
+import fr.jayasoft.ivy.latest.LatestLexicographicStrategy;
+import fr.jayasoft.ivy.latest.LatestRevisionStrategy;
+import fr.jayasoft.ivy.latest.LatestTimeStrategy;
+import fr.jayasoft.ivy.matcher.ExactOrRegexpPatternMatcher;
+import fr.jayasoft.ivy.matcher.ExactPatternMatcher;
+import fr.jayasoft.ivy.matcher.GlobPatternMatcher;
+import fr.jayasoft.ivy.matcher.Matcher;
+import fr.jayasoft.ivy.matcher.MatcherHelper;
+import fr.jayasoft.ivy.matcher.ModuleIdMatcher;
+import fr.jayasoft.ivy.matcher.PatternMatcher;
+import fr.jayasoft.ivy.matcher.RegexpPatternMatcher;
+import fr.jayasoft.ivy.namespace.NameSpaceHelper;
+import fr.jayasoft.ivy.namespace.Namespace;
+import fr.jayasoft.ivy.parser.ModuleDescriptorParser;
+import fr.jayasoft.ivy.parser.ModuleDescriptorParserRegistry;
+import fr.jayasoft.ivy.report.ArtifactDownloadReport;
+import fr.jayasoft.ivy.report.ConfigurationResolveReport;
+import fr.jayasoft.ivy.report.DownloadReport;
+import fr.jayasoft.ivy.report.DownloadStatus;
+import fr.jayasoft.ivy.report.LogReportOutputter;
+import fr.jayasoft.ivy.report.ReportOutputter;
+import fr.jayasoft.ivy.report.ResolveReport;
+import fr.jayasoft.ivy.report.XmlReportOutputter;
+import fr.jayasoft.ivy.repository.TransferEvent;
+import fr.jayasoft.ivy.repository.TransferListener;
+import fr.jayasoft.ivy.repository.url.URLResource;
+import fr.jayasoft.ivy.resolver.AbstractResolver;
+import fr.jayasoft.ivy.resolver.CacheResolver;
+import fr.jayasoft.ivy.resolver.ChainResolver;
+import fr.jayasoft.ivy.resolver.DualResolver;
+import fr.jayasoft.ivy.resolver.ModuleEntry;
+import fr.jayasoft.ivy.resolver.OrganisationEntry;
+import fr.jayasoft.ivy.resolver.RevisionEntry;
+import fr.jayasoft.ivy.url.URLHandlerRegistry;
+import fr.jayasoft.ivy.util.FileUtil;
+import fr.jayasoft.ivy.util.IvyPatternHelper;
+import fr.jayasoft.ivy.util.Message;
+import fr.jayasoft.ivy.util.PropertiesFile;
+import fr.jayasoft.ivy.xml.XmlIvyConfigurationParser;
+import fr.jayasoft.ivy.xml.XmlModuleDescriptorParser;
+import fr.jayasoft.ivy.xml.XmlModuleDescriptorUpdater;
+import fr.jayasoft.ivy.xml.XmlReportParser;
+
+/**
+ * Ivy is a free java based dependency manager.
+ * 
+ * This class is the main class of Ivy, which offers mainly dependency resolution.
+ * 
+ * Here is one typical usage:
+ * Ivy ivy = new Ivy();
+ * ivy.configure(new URL("ivyconf.xml"));
+ * ivy.resolve(new URL("ivy.xml"), null, new String[] {"*"}, null, null, true);
+ *  
+ * @author x.hanin
+ *
+ */
+public class Ivy implements TransferListener {
+    public static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("yyyyMMddHHmmss");
+
+    private static final String DEFAULT_CACHE_ARTIFACT_PATTERN = "[organisation]/[module]/[type]s/[artifact]-[revision].[ext]";
+    private static final String DEFAULT_CACHE_DATA_FILE_PATTERN = "[organisation]/[module]/ivydata-[revision].properties";
+    private static final String DEFAULT_CACHE_IVY_PATTERN = "[organisation]/[module]/ivy-[revision].xml";
+    private static final String DEFAULT_CACHE_RESOLVED_IVY_PATTERN = "resolved-[organisation]-[module]-[revision].xml";
+    private static final String DEFAULT_CACHE_RESOLVED_IVY_PROPERTIES_PATTERN = "resolved-[organisation]-[module]-[revision].properties";
+    
+    private Map _typeDefs = new HashMap();
+    private Map _resolversMap = new HashMap();
+    private DependencyResolver _defaultResolver;
+    private DependencyResolver _dictatorResolver = null;
+    
+    private String _defaultResolverName;
+    private File _defaultCache;
+    private boolean _checkUpToDate = true;
+    private Map _moduleConfigurations = new LinkedHashMap(); // Map (ModuleIdMatcher -> String resolverName)
+    
+    private Map _conflictsManager = new HashMap(); // Map (String conflictManagerName -> ConflictManager)
+    private Map _latestStrategies = new HashMap(); // Map (String latestStrategyName -> LatestStrategy)
+    private Map _namespaces = new HashMap(); // Map (String namespaceName -> Namespace)
+    private Map _matchers = new HashMap(); // Map (String matcherName -> Matcher)
+    
+    private Map _variables = new HashMap();
+
+    private ReportOutputter[] _reportOutputters = new ReportOutputter[] {new LogReportOutputter(), new XmlReportOutputter()};
+    
+    private String _cacheIvyPattern = DEFAULT_CACHE_IVY_PATTERN;
+    private String _cacheResolvedIvyPattern = DEFAULT_CACHE_RESOLVED_IVY_PATTERN;
+    private String _cacheResolvedIvyPropertiesPattern = DEFAULT_CACHE_RESOLVED_IVY_PROPERTIES_PATTERN;
+    private String _cacheArtifactPattern = DEFAULT_CACHE_ARTIFACT_PATTERN;
+    private String _cacheDataFilePattern = DEFAULT_CACHE_DATA_FILE_PATTERN;
+
+    private boolean _validate = true;
+
+    private LatestStrategy _defaultLatestStrategy = null;
+    private ConflictManager _defaultConflictManager = null;
+    
+    private List _listingIgnore = new ArrayList();
+
+    private boolean _repositoriesConfigured;
+
+    private boolean _useRemoteConfig = false;
+
+    private File _defaultUserDir;
+    
+    public Ivy() {
+        setVariable("ivy.default.conf.dir", Ivy.class.getResource("conf").toExternalForm(), true);
+        
+        String ivyTypeDefs = System.getProperty("ivy.typedef.files");
+        if (ivyTypeDefs != null) {
+            String[] files = ivyTypeDefs.split("\\,");
+            for (int i = 0; i < files.length; i++) {
+                try {
+                    typeDefs(new FileInputStream(new File(files[i].trim())));
+                } catch (FileNotFoundException e) {
+                    Message.warn("typedefs file not found: "+files[i].trim());
+                } catch (IOException e) {
+                    Message.warn("problem with typedef file: "+files[i].trim()+": "+e.getMessage());
+                }
+            }
+        } else {
+            try {
+                typeDefs(Ivy.class.getResourceAsStream("typedef.properties"));
+            } catch (IOException e) {
+                Message.warn("impossible to load default type defs");
+            }
+        }
+        LatestLexicographicStrategy latestLexicographicStrategy = new LatestLexicographicStrategy();
+        LatestRevisionStrategy latestRevisionStrategy = new LatestRevisionStrategy();
+        LatestTimeStrategy latestTimeStrategy = new LatestTimeStrategy();
+
+        addLatestStrategy("latest-revision", latestRevisionStrategy);
+        addLatestStrategy("latest-lexico", latestLexicographicStrategy);
+        addLatestStrategy("latest-time", latestTimeStrategy);
+
+        a
+... [truncated]
+```
+
+### RETRIEVED: src/java/fr/jayasoft/ivy/IvyNode.java
+```java
+/*
+ * This file is subject to the license found in LICENCE.TXT in the root directory of the project.
+ * 
+ * #SNAPSHOT#
+ */
+package fr.jayasoft.ivy;
+
+import java.text.ParseException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.Stack;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import fr.jayasoft.ivy.filter.Filter;
+import fr.jayasoft.ivy.filter.FilterHelper;
+import fr.jayasoft.ivy.matcher.MatcherHelper;
+import fr.jayasoft.ivy.util.Message;
+
+public class IvyNode {
+    private static final Pattern FALLBACK_CONF_PATTERN = Pattern.compile("(.+)\\((.*)\\)");
+
+    public static class EvictionData {
+        private IvyNode _node; // can be null in case of transitive eviction
+        private ConflictManager _conflictManager; // can be null in case of transitive eviction
+        private Collection _selected; // can be null in case of transitive eviction
+        private String _rootModuleConf;
+
+        public EvictionData(String rootModuleConf, IvyNode node, ConflictManager conflictManager, Collection selected) {
+            _rootModuleConf = rootModuleConf;
+            _node = node;
+            _conflictManager = conflictManager;
+            _selected = selected;
+        }
+        
+        public String toString() {
+            if (_selected != null) {
+                return _selected + " in "+ _node+" ("+_conflictManager+") ["+_rootModuleConf+"]";
+            } else {
+                return "transitively ["+_rootModuleConf+"]";
+            }
+        }
+
+        public ConflictManager getConflictManager() {
+            return _conflictManager;
+        }
+        
+
+        public IvyNode getNode() {
+            return _node;
+        }
+
+        public Collection getSelected() {
+            return _selected;
+        }
+        
+
+        public String getRootModuleConf() {
+            return _rootModuleConf;
+        }
+        
+        
+    }
+
+    public class Caller {
+        private ModuleDescriptor _md;
+        private ModuleRevisionId _mrid;
+        private Map _confs = new HashMap(); // Map (String callerConf -> String[] dependencyConfs)
+        private DependencyDescriptor _dd;
+        private boolean _callerCanExclude;
+        
+        public Caller(ModuleDescriptor md, ModuleRevisionId mrid, DependencyDescriptor dd, boolean callerCanExclude) {
+            _md = md;
+            _mrid = mrid;
+            _dd = dd;
+            _callerCanExclude = callerCanExclude;
+        }
+        public void addConfiguration(String callerConf, String[] dependencyConfs) {
+            String[] prevDepConfs = (String[])_confs.get(callerConf);
+            if (prevDepConfs != null) {
+                Set newDepConfs = new HashSet(Arrays.asList(prevDepConfs));
+                newDepConfs.addAll(Arrays.asList(dependencyConfs));
+                _confs.put(callerConf, (String[])newDepConfs.toArray(new String[newDepConfs.size()]));
+            } else {
+                _confs.put(callerConf, dependencyConfs);
+            }
+        }
+        public String[] getCallerConfigurations() {
+            return (String[])_confs.keySet().toArray(new String[_confs.keySet().size()]);
+        }
+        public ModuleRevisionId getModuleRevisionId() {
+            return _mrid;
+        }
+        public boolean equals(Object obj) {
+            if (! (obj instanceof Caller)) {
+                return false;
+            }
+            Caller other = (Caller)obj;
+            return other._confs.equals(_confs) 
+                && _mrid.equals(other._mrid);
+        }
+        public int hashCode() {
+            int hash = 31;
+            hash = hash * 13 + _confs.hashCode();
+            hash = hash * 13 + _mrid.hashCode();
+            return hash;
+        }
+        public String toString() {
+            return _mrid.toString();
+        }
+        public ModuleRevisionId getAskedDependencyId() {
+            return _dd.getDependencyRevisionId();
+        }
+        public ModuleDescriptor getModuleDescriptor() {
+            return _md;
+        }
+        public boolean canExclude() {
+            return _callerCanExclude || _dd.canExclude();
+        }
+        public DependencyDescriptor getDependencyDescriptor() {
+            return _dd;
+        }
+    }
+    private static final class NodeConf {
+        private IvyNode _node;
+        private String _conf;
+
+        public NodeConf(IvyNode node, String conf) {
+            _node = node;
+            _conf = conf;
+        }
+
+        public final String getConf() {
+            return _conf;
+        }
+        
+        public final IvyNode getNode() {
+            return _node;
+        }
+        public boolean equals(Object obj) {
+            if (!(obj instanceof NodeConf)) {
+                return false;
+            }
+            return getNode().equals(((NodeConf)obj).getNode()) 
+                && getConf().equals(((NodeConf)obj).getConf());
+        }
+        public int hashCode() {
+            int hash = 33;
+            hash += getNode().hashCode() * 17;
+            hash += getConf().hashCode() * 17;
+            return hash;
+        }
+    }
+
+    private static final class ModuleIdConf {
+        private ModuleId _moduleId;
+        private String _conf;
+
+        public ModuleIdConf(ModuleId mid, String conf) {
+            _moduleId = mid;
+            _conf = conf;
+        }
+
+        public final String getConf() {
+            return _conf;
+        }
+        
+        public final ModuleId getModuleId() {
+            return _moduleId;
+        }
+        public boolean equals(Object obj) {
+            if (!(obj instanceof ModuleIdConf)) {
+                return false;
+            }
+            return getModuleId().equals(((ModuleIdConf)obj).getModuleId()) 
+                && getConf().equals(((ModuleIdConf)obj).getConf());
+        }
+        public int hashCode() {
+            int hash = 33;
+            hash += getModuleId().hashCode() * 17;
+            hash += getConf().hashCode() * 17;
+            return hash;
+        }
+    }
+
+    private ModuleRevisionId _id; // id as requested, i.e. may be with latest rev
+    
+    /** 
+     * Represents the current parent of the node during ivy visit
+     * of dependency graph.
+     * Use callers on Dependency to know all the callers
+     * of a dependency
+     */
+    private IvyNode _parent = null;
+    private IvyNode _root = null;
+    private Collection _path = null; // Collection(IvyNode): direct path from root to this node. Note that the colleciton is ordered but is not a list implementation
+    private String _parentConf = null;
+    private String _rootModuleConf;
+
+    private Map _selectedDeps = new HashMap(); // Map (ModuleIdConf -> Set(Node)) // map indicating for each dependency which node has been selected
+    private Map _selectedRevs = new HashMap(); // Map (ModuleIdConf -> Set(ModuleRevisionId)) // map indicating for each dependency which revision has been selected
+
+    private Map _evictedDeps = new HashMap(); // Map (ModuleIdConf -> Set(Node)) // map indicating for each dependency which node has been evicted
+    private Map _evictedRevs = new HashMap(); // Map (ModuleIdConf -> Set(ModuleRevisionId)) // map indicating for each dependency which revision has been evicted
+    
+    private Map _evicted = new HashMap(); // Map (root module conf -> EvictionData) // indicates if the node is evicted in each root module conf
+
+    // Map (String rootModuleConf -> Map (ModuleRevisionId -> Caller)): key in second map is used to easily get a caller by its mrid
+    private Map _callersByRootConf = new HashMap(); 
+    
+    // Map (String rootConfName ->
+... [truncated]
+```
+
+### RETRIEVED: src/java/fr/jayasoft/ivy/resolver/AbstractURLResolver.java
+```java
+/*
+ * This file is subject to the license found in LICENCE.TXT in the root directory of the project.
+ * 
+ * #SNAPSHOT#
+ */
+package fr.jayasoft.ivy.resolver;
+
+import java.io.File;
+import java.io.IOException;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Map;
+
+import fr.jayasoft.ivy.Artifact;
+import fr.jayasoft.ivy.DefaultArtifact;
+import fr.jayasoft.ivy.DefaultModuleDescriptor;
+import fr.jayasoft.ivy.DefaultModuleRevision;
+import fr.jayasoft.ivy.DependencyDescriptor;
+import fr.jayasoft.ivy.Ivy;
+import fr.jayasoft.ivy.IvyNode;
+import fr.jayasoft.ivy.LatestStrategy;
+import fr.jayasoft.ivy.ModuleDescriptor;
+import fr.jayasoft.ivy.ModuleRevisionId;
+import fr.jayasoft.ivy.ResolveData;
+import fr.jayasoft.ivy.ResolvedModuleRevision;
+import fr.jayasoft.ivy.ResolvedURL;
+import fr.jayasoft.ivy.Status;
+import fr.jayasoft.ivy.parser.ModuleDescriptorParserRegistry;
+import fr.jayasoft.ivy.report.ArtifactDownloadReport;
+import fr.jayasoft.ivy.report.DownloadReport;
+import fr.jayasoft.ivy.report.DownloadStatus;
+import fr.jayasoft.ivy.repository.url.URLResource;
+import fr.jayasoft.ivy.util.CopyProgressEvent;
+import fr.jayasoft.ivy.util.CopyProgressListener;
+import fr.jayasoft.ivy.util.FileUtil;
+import fr.jayasoft.ivy.util.IvyPattern;
+import fr.jayasoft.ivy.util.IvyPatternHelper;
+import fr.jayasoft.ivy.util.Message;
+import fr.jayasoft.ivy.xml.XmlModuleDescriptorUpdater;
+import fr.jayasoft.ivy.xml.XmlModuleDescriptorWriter;
+
+/**
+ * @deprecated use RepositoryResolver instead
+ * @author Xavier Hanin
+ *
+ */
+public abstract class AbstractURLResolver extends AbstractResolver {
+    public static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("yyyyMMddHHmmss");
+
+    protected String _workspaceName;
+    /**
+     * True if the files resolved are dependent of the environment from which they have been resolved, false otherwise. In general, relative paths are dependent of the environment, and absolute paths including machine reference are not. 
+     */
+    private boolean _envDependent = true;
+
+    /**
+     * The latest strategy to use to find latest among several artifacts
+     */
+    private LatestStrategy _latestStrategy;
+
+    private String _latestStrategyName;
+
+    private List _ivyattempts = new ArrayList();
+    
+    
+    public AbstractURLResolver() {
+        _workspaceName = Ivy.getLocalHostName();
+    }
+
+    public String getWorkspaceName() {
+        return _workspaceName;
+    }
+
+    public void setWorkspaceName(String workspaceName) {
+        _workspaceName = workspaceName;
+    }
+
+    public boolean isEnvDependent() {
+        return _envDependent;
+    }
+
+    public void setEnvDependent(boolean envDependent) {
+        _envDependent = envDependent;
+    }
+
+    public LatestStrategy getLatestStrategy() {        
+        if (_latestStrategy == null) {
+            if (_latestStrategyName != null) {
+                _latestStrategy = getIvy().getLatestStrategy(_latestStrategyName);
+                if (_latestStrategy == null) {
+                    Message.error("unknown latest strategy: "+_latestStrategyName);
+                    _latestStrategy = getIvy().getDefaultLatestStrategy();
+                }
+            } else {
+                _latestStrategy = getIvy().getDefaultLatestStrategy();
+                Message.debug(getName()+": no latest strategy defined: using default");
+            }
+        }
+        return _latestStrategy;
+    }
+    
+
+    public void setLatestStrategy(LatestStrategy latestStrategy) {
+        _latestStrategy = latestStrategy;
+    }    
+
+    public void setLatest(String strategyName) {
+        _latestStrategyName = strategyName;
+    }    
+
+    public ResolvedModuleRevision getDependency(DependencyDescriptor dd, ResolveData data) throws ParseException {
+        _ivyattempts.clear();
+        boolean downloaded = false;
+        ModuleRevisionId mrid = dd.getDependencyRevisionId();
+    	// check revision
+		int index = mrid.getRevision().indexOf("@");
+		if (index != -1 && !mrid.getRevision().substring(index+1).equals(_workspaceName)) {
+            Message.verbose("\t"+getName()+": unhandled revision => "+mrid.getRevision());
+            return null;
+		}
+        
+        if (!mrid.isExactRevision() && !acceptLatest()) {
+            Message.error("latest revisions not handled by "+getClass().getName()+". impossible to resolve "+mrid);
+            return null;
+        }
+    	
+        // look for ivy file
+    	ResolvedURL ivyURL = getIvyURL(mrid, data.getDate());
+    	URL cachedIvyURL = null;
+        // get module descriptor
+        ModuleDescriptor md;
+        if (ivyURL == null) {
+            md = DefaultModuleDescriptor.newDefaultInstance(mrid, dd.getAllDependencyArtifactsIncludes());
+            ResolvedURL artifactURL = findFirstArtifact(md, mrid, data.getDate());
+            if (artifactURL == null) {
+                Message.verbose("\t"+getName()+": no ivy file nor artifact found for "+mrid);
+                logIvyNotFound(mrid);
+                return null;
+            } else {
+                Message.verbose("\t"+getName()+": no ivy file found for "+mrid+": using default data");            
+                logIvyNotFound(mrid);
+    	        if (!mrid.isExactRevision()) {
+    	            md.setResolvedModuleRevisionId(new ModuleRevisionId(mrid.getModuleId(), artifactURL.getRevision()));
+    	        }
+            }
+        } else {
+            Message.verbose("\t"+getName()+": found ivy file for "+mrid);
+            Message.verbose("\t\t=> "+ivyURL);
+            // first check if this dependency has not yet been resolved
+            if (!mrid.isExactRevision()) {
+                ModuleRevisionId resolvedMrid = new ModuleRevisionId(mrid.getModuleId(), ivyURL.getRevision());
+                IvyNode node = data.getNode(resolvedMrid);
+                if (node != null) {
+                    // this revision has already be resolved : return it
+                    Message.verbose("\t"+getName()+": revision already resolved: "+resolvedMrid);
+                    return node.getModuleRevision();
+                }
+                
+                // now let's see if we can find it in cache
+                ResolvedModuleRevision rmr = data.getIvy().findModuleInCache(resolvedMrid, data.getCache(), doValidate(data));
+                if (rmr != null) {
+                    Message.verbose("\t"+getName()+": revision in cache: "+resolvedMrid);
+                    return rmr;
+                }
+
+            }
+            
+            
+            // now download ivy file and parse it  
+            cachedIvyURL = ivyURL.getURL(); // default value: the source itself
+            try {
+                // temp file is used to prevent downloading twice
+                File ivyTempFile = File.createTempFile("ivy", "xml"); 
+                ivyTempFile.deleteOnExit();
+                Message.debug("\t"+getName()+": downloading "+ivyURL.getURL());
+                FileUtil.copy(ivyURL.getURL(), ivyTempFile, null);
+                downloaded = true;
+                try {
+                    cachedIvyURL = ivyTempFile.toURL();
+                } catch (MalformedURLException ex) {
+                    // ignored, will not used temp file
+                    Message.warn("malformed url exception for temp file: "+ivyTempFile+": "+ex.getMessage());
+                }
+            } catch (IOException ex) {
+                // ignored, will not used temp file
+                Message.warn("problem while downloading ivy file: "+ivyURL
+... [truncated]
+```
+
+### RETRIEVED: src/java/fr/jayasoft/ivy/resolver/BasicResolver.java
+```java
+/*
+ * This file is subject to the license found in LICENCE.TXT in the root directory of the project.
+ * 
+ * #SNAPSHOT#
+ */
+package fr.jayasoft.ivy.resolver;
+
+import java.io.File;
+import java.io.IOException;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Map;
+
+import fr.jayasoft.ivy.Artifact;
+import fr.jayasoft.ivy.DefaultArtifact;
+import fr.jayasoft.ivy.DefaultModuleDescriptor;
+import fr.jayasoft.ivy.DefaultModuleRevision;
+import fr.jayasoft.ivy.DependencyDescriptor;
+import fr.jayasoft.ivy.DependencyResolver;
+import fr.jayasoft.ivy.Ivy;
+import fr.jayasoft.ivy.IvyNode;
+import fr.jayasoft.ivy.ModuleDescriptor;
+import fr.jayasoft.ivy.ModuleRevisionId;
+import fr.jayasoft.ivy.ResolveData;
+import fr.jayasoft.ivy.ResolvedModuleRevision;
+import fr.jayasoft.ivy.Status;
+import fr.jayasoft.ivy.event.EndDownloadEvent;
+import fr.jayasoft.ivy.event.StartDownloadEvent;
+import fr.jayasoft.ivy.parser.ModuleDescriptorParser;
+import fr.jayasoft.ivy.parser.ModuleDescriptorParserRegistry;
+import fr.jayasoft.ivy.report.ArtifactDownloadReport;
+import fr.jayasoft.ivy.report.DownloadReport;
+import fr.jayasoft.ivy.report.DownloadStatus;
+import fr.jayasoft.ivy.repository.Resource;
+import fr.jayasoft.ivy.repository.ResourceHelper;
+import fr.jayasoft.ivy.util.IvyPatternHelper;
+import fr.jayasoft.ivy.util.Message;
+import fr.jayasoft.ivy.xml.XmlModuleDescriptorParser;
+import fr.jayasoft.ivy.xml.XmlModuleDescriptorWriter;
+
+/**
+ * @author Xavier Hanin
+ *
+ */
+public abstract class BasicResolver extends AbstractResolver {
+    public static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("yyyyMMddHHmmss");
+
+    protected String _workspaceName;
+    /**
+     * True if the files resolved are dependent of the environment from which they have been resolved, false otherwise. In general, relative paths are dependent of the environment, and absolute paths including machine reference are not. 
+     */
+    private boolean _envDependent = true;
+
+    private List _ivyattempts = new ArrayList();
+    private Map _artattempts = new HashMap();
+
+    private Boolean _checkmodified = null;
+
+    private boolean _checkconsistency = true;
+    
+    public BasicResolver() {
+        _workspaceName = Ivy.getLocalHostName();
+    }
+
+    public String getWorkspaceName() {
+        return _workspaceName;
+    }
+
+    public void setWorkspaceName(String workspaceName) {
+        _workspaceName = workspaceName;
+    }
+
+    public boolean isEnvDependent() {
+        return _envDependent;
+    }
+
+    public void setEnvDependent(boolean envDependent) {
+        _envDependent = envDependent;
+    }
+
+    /**
+     * True if this resolver should check lastmodified date to know if ivy files are up to date.
+     * @return
+     */
+    public boolean isCheckmodified() {
+        if (_checkmodified == null) {
+            if (getIvy() != null) {
+                String check = getIvy().getVariable("ivy.resolver.default.check.modified");
+                return check != null ? Boolean.valueOf(check).booleanValue() : false;
+            } else {
+                return false;
+            }
+        } else {
+            return _checkmodified.booleanValue();
+        }
+    }
+    
+
+    public void setCheckmodified(boolean check) {
+        _checkmodified = Boolean.valueOf(check);
+    }
+    
+    public ResolvedModuleRevision getDependency(DependencyDescriptor dd, ResolveData data) throws ParseException {
+        DependencyDescriptor systemDd = dd;
+        dd = fromSystem(dd);
+        
+        clearIvyAttempts();
+        boolean downloaded = false;
+        boolean searched = false;
+        Date cachedPublicationDate = null;
+        ModuleRevisionId mrid = dd.getDependencyRevisionId();
+    	// check revision
+		int index = mrid.getRevision().indexOf("@");
+		if (index != -1 && !mrid.getRevision().substring(index+1).equals(_workspaceName)) {
+            Message.verbose("\t"+getName()+": unhandled revision => "+mrid.getRevision());
+            return null;
+		}
+        
+        if (!mrid.isExactRevision() && !acceptLatest()) {
+            Message.error("latest revisions not handled by "+getClass().getName()+". impossible to resolve "+mrid);
+            return null;
+        }
+    	
+        // if we do not have to check modified and if the revision is exact and not changing,  
+        // we first search for it in cache
+        if (mrid.isExactRevision() && !isCheckmodified() && !dd.isChanging()) {
+            ResolvedModuleRevision rmr = findModuleInCache(data, mrid);
+            if (rmr != null) {
+                if (rmr.getDescriptor().isDefault() && rmr.getResolver() != this && isResolved(data, mrid)) {
+                    Message.verbose("\t"+getName()+": found revision in cache: "+mrid+" (resolved by "+rmr.getResolver().getName()+"): but it's a default one, maybe we can find a better one");
+                } else {
+                    Message.verbose("\t"+getName()+": revision in cache: "+mrid);
+                    return toSystem(rmr);
+                }
+            }
+        }
+        URL cachedIvyURL = null;
+        ResolvedResource ivyRef = findIvyFileRef(dd, data);
+        searched = true;
+        
+        // get module descriptor
+        ModuleDescriptorParser parser;
+        ModuleDescriptor md;
+        ModuleDescriptor systemMd = null;
+        if (ivyRef == null) {
+            parser = XmlModuleDescriptorParser.getInstance();
+            md = DefaultModuleDescriptor.newDefaultInstance(mrid, dd.getAllDependencyArtifactsIncludes());
+            ResolvedResource artifactRef = findFirstArtifactRef(md, dd, data);
+            if (artifactRef == null) {
+                Message.verbose("\t"+getName()+": no ivy file nor artifact found for "+mrid);
+                logIvyNotFound(mrid);
+                String[] conf = md.getConfigurationsNames();
+                for (int i = 0; i < conf.length; i++) {
+                    Artifact[] artifacts = md.getArtifacts(conf[i]);
+                    for (int j = 0; j < artifacts.length; j++) {
+                        logArtifactNotFound(artifacts[j]);
+                    }
+                }
+                return null;
+            } else {
+                Message.verbose("\t"+getName()+": no ivy file found for "+mrid+": using default data");            
+                logIvyNotFound(mrid);
+    	        if (!mrid.isExactRevision()) {
+    	            md.setResolvedModuleRevisionId(new ModuleRevisionId(mrid.getModuleId(), artifactRef.getRevision()));
+    	        }
+            }
+        } else {
+            parser = ModuleDescriptorParserRegistry.getInstance().getParser(ivyRef.getResource());
+            if (parser == null) {
+                Message.warn("no module descriptor parser available for "+ivyRef.getResource());
+                return null;
+            }
+            Message.verbose("\t"+getName()+": found md file for "+mrid);
+            Message.verbose("\t\t=> "+ivyRef);
+            Message.debug("\tparser = "+parser);
+
+            ModuleRevisionId resolvedMrid = mrid;
+            // first check if this dependency has not yet been resolved
+            if (!mrid.isExactRevision() && ModuleRevisionId.isExactRevision(ivyRef.getRevision())) {
+                resolvedMrid = new ModuleRevisionId(mrid.getModuleId(), ivyRef.getRevision());
+                IvyNode node = getSystemNode(data, resolvedMrid);
+                if (node != null && node.getModuleRevision() != null) {
+                    // this revision has already be resolved : return it
+                
+... [truncated]
+```
+
+## Dependency information (parent revision)
+
+### Dependency signatures: src/java/fr/jayasoft/ivy/AbstractArtifact.java
+```java
+package fr.jayasoft.ivy;
+public abstract class AbstractArtifact implements Artifact {
+    public boolean equals(Object obj) {
+    public int hashCode() {
+    public String toString() {
+```
+
+### Dependency signatures: src/java/fr/jayasoft/ivy/Artifact.java
+```java
+package fr.jayasoft.ivy;
+import java.util.Date;
+public interface Artifact {
+```
+
+### Dependency signatures: src/java/fr/jayasoft/ivy/ArtifactId.java
+```java
+package fr.jayasoft.ivy;
+public class ArtifactId {
+    private ModuleId _mid;
+    private String _name;
+    private String _type;
+    private String _ext;
+    public ArtifactId(ModuleId mid, String name, String type, String ext) {
+    public boolean equals(Object obj) {
+    public int hashCode() {
+    public String toString() {
+    public ModuleId getModuleId() {
+    public String getName() {
+    public String getType() {
+    public String getExt() {
+```
+
+### Dependency signatures: src/java/fr/jayasoft/ivy/ArtifactInfo.java
+```java
+package fr.jayasoft.ivy;
+public interface ArtifactInfo {
+```
+
+### Dependency signatures: src/java/fr/jayasoft/ivy/ArtifactRevisionId.java
+```java
+package fr.jayasoft.ivy;
+public class ArtifactRevisionId {
+    public static ArtifactRevisionId newInstance(ModuleRevisionId mrid, String name, String type, String ext) {
+    private ArtifactId _artifactId;
+    private ModuleRevisionId _mrid;
+    public ArtifactRevisionId(ArtifactId artifactId, ModuleRevisionId mrid) {
+    public boolean equals(Object obj) {
+    public int hashCode() {
+    public String toString() {
+    public ArtifactId getArtifactId() {
+    public ModuleRevisionId getModuleRevisionId() {
+    public String getName() {
+    public String getType() {
+    public String getExt() {
+    public String getRevision() {
+```
+
+### Dependency signatures: src/java/fr/jayasoft/ivy/CircularDependencyException.java
+```java
+package fr.jayasoft.ivy;
+public class CircularDependencyException extends RuntimeException {
+    public CircularDependencyException(final ModuleDescriptor[] descriptors) {
+    private static String formatMessage(final ModuleDescriptor[] descriptors) {
+```
+
+### Dependency signatures: src/java/fr/jayasoft/ivy/Configuration.java
+```java
+package fr.jayasoft.ivy;
+public class Configuration {
+    public static class Visibility {
+        public static Visibility PUBLIC = new Visibility("public");
+        public static Visibility PRIVATE = new Visibility("private");
+        public static Visibility getVisibility(String name) {
+        private String _name;
+        private Visibility(String name) {
+        public String toString() {
+    private String _name;
+    private String _description;
+    private String[] _extends;
+    private Visibility _visibility;
+    public Configuration(String name, Visibility visibility,
+    public Configuration(String name) {
+    public String getDescription() {
+    public String[] getExtends() {
+    public String getName() {
+    public Visibility getVisibility() {
+    public String toString() {
+    public boolean equals(Object obj) {
+    public int hashCode() {
+```
+
+### Dependency signatures: src/java/fr/jayasoft/ivy/ConflictManager.java
+```java
+package fr.jayasoft.ivy;
+import java.util.Collection;
+public interface ConflictManager {
+```
+
+### Dependency signatures: src/java/fr/jayasoft/ivy/DefaultArtifact.java
+```java
+package fr.jayasoft.ivy;
+import java.util.Date;
+public class DefaultArtifact extends AbstractArtifact {
+    public static Artifact cloneWithAnotherType(Artifact artifact, String newType) {
+    public DefaultArtifact(ModuleRevisionId mrid, Date publicationDate, String name, String type, String ext) {
+    public ModuleRevisionId getModuleRevisionId() {
+    public String getName() {
+    public Date getPublicationDate() {
+    public String getType() {
+    public String getExt() {
+    public ArtifactRevisionId getId() {
+    public String[] getConfigurations() {
+```
+
+### Dependency signatures: src/java/fr/jayasoft/ivy/DefaultDependencyArtifactDescriptor.java
+```java
+package fr.jayasoft.ivy;
+import java.util.ArrayList;
+import java.util.Collection;
+import fr.jayasoft.ivy.matcher.PatternMatcher;
+public class DefaultDependencyArtifactDescriptor implements DependencyArtifactDescriptor {
+    private DefaultDependencyDescriptor _dd;
+    private ArtifactId _id;
+    private Collection _confs = new ArrayList();
+    private boolean _includes;
+    private PatternMatcher _patternMatcher;
+    public DefaultDependencyArtifactDescriptor(DefaultDependencyDescriptor dd,
+    public DefaultDependencyArtifactDescriptor(DefaultDependencyDescriptor dd, ArtifactId aid, boolean includes, PatternMatcher matcher) {
+    public boolean equals(Object obj) {
+    public int hashCode() {
+    public void addConfiguration(String conf) {
+    public DependencyDescriptor getDependency() {
+    public ArtifactId getId() {
+    public String getName() {
+    public String getType() {
+    public String getExt() {
+    public String[] getConfigurations() {
+    public PatternMatcher getMatcher() {
+```
+
+### Dependency signatures: src/java/fr/jayasoft/ivy/DefaultDependencyDescriptor.java
+```java
+package fr.jayasoft.ivy;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import fr.jayasoft.ivy.matcher.MatcherHelper;
+import fr.jayasoft.ivy.namespace.NameSpaceHelper;
+import fr.jayasoft.ivy.namespace.Namespace;
+import fr.jayasoft.ivy.namespace.NamespaceTransformer;
+public class DefaultDependencyDescriptor implements DependencyDescriptor {
+	private static final Pattern SELF_FALLBACK_PATTERN = Pattern.compile("@(\\(.*\\))?");
+    public static DependencyDescriptor transformInstance(DependencyDescriptor dd, Namespace ns) {
+    public static DefaultDependencyDescriptor transformInstance(DependencyDescriptor dd, NamespaceTransformer t) {
+    private ModuleRevisionId _revId;
+    private Map _confs = new HashMap();
+    private Map _artifactsIncludes = new HashMap(); // Map (String masterConf -> Collection(DependencyArtifactDescriptor))
+    private Map _artifactsExcludes = new HashMap(); // Map (String masterConf -> Collection(DependencyArtifactDescriptor))
+    private Set _extends = new HashSet();
+    private boolean _force;
+    private boolean _changing;
+    private ModuleRevisionId _parentId;
+    private boolean _transitive = true;
+    private Namespace _namespace = null;
+    private ModuleDescriptor _md;
+    public DefaultDependencyDescriptor(DependencyDescriptor dd, String revision) {
+    public DefaultDependencyDescriptor(ModuleDescriptor md, ModuleRevisionId mrid, boolean force, boolean changing, boolean transitive) {
+    public DefaultDependencyDescriptor(ModuleRevisionId mrid, boolean force) {
+    public DefaultDependencyDescriptor(ModuleRevisionId mrid, boolean force, boolean changing) {
+    private DefaultDependencyDescriptor() {
+	public ModuleId getDependencyId() {
+	public ModuleRevisionId getDependencyRevisionId() {
+	public String[] getModuleConfigurations() {
+	public String[] getDependencyConfigurations(String moduleConfiguration) {
+	public String[] getDependencyConfigurations(String[] moduleConfigurations) {
+    public DependencyArtifactDescriptor[] getDependencyArtifactsIncludes(String moduleConfiguration) {
+    public DependencyArtifactDescriptor[] getDependencyArtifactsExcludes(String moduleConfiguration) {
+    private DependencyArtifactDescriptor[] getDependencyArtifacts(S
+... [truncated]
+```
+
+### Dependency signatures: src/java/fr/jayasoft/ivy/DefaultModuleDescriptor.java
+```java
+package fr.jayasoft.ivy;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import fr.jayasoft.ivy.matcher.MatcherHelper;
+import fr.jayasoft.ivy.matcher.PatternMatcher;
+import fr.jayasoft.ivy.namespace.NameSpaceHelper;
+import fr.jayasoft.ivy.namespace.Namespace;
+import fr.jayasoft.ivy.namespace.NamespaceTransformer;
+import fr.jayasoft.ivy.util.Message;
+public class DefaultModuleDescriptor implements ModuleDescriptor {
+    public static DefaultModuleDescriptor newDefaultInstance(ModuleRevisionId mrid) {
+    public static DefaultModuleDescriptor newDefaultInstance(ModuleRevisionId mrid, DependencyArtifactDescriptor[] artifacts) {
+    public static ModuleDescriptor transformInstance(ModuleDescriptor md, Namespace ns) {
+	private ModuleRevisionId _revId;
+	private ModuleRevisionId _resolvedRevId;
+	private String _status = Status.DEFAULT_STATUS;
+	private Date _publicationDate;
+	private Date _resolvedPublicationDate;
+	private List _dependencies = new ArrayList();
+	private Map _configurations = new LinkedHashMap(); // Map(String conf -> Configuration)
+    private Map _artifacts = new HashMap(); // Map (String conf -> Collection(Artifact))
+    private boolean _isDefault = false;
+    private Map _conflictManagers = new LinkedHashMap(); // Map (ModuleId -> )
+    private List _licenses = new ArrayList(); // List(License)
+    private String _homePage;
+    private long _lastModified = 0;
+    private Namespace _namespace;
+    public DefaultModuleDescriptor(ModuleRevisionId id, String status, Date pubDate) {
+    public DefaultModuleDescriptor(ModuleRevisionId id, String status, Date pubDate, boolean isDefault) {
+	public DefaultModuleDescriptor() {
+    public boolean isDefault() {
+    public void setPublicationDate(Date publicationDate) {
+	public Date getPublicationDate() {
+    public void setResolvedPublicationDate(Date publicationDate) {
+    public Date getResolvedPublicationDate() {
+    public void setModuleRevisionId(ModuleRevisionId revId) {
+    public void setResolvedModuleRevisionId(ModuleRevisionId revId) {
+    public void setStatus(String status) {
+    public void addDependency(DependencyDescriptor dependency) {
+    public void addConfiguration(Configuration conf) {
+    public void addArtifact(String conf, Artifact artifact) {
+	public ModuleRevisionId getModuleRevisionId() {
+	public M
+... [truncated]
+```
+
+### Dependency signatures: src/java/fr/jayasoft/ivy/DefaultModuleRevision.java
+```java
+package fr.jayasoft.ivy;
+import java.util.Date;
+public class DefaultModuleRevision implements ResolvedModuleRevision {
+    private DependencyResolver _resolver;
+    private ModuleDescriptor _descriptor;
+    private boolean _isDownloaded;
+    private boolean _isSearched;
+    public DefaultModuleRevision(DependencyResolver resolver, ModuleDescriptor descriptor, boolean searched, boolean downloaded) {
+    public DependencyResolver getResolver() {
+    public ModuleDescriptor getDescriptor() {
+    public ModuleRevisionId getId() {
+    public Date getPublicationDate() {
+    public boolean equals(Object obj) {
+    public int hashCode() {
+    public String toString() {
+    public boolean isDownloaded() {
+    public boolean isSearched() {
+```
+
+### Dependency signatures: src/java/fr/jayasoft/ivy/DefaultPublishingDRResolver.java
+```java
+package fr.jayasoft.ivy;
+public class DefaultPublishingD
+... [truncated]
+```
+
+## Task
+Using the information above, return the JSON object now: up to 10 predictions, most likely first, every path copied exactly from the allowed candidate paths list.

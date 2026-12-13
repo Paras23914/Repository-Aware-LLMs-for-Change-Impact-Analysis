@@ -1,0 +1,1320 @@
+You are analyzing likely file impact for a software maintenance request.
+Return only a JSON object with a 'predictions' array containing up to 10 objects of the form {"path": string, "rationale": string}, most likely first.
+Every path must be copied exactly from the candidate path list below.
+Do not output any path that is not in that list. Do not repeat paths.
+
+## Change request
+Error while expanding 7z java.io.EOFException
+
+Using 7zip (9.2) able to extract these downloaded files
+http://downloads.sourceforge.net/sourceforge/wxwindows/3.0.0/binaries/wxMSW-3.0.0_vc120_Dev.7z
+http://downloads.sourceforge.net/sourceforge/wxwindows/3.0.0/binaries/wxMSW-3.0.0_vc120_ReleaseDLL.7z
+
+Commons-compress 1.6 had issues with these files that seemed related to COMPRESS-257  so tried to use 1.8 as identified fixed in version. Some issues where fixed.
+
+Using maven + antrun
+				<plugin>
+					<artifactId>maven-antrun-plugin</artifactId>
+					<version>1.7</version>
+					<dependencies>
+						<dependency>
+							<groupId>ant-contrib</groupId>
+							<artifactId>ant-contrib</artifactId>
+							<version>1.0b3</version>
+							<exclusions>
+								<exclusion>
+									<groupId>ant</groupId>
+									<artifactId>ant</artifactId>
+								</exclusion>
+							</exclusions>
+						</dependency>
+						<dependency>
+							<groupId>org.apache.ant</groupId>
+							<artifactId>ant-nodeps</artifactId>
+							<version>1.8.1</version>
+						</dependency>
+						<dependency>
+							<groupId>org.apache.commons</groupId>
+							<artifactId>commons-compress</artifactId>
+							<version>1.8</version>
+						</dependency>
+						<dependency>
+							<groupId>org.apache.ant</groupId>
+							<artifactId>ant-compress</artifactId>
+							<version>1.4</version>
+						</dependency>
+					</dependencies>
+
+## Allowed candidate paths (pre-change repository)
+src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java
+src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveEntry.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java
+src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java
+src/main/java/org/apache/commons/compress/compressors/CompressorStreamFactory.java
+src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java
+src/main/java/org/apache/commons/compress/archivers/zip/X7875_NewUnix.java
+src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java
+src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZOutputFile.java
+src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveOutputStream.java
+src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java
+src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java
+src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveOutputStream.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java
+src/main/java/org/apache/commons/compress/compressors/bzip2/BlockSort.java
+src/main/java/org/apache/commons/compress/archivers/zip/X5455_ExtendedTimestamp.java
+src/main/java/org/apache/commons/compress/archivers/sevenz/Coders.java
+src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveEntry.java
+src/main/java/org/apache/commons/compress/archivers/arj/ArjArchiveInputStream.java
+src/main/java/org/apache/commons/compress/changes/ChangeSetPerformer.java
+src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java
+src/main/java/org/apache/commons/compress/archivers/dump/DumpArchiveInputStream.java
+src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java
+src/main/java/org/apache/commons/compress/archivers/zip/AbstractUnicodeExtraField.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipMethod.java
+src/main/java/org/apache/commons/compress/compressors/gzip/GzipCompressorInputStream.java
+src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorOutputStream.java
+src/main/java/org/apache/commons/compress/utils/Charsets.java
+src/main/java/org/apache/commons/compress/compressors/snappy/SnappyCompressorInputStream.java
+src/main/java/org/apache/commons/compress/archivers/tar/TarConstants.java
+src/main/java/org/apache/commons/compress/compressors/snappy/FramedSnappyCompressorInputStream.java
+src/main/java/org/apache/commons/compress/archivers/zip/NioZipEncoding.java
+src/main/java/org/apache/commons/compress/archivers/jar/JarArchiveOutputStream.java
+src/main/java/org/apache/commons/compress/archivers/zip/Simple8BitZipEncoding.java
+src/main/java/org/apache/commons/compress/archivers/zip/FallbackZipEncoding.java
+src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java
+src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZArchiveEntry.java
+src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java
+src/main/java/org/apache/commons/compress/compressors/xz/XZUtils.java
+src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveOutputStream.java
+src/main/java/org/apache/commons/compress/compressors/gzip/GzipCompressorOutputStream.java
+src/main/java/org/apache/commons/compress/compressors/z/ZCompressorInputStream.java
+src/main/java/org/apache/commons/compress/utils/CharsetNames.java
+src/main/java/org/apache/commons/compress/archivers/jar/JarArchiveInputStream.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipLong.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipConstants.java
+src/main/java/org/apache/commons/compress/compressors/pack200/Pack200CompressorOutputStream.java
+src/main/java/org/apache/commons/compress/archivers/jar/JarArchiveEntry.java
+src/main/java/org/apache/commons/compress/archivers/dump/DumpArchiveEntry.java
+src/main/java/org/apache/commons/compress/archivers/arj/ArjArchiveEntry.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipEightByteInteger.java
+src/main/java/org/apache/commons/compress/utils/IOUtils.java
+src/main/java/org/apache/commons/compress/compressors/pack200/Pack200CompressorInputStream.java
+src/main/java/org/apache/commons/compress/compressors/snappy/PureJavaCrc32C.java
+src/main/java/org/apache/commons/compress/compressors/xz/XZCompressorInputStream.java
+src/main/java/org/apache/commons/compress/archivers/dump/TapeInputStream.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipShort.java
+src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2Utils.java
+src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZMethod.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipEncodingHelper.java
+src/main/java/org/apache/commons/compress/compressors/xz/XZCompressorOutputStream.java
+src/main/java/org/apache/commons/compress/compressors/pack200/Pack200Utils.java
+src/main/java/org/apache/commons/compress/archivers/dump/DumpArchiveSummary.java
+src/main/java/org/apache/commons/compress/compressors/z/_internal_/InternalLZWInputStream.java
+src/main/java/org/apache/commons/compress/archivers/sevenz/AES256SHA256Decoder.java
+src/main/java/org/apache/commons/compress/archivers/zip/GeneralPurposeBit.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipEncoding.java
+src/main/java/org/apache/commons/compress/compressors/gzip/GzipUtils.java
+src/main/java/org/apache/commons/compress/compressors/FileNameUtil.java
+src/main/java/org/apache/commons/compress/compressors/deflate/DeflateCompressorInputStream.java
+src/main/java/org/apache/commons/compress/archivers/zip/UnshrinkingInputStream.java
+src/main/java/org/apache/commons/compress/archivers/zip/UnsupportedZipFeatureException.java
+src/main/java/org/apache/commons/compress/compressors/deflate/DeflateCompressorOutputStream.java
+src/main/java/org/apache/commons/compress/compressors/lzma/LZMACompressorInputStream.java
+src/test/java/org/apache/commons/compress/archivers/zip/Zip64SupportIT.java
+src/test/java/org/apache/commons/compress/archivers/zip/ZipFileTest.java
+src/test/java/org/apache/commons/compress/archivers/tar/TarArchiveOutputStreamTest.java
+src/test/java/org/apache/commons/compress/archivers/ZipTestCase.java
+src/test/java/org/apache/commons/compress/changes/ChangeSetTestCase.java
+src/test/java/org/apache/commons/compress/archivers/zip/X5455_ExtendedTimestampTest.java
+src/test/java/org/apache/commons/compress/compressors/Pack200TestCase.java
+src/test/java/org/apache/commons/compress/archivers/zip/Maven221MultiVolumeTest.java
+src/test/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStreamTest.java
+src/test/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStreamTest.java
+pom.xml
+findbugs-exclude-filter.xml
+RELEASE-NOTES.txt
+LICENSE.txt
+PROPOSAL.txt
+README.txt
+pmd-ruleset.xml
+NOTICE.txt
+src/changes/changes.xml
+src/site/xdoc/mail-lists.xml
+src/site/xdoc/download_compress.xml
+src/site/xdoc/zip.xml
+src/site/xdoc/examples.xml
+src/site/xdoc/security.xml
+src/site/xdoc/issue-tracking.xml
+
+## Seed and retrieved source files
+
+### SEED: src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java
+```java
+/*
+ *  Licensed to the Apache Software Foundation (ASF) under one or more
+ *  contributor license agreements.  See the NOTICE file distributed with
+ *  this work for additional information regarding copyright ownership.
+ *  The ASF licenses this file to You under the Apache License, Version 2.0
+ *  (the "License"); you may not use this file except in compliance with
+ *  the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ *
+ */
+package org.apache.commons.compress.archivers.zip;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.io.RandomAccessFile;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.zip.CRC32;
+import java.util.zip.Deflater;
+import java.util.zip.ZipException;
+
+import org.apache.commons.compress.archivers.ArchiveEntry;
+import org.apache.commons.compress.archivers.ArchiveOutputStream;
+import org.apache.commons.compress.utils.IOUtils;
+
+import static org.apache.commons.compress.archivers.zip.ZipConstants.DATA_DESCRIPTOR_MIN_VERSION;
+import static org.apache.commons.compress.archivers.zip.ZipConstants.DWORD;
+import static org.apache.commons.compress.archivers.zip.ZipConstants.INITIAL_VERSION;
+import static org.apache.commons.compress.archivers.zip.ZipConstants.SHORT;
+import static org.apache.commons.compress.archivers.zip.ZipConstants.WORD;
+import static org.apache.commons.compress.archivers.zip.ZipConstants.ZIP64_MAGIC;
+import static org.apache.commons.compress.archivers.zip.ZipConstants.ZIP64_MAGIC_SHORT;
+import static org.apache.commons.compress.archivers.zip.ZipConstants.ZIP64_MIN_VERSION;
+
+/**
+ * Reimplementation of {@link java.util.zip.ZipOutputStream
+ * java.util.zip.ZipOutputStream} that does handle the extended
+ * functionality of this package, especially internal/external file
+ * attributes and extra fields with different layouts for local file
+ * data and central directory entries.
+ *
+ * <p>This class will try to use {@link java.io.RandomAccessFile
+ * RandomAccessFile} when you know that the output is going to go to a
+ * file.</p>
+ *
+ * <p>If RandomAccessFile cannot be used, this implementation will use
+ * a Data Descriptor to store size and CRC information for {@link
+ * #DEFLATED DEFLATED} entries, this means, you don't need to
+ * calculate them yourself.  Unfortunately this is not possible for
+ * the {@link #STORED STORED} method, here setting the CRC and
+ * uncompressed size information is required before {@link
+ * #putArchiveEntry(ArchiveEntry)} can be called.</p>
+ *
+ * <p>As of Apache Commons Compress 1.3 it transparently supports Zip64
+ * extensions and thus individual entries and archives larger than 4
+ * GB or with more than 65536 entries in most cases but explicit
+ * control is provided via {@link #setUseZip64}.  If the stream can not
+ * user RandomAccessFile and you try to write a ZipArchiveEntry of
+ * unknown size then Zip64 extensions will be disabled by default.</p>
+ *
+ * @NotThreadSafe
+ */
+public class ZipArchiveOutputStream extends ArchiveOutputStream {
+
+    static final int BUFFER_SIZE = 512;
+
+    /** indicates if this archive is finished. protected for use in Jar implementation */
+    protected boolean finished = false;
+
+    /* 
+     * Apparently Deflater.setInput gets slowed down a lot on Sun JVMs
+     * when it gets handed a really big buffer.  See
+     * https://issues.apache.org/bugzilla/show_bug.cgi?id=45396
+     *
+     * Using a buffer size of 8 kB proved to be a good compromise
+     */
+    private static final int DEFLATER_BLOCK_SIZE = 8192;
+
+    /**
+     * Compression method for deflated entries.
+     */
+    public static final int DEFLATED = java.util.zip.ZipEntry.DEFLATED;
+
+    /**
+     * Default compression level for deflated entries.
+     */
+    public static final int DEFAULT_COMPRESSION = Deflater.DEFAULT_COMPRESSION;
+
+    /**
+     * Compression method for stored entries.
+     */
+    public static final int STORED = java.util.zip.ZipEntry.STORED;
+
+    /**
+     * default encoding for file names and comment.
+     */
+    static final String DEFAULT_ENCODING = ZipEncodingHelper.UTF8;
+
+    /**
+     * General purpose flag, which indicates that filenames are
+     * written in UTF-8.
+     * @deprecated use {@link GeneralPurposeBit#UFT8_NAMES_FLAG} instead
+     */
+    @Deprecated
+    public static final int EFS_FLAG = GeneralPurposeBit.UFT8_NAMES_FLAG;
+
+    private static final byte[] EMPTY = new byte[0];
+
+    /**
+     * Current entry.
+     */
+    private CurrentEntry entry;
+
+    /**
+     * The file comment.
+     */
+    private String comment = "";
+
+    /**
+     * Compression level for next entry.
+     */
+    private int level = DEFAULT_COMPRESSION;
+
+    /**
+     * Has the compression level changed when compared to the last
+     * entry?
+     */
+    private boolean hasCompressionLevelChanged = false;
+
+    /**
+     * Default compression method for next entry.
+     */
+    private int method = java.util.zip.ZipEntry.DEFLATED;
+
+    /**
+     * List of ZipArchiveEntries written so far.
+     */
+    private final List<ZipArchiveEntry> entries =
+        new LinkedList<ZipArchiveEntry>();
+
+    /**
+     * CRC instance to avoid parsing DEFLATED data twice.
+     */
+    private final CRC32 crc = new CRC32();
+
+    /**
+     * Count the bytes written to out.
+     */
+    private long written = 0;
+
+    /**
+     * Start of central directory.
+     */
+    private long cdOffset = 0;
+
+    /**
+     * Length of central directory.
+     */
+    private long cdLength = 0;
+
+    /**
+     * Helper, a 0 as ZipShort.
+     */
+    private static final byte[] ZERO = {0, 0};
+
+    /**
+     * Helper, a 0 as ZipLong.
+     */
+    private static final byte[] LZERO = {0, 0, 0, 0};
+
+    /**
+     * Holds the offsets of the LFH starts for each entry.
+     */
+    private final Map<ZipArchiveEntry, Long> offsets =
+        new HashMap<ZipArchiveEntry, Long>();
+
+    /**
+     * The encoding to use for filenames and the file comment.
+     *
+     * <p>For a list of possible values see <a
+     * href="http://java.sun.com/j2se/1.5.0/docs/guide/intl/encoding.doc.html">http://java.sun.com/j2se/1.5.0/docs/guide/intl/encoding.doc.html</a>.
+     * Defaults to UTF-8.</p>
+     */
+    private String encoding = DEFAULT_ENCODING;
+
+    /**
+     * The zip encoding to use for filenames and the file comment.
+     *
+     * This field is of internal use and will be set in {@link
+     * #setEncoding(String)}.
+     */
+    private ZipEncoding zipEncoding =
+        ZipEncodingHelper.getZipEncoding(DEFAULT_ENCODING);
+
+    /**
+     * This Deflater object is used for output.
+     *
+     */
+    protected final Deflater def = new Deflater(level, true);
+
+    /**
+     * This buffer serves as a Deflater.
+     *
+     */
+    private final byte[] buf = new byte[BUFFER_SIZE];
+
+    /**
+     * Optional random access output.
+     */
+    private final RandomAccessFile raf;
+
+    private final OutputStream out;
+
+    /**
+     * whether to use the general purpose bit flag when writing UTF-8
+     * filenames or not.
+     */
+    private boolean useUTF8Flag = true; 
+
+    /**
+     * Whether to encode non-encodable file names as UTF-8.
+     */
+    private boolean fallbackToUTF8 = false;
+
+    /**
+     * whether to create UnicodePathExtraField-s for each entry.
+     */
+    private UnicodeExtraFieldPolicy createUnicodeExtraFields = UnicodeExtraFieldPolicy.NEVER;
+
+    /**
+     * Whether anything inside this archive has used a ZIP64 feature.
+     *
+     * @since 1.3
+     */
+    private boolean hasUsedZip64 = false;
+
+    private Zip64Mode zip64Mode = Zip64Mode.AsNeeded;
+
+... [truncated]
+```
+
+### RETRIEVED: src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java
+```java
+/*
+ *  Licensed to the Apache Software Foundation (ASF) under one or more
+ *  contributor license agreements.  See the NOTICE file distributed with
+ *  this work for additional information regarding copyright ownership.
+ *  The ASF licenses this file to You under the Apache License, Version 2.0
+ *  (the "License"); you may not use this file except in compliance with
+ *  the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ *
+ */
+package org.apache.commons.compress.archivers.zip;
+
+import java.io.BufferedInputStream;
+import java.io.Closeable;
+import java.io.EOFException;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.RandomAccessFile;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Enumeration;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.zip.Inflater;
+import java.util.zip.InflaterInputStream;
+import java.util.zip.ZipException;
+
+import org.apache.commons.compress.utils.IOUtils;
+
+import static org.apache.commons.compress.archivers.zip.ZipConstants.DWORD;
+import static org.apache.commons.compress.archivers.zip.ZipConstants.SHORT;
+import static org.apache.commons.compress.archivers.zip.ZipConstants.WORD;
+import static org.apache.commons.compress.archivers.zip.ZipConstants.ZIP64_MAGIC;
+import static org.apache.commons.compress.archivers.zip.ZipConstants.ZIP64_MAGIC_SHORT;
+
+/**
+ * Replacement for <code>java.util.ZipFile</code>.
+ *
+ * <p>This class adds support for file name encodings other than UTF-8
+ * (which is required to work on ZIP files created by native zip tools
+ * and is able to skip a preamble like the one found in self
+ * extracting archives.  Furthermore it returns instances of
+ * <code>org.apache.commons.compress.archivers.zip.ZipArchiveEntry</code>
+ * instead of <code>java.util.zip.ZipEntry</code>.</p>
+ *
+ * <p>It doesn't extend <code>java.util.zip.ZipFile</code> as it would
+ * have to reimplement all methods anyway.  Like
+ * <code>java.util.ZipFile</code>, it uses RandomAccessFile under the
+ * covers and supports compressed and uncompressed entries.  As of
+ * Apache Commons Compress 1.3 it also transparently supports Zip64
+ * extensions and thus individual entries and archives larger than 4
+ * GB or with more than 65536 entries.</p>
+ *
+ * <p>The method signatures mimic the ones of
+ * <code>java.util.zip.ZipFile</code>, with a couple of exceptions:
+ *
+ * <ul>
+ *   <li>There is no getName method.</li>
+ *   <li>entries has been renamed to getEntries.</li>
+ *   <li>getEntries and getEntry return
+ *   <code>org.apache.commons.compress.archivers.zip.ZipArchiveEntry</code>
+ *   instances.</li>
+ *   <li>close is allowed to throw IOException.</li>
+ * </ul>
+ *
+ */
+public class ZipFile implements Closeable {
+    private static final int HASH_SIZE = 509;
+    static final int NIBLET_MASK = 0x0f;
+    static final int BYTE_SHIFT = 8;
+    private static final int POS_0 = 0;
+    private static final int POS_1 = 1;
+    private static final int POS_2 = 2;
+    private static final int POS_3 = 3;
+
+    /**
+     * List of entries in the order they appear inside the central
+     * directory.
+     */
+    private final List<ZipArchiveEntry> entries =
+        new LinkedList<ZipArchiveEntry>();
+
+    /**
+     * Maps String to list of ZipArchiveEntrys, name -> actual entries.
+     */
+    private final Map<String, LinkedList<ZipArchiveEntry>> nameMap =
+        new HashMap<String, LinkedList<ZipArchiveEntry>>(HASH_SIZE);
+
+    private static final class OffsetEntry {
+        private long headerOffset = -1;
+        private long dataOffset = -1;
+    }
+
+    /**
+     * The encoding to use for filenames and the file comment.
+     *
+     * <p>For a list of possible values see <a
+     * href="http://java.sun.com/j2se/1.5.0/docs/guide/intl/encoding.doc.html">http://java.sun.com/j2se/1.5.0/docs/guide/intl/encoding.doc.html</a>.
+     * Defaults to UTF-8.</p>
+     */
+    private final String encoding;
+
+    /**
+     * The zip encoding to use for filenames and the file comment.
+     */
+    private final ZipEncoding zipEncoding;
+
+    /**
+     * File name of actual source.
+     */
+    private final String archiveName;
+
+    /**
+     * The actual data source.
+     */
+    private final RandomAccessFile archive;
+
+    /**
+     * Whether to look for and use Unicode extra fields.
+     */
+    private final boolean useUnicodeExtraFields;
+
+    /**
+     * Whether the file is closed.
+     */
+    private boolean closed;
+
+    // cached buffers - must only be used locally in the class (COMPRESS-172 - reduce garbage collection)
+    private final byte[] DWORD_BUF = new byte[DWORD];
+    private final byte[] WORD_BUF = new byte[WORD];
+    private final byte[] CFH_BUF = new byte[CFH_LEN];
+    private final byte[] SHORT_BUF = new byte[SHORT];
+
+    /**
+     * Opens the given file for reading, assuming "UTF8" for file names.
+     *
+     * @param f the archive.
+     *
+     * @throws IOException if an error occurs while reading the file.
+     */
+    public ZipFile(File f) throws IOException {
+        this(f, ZipEncodingHelper.UTF8);
+    }
+
+    /**
+     * Opens the given file for reading, assuming "UTF8".
+     *
+     * @param name name of the archive.
+     *
+     * @throws IOException if an error occurs while reading the file.
+     */
+    public ZipFile(String name) throws IOException {
+        this(new File(name), ZipEncodingHelper.UTF8);
+    }
+
+    /**
+     * Opens the given file for reading, assuming the specified
+     * encoding for file names, scanning unicode extra fields.
+     *
+     * @param name name of the archive.
+     * @param encoding the encoding to use for file names, use null
+     * for the platform's default encoding
+     *
+     * @throws IOException if an error occurs while reading the file.
+     */
+    public ZipFile(String name, String encoding) throws IOException {
+        this(new File(name), encoding, true);
+    }
+
+    /**
+     * Opens the given file for reading, assuming the specified
+     * encoding for file names and scanning for unicode extra fields.
+     *
+     * @param f the archive.
+     * @param encoding the encoding to use for file names, use null
+     * for the platform's default encoding
+     *
+     * @throws IOException if an error occurs while reading the file.
+     */
+    public ZipFile(File f, String encoding) throws IOException {
+        this(f, encoding, true);
+    }
+
+    /**
+     * Opens the given file for reading, assuming the specified
+     * encoding for file names.
+     *
+     * @param f the archive.
+     * @param encoding the encoding to use for file names, use null
+     * for the platform's default encoding
+     * @param useUnicodeExtraFields whether to use InfoZIP Unicode
+     * Extra Fields (if present) to set the file names.
+     *
+     * @throws IOException if an error occurs while reading the file.
+     */
+    public ZipFile(File f, String encoding, boolean useUnicodeExtraFields)
+        throws IOException {
+        this.archiveName = f.getAbsolutePath();
+        this.encoding = encoding;
+        this.zipEncoding = ZipEncodingHelper.getZipEncoding(encoding);
+        this.useUnicodeExtraFields = useUnicodeExtraFields;
+        archive = new RandomAccessFile(f, "r");
+        boolean success = false;
+        try {
+            Map<ZipArchiveEntry, NameAndComment> entriesWithoutUTF8Flag =
+                populateFromCentralDirectory();
+            resolveLocalFileHeaderData(entriesWithoutUTF8Flag);
+            success = true;
+        } finally {
+            if (!success) {
+                closed = true;
+                IOUti
+... [truncated]
+```
+
+### RETRIEVED: src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveEntry.java
+```java
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+package org.apache.commons.compress.archivers.tar;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.Date;
+import java.util.Locale;
+
+import org.apache.commons.compress.archivers.ArchiveEntry;
+import org.apache.commons.compress.archivers.zip.ZipEncoding;
+import org.apache.commons.compress.utils.ArchiveUtils;
+
+/**
+ * This class represents an entry in a Tar archive. It consists
+ * of the entry's header, as well as the entry's File. Entries
+ * can be instantiated in one of three ways, depending on how
+ * they are to be used.
+ * <p>
+ * TarEntries that are created from the header bytes read from
+ * an archive are instantiated with the TarEntry( byte[] )
+ * constructor. These entries will be used when extracting from
+ * or listing the contents of an archive. These entries have their
+ * header filled in using the header bytes. They also set the File
+ * to null, since they reference an archive entry not a file.
+ * <p>
+ * TarEntries that are created from Files that are to be written
+ * into an archive are instantiated with the TarEntry( File )
+ * constructor. These entries have their header filled in using
+ * the File's information. They also keep a reference to the File
+ * for convenience when writing entries.
+ * <p>
+ * Finally, TarEntries can be constructed from nothing but a name.
+ * This allows the programmer to construct the entry by hand, for
+ * instance when only an InputStream is available for writing to
+ * the archive, and the header information is constructed from
+ * other information. In this case the header fields are set to
+ * defaults and the File is set to null.
+ *
+ * <p>
+ * The C structure for a Tar Entry's header is:
+ * <pre>
+ * struct header {
+ * char name[100];     // TarConstants.NAMELEN    - offset   0
+ * char mode[8];       // TarConstants.MODELEN    - offset 100
+ * char uid[8];        // TarConstants.UIDLEN     - offset 108
+ * char gid[8];        // TarConstants.GIDLEN     - offset 116
+ * char size[12];      // TarConstants.SIZELEN    - offset 124
+ * char mtime[12];     // TarConstants.MODTIMELEN - offset 136
+ * char chksum[8];     // TarConstants.CHKSUMLEN  - offset 148
+ * char linkflag[1];   //                         - offset 156
+ * char linkname[100]; // TarConstants.NAMELEN    - offset 157
+ * The following fields are only present in new-style POSIX tar archives:
+ * char magic[6];      // TarConstants.MAGICLEN   - offset 257
+ * char version[2];    // TarConstants.VERSIONLEN - offset 263
+ * char uname[32];     // TarConstants.UNAMELEN   - offset 265
+ * char gname[32];     // TarConstants.GNAMELEN   - offset 297
+ * char devmajor[8];   // TarConstants.DEVLEN     - offset 329
+ * char devminor[8];   // TarConstants.DEVLEN     - offset 337
+ * char prefix[155];   // TarConstants.PREFIXLEN  - offset 345
+ * // Used if "name" field is not long enough to hold the path
+ * char pad[12];       // NULs                    - offset 500
+ * } header;
+ * All unused bytes are set to null.
+ * New-style GNU tar files are slightly different from the above.
+ * For values of size larger than 077777777777L (11 7s)
+ * or uid and gid larger than 07777777L (7 7s)
+ * the sign bit of the first byte is set, and the rest of the
+ * field is the binary representation of the number.
+ * See TarUtils.parseOctalOrBinary.
+ * </pre>
+ * 
+ * <p>
+ * The C structure for a old GNU Tar Entry's header is:
+ * <pre>
+ * struct oldgnu_header {
+ * char unused_pad1[345]; // TarConstants.PAD1LEN_GNU       - offset 0
+ * char atime[12];        // TarConstants.ATIMELEN_GNU      - offset 345
+ * char ctime[12];        // TarConstants.CTIMELEN_GNU      - offset 357
+ * char offset[12];       // TarConstants.OFFSETLEN_GNU     - offset 369
+ * char longnames[4];     // TarConstants.LONGNAMESLEN_GNU  - offset 381
+ * char unused_pad2;      // TarConstants.PAD2LEN_GNU       - offset 385
+ * struct sparse sp[4];   // TarConstants.SPARSELEN_GNU     - offset 386
+ * char isextended;       // TarConstants.ISEXTENDEDLEN_GNU - offset 482
+ * char realsize[12];     // TarConstants.REALSIZELEN_GNU   - offset 483
+ * char unused_pad[17];   // TarConstants.PAD3LEN_GNU       - offset 495
+ * };
+ * </pre>
+ * Whereas, "struct sparse" is:
+ * <pre>
+ * struct sparse {
+ * char offset[12];   // offset 0
+ * char numbytes[12]; // offset 12
+ * };
+ * </pre>
+ *
+ * @NotThreadSafe
+ */
+
+public class TarArchiveEntry implements TarConstants, ArchiveEntry {
+    /** The entry's name. */
+    private String name = "";
+
+    /** The entry's permission mode. */
+    private int mode;
+
+    /** The entry's user id. */
+    private int userId = 0;
+
+    /** The entry's group id. */
+    private int groupId = 0;
+
+    /** The entry's size. */
+    private long size = 0;
+
+    /** The entry's modification time. */
+    private long modTime;
+
+    /** If the header checksum is reasonably correct. */
+    private boolean checkSumOK;
+
+    /** The entry's link flag. */
+    private byte linkFlag;
+
+    /** The entry's link name. */
+    private String linkName = "";
+
+    /** The entry's magic tag. */
+    private String magic = MAGIC_POSIX;
+    /** The version of the format */
+    private String version = VERSION_POSIX;
+
+    /** The entry's user name. */
+    private String userName;
+
+    /** The entry's group name. */
+    private String groupName = "";
+
+    /** The entry's major device number. */
+    private int devMajor = 0;
+
+    /** The entry's minor device number. */
+    private int devMinor = 0;
+
+    /** If an extension sparse header follows. */
+    private boolean isExtended;
+
+    /** The entry's real size in case of a sparse file. */
+    private long realSize;
+
+    /** The entry's file reference */
+    private final File file;
+
+    /** Maximum length of a user's name in the tar file */
+    public static final int MAX_NAMELEN = 31;
+
+    /** Default permissions bits for directories */
+    public static final int DEFAULT_DIR_MODE = 040755;
+
+    /** Default permissions bits for files */
+    public static final int DEFAULT_FILE_MODE = 0100644;
+
+    /** Convert millis to seconds */
+    public static final int MILLIS_PER_SECOND = 1000;
+
+    /**
+     * Construct an empty entry and prepares the header values.
+     */
+    private TarArchiveEntry() {
+        String user = System.getProperty("user.name", "");
+
+        if (user.length() > MAX_NAMELEN) {
+            user = user.substring(0, MAX_NAMELEN);
+        }
+
+        this.userName = user;
+        this.file = null;
+    }
+
+    /**
+     * Construct an entry with only a name. This allows the programmer
+     * to construct the entry's header "by hand". File is set to null.
+     *
+     * @param name the entry name
+     */
+    public TarArchiveEntry(String name) {
+        this(name, false);
+    }
+
+    /**
+     * Construct an entry with only a name. This allows the programmer
+     * to construct the entry's header "by hand". File is set to null.
+     *
+     * @param name the entry name
+     * @param preserveLeadingSlashes whether to allow leading slashes
+     * in the name.
+     * 
+     * @since 1.1
+     */
+    public TarArchiveEntry(String name, boolean preserveLeadingSlashes) {
+        this();
+
+        name = normalizeFileName(name, preserveLeadingSlashes);
+        boolean isDir = name.endsWith("/");
+
+        th
+... [truncated]
+```
+
+### RETRIEVED: src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java
+```java
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+package org.apache.commons.compress.archivers.zip;
+
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.EOFException;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.PushbackInputStream;
+import java.nio.ByteBuffer;
+import java.util.zip.CRC32;
+import java.util.zip.DataFormatException;
+import java.util.zip.Inflater;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipException;
+
+import org.apache.commons.compress.archivers.ArchiveEntry;
+import org.apache.commons.compress.archivers.ArchiveInputStream;
+import org.apache.commons.compress.utils.IOUtils;
+
+import static org.apache.commons.compress.archivers.zip.ZipConstants.DWORD;
+import static org.apache.commons.compress.archivers.zip.ZipConstants.SHORT;
+import static org.apache.commons.compress.archivers.zip.ZipConstants.WORD;
+import static org.apache.commons.compress.archivers.zip.ZipConstants.ZIP64_MAGIC;
+
+/**
+ * Implements an input stream that can read Zip archives.
+ *
+ * <p>Note that {@link ZipArchiveEntry#getSize()} may return -1 if the
+ * DEFLATE algorithm is used, as the size information is not available
+ * from the header.</p>
+ *
+ * <p>The {@link ZipFile} class is preferred when reading from files.</p>
+ *
+ * <p>As of Apache Commons Compress it transparently supports Zip64
+ * extensions and thus individual entries and archives larger than 4
+ * GB or with more than 65536 entries.</p>
+ *
+ * @see ZipFile
+ * @NotThreadSafe
+ */
+public class ZipArchiveInputStream extends ArchiveInputStream {
+
+    /** The zip encoding to use for filenames and the file comment. */
+    private final ZipEncoding zipEncoding;
+
+    /** Whether to look for and use Unicode extra fields. */
+    private final boolean useUnicodeExtraFields;
+
+    /** Wrapped stream, will always be a PushbackInputStream. */
+    private final InputStream in;
+
+    /** Inflater used for all deflated entries. */
+    private final Inflater inf = new Inflater(true);
+
+    /** Buffer used to read from the wrapped stream. */
+    private final ByteBuffer buf = ByteBuffer.allocate(ZipArchiveOutputStream.BUFFER_SIZE);
+
+    /** The entry that is currently being read. */
+    private CurrentEntry current = null;
+
+    /** Whether the stream has been closed. */
+    private boolean closed = false;
+
+    /** Whether the stream has reached the central directory - and thus found all entries. */
+    private boolean hitCentralDirectory = false;
+
+    /**
+     * When reading a stored entry that uses the data descriptor this
+     * stream has to read the full entry and caches it.  This is the
+     * cache.
+     */
+    private ByteArrayInputStream lastStoredEntry = null;
+
+    /** Whether the stream will try to read STORED entries that use a data descriptor. */
+    private boolean allowStoredEntriesWithDataDescriptor = false;
+
+    private static final int LFH_LEN = 30;
+    /*
+      local file header signature     WORD
+      version needed to extract       SHORT
+      general purpose bit flag        SHORT
+      compression method              SHORT
+      last mod file time              SHORT
+      last mod file date              SHORT
+      crc-32                          WORD
+      compressed size                 WORD
+      uncompressed size               WORD
+      file name length                SHORT
+      extra field length              SHORT
+    */
+
+    private static final int CFH_LEN = 46;
+    /*
+        central file header signature   WORD
+        version made by                 SHORT
+        version needed to extract       SHORT
+        general purpose bit flag        SHORT
+        compression method              SHORT
+        last mod file time              SHORT
+        last mod file date              SHORT
+        crc-32                          WORD
+        compressed size                 WORD
+        uncompressed size               WORD
+        file name length                SHORT
+        extra field length              SHORT
+        file comment length             SHORT
+        disk number start               SHORT
+        internal file attributes        SHORT
+        external file attributes        WORD
+        relative offset of local header WORD
+    */
+
+    private static final long TWO_EXP_32 = ZIP64_MAGIC + 1;
+
+    // cached buffers - must only be used locally in the class (COMPRESS-172 - reduce garbage collection)
+    private final byte[] LFH_BUF = new byte[LFH_LEN];
+    private final byte[] SKIP_BUF = new byte[1024];
+    private final byte[] SHORT_BUF = new byte[SHORT];
+    private final byte[] WORD_BUF = new byte[WORD];
+    private final byte[] TWO_DWORD_BUF = new byte[2 * DWORD];
+
+    private int entriesRead = 0;
+
+    public ZipArchiveInputStream(InputStream inputStream) {
+        this(inputStream, ZipEncodingHelper.UTF8);
+    }
+
+    /**
+     * @param encoding the encoding to use for file names, use null
+     * for the platform's default encoding
+     * @since 1.5
+     */
+    public ZipArchiveInputStream(InputStream inputStream, String encoding) {
+        this(inputStream, encoding, true);
+    }
+
+    /**
+     * @param encoding the encoding to use for file names, use null
+     * for the platform's default encoding
+     * @param useUnicodeExtraFields whether to use InfoZIP Unicode
+     * Extra Fields (if present) to set the file names.
+     */
+    public ZipArchiveInputStream(InputStream inputStream, String encoding, boolean useUnicodeExtraFields) {
+        this(inputStream, encoding, useUnicodeExtraFields, false);
+    }
+
+    /**
+     * @param encoding the encoding to use for file names, use null
+     * for the platform's default encoding
+     * @param useUnicodeExtraFields whether to use InfoZIP Unicode
+     * Extra Fields (if present) to set the file names.
+     * @param allowStoredEntriesWithDataDescriptor whether the stream
+     * will try to read STORED entries that use a data descriptor
+     * @since 1.1
+     */
+    public ZipArchiveInputStream(InputStream inputStream,
+                                 String encoding,
+                                 boolean useUnicodeExtraFields,
+                                 boolean allowStoredEntriesWithDataDescriptor) {
+        zipEncoding = ZipEncodingHelper.getZipEncoding(encoding);
+        this.useUnicodeExtraFields = useUnicodeExtraFields;
+        in = new PushbackInputStream(inputStream, buf.capacity());
+        this.allowStoredEntriesWithDataDescriptor =
+            allowStoredEntriesWithDataDescriptor;
+        // haven't read anything so far
+        buf.limit(0);
+    }
+
+    public ZipArchiveEntry getNextZipEntry() throws IOException {
+        boolean firstEntry = true;
+        if (closed || hitCentralDirectory) {
+            return null;
+        }
+        if (current != null) {
+            closeEntry();
+            firstEntry = false;
+        }
+
+        try {
+            if (firstEntry) {
+                // split archives have a special signature before the
+                // first local file header - look for it and fail with
+                // the appropriate error message if this is a split
+                // archive.
+                readFirstLocalFileHeader(LFH_BUF);
+            } else {
+          
+... [truncated]
+```
+
+## Dependency information (parent revision)
+
+### Dependency signatures: src/main/java/org/apache/commons/compress/archivers/ArchiveEntry.java
+```java
+package org.apache.commons.compress.archivers;
+import java.util.Date;
+public interface ArchiveEntry {
+    public String getName();
+    public long getSize();
+    public static final long SIZE_UNKNOWN = -1;
+    public boolean isDirectory();
+    public Date getLastModifiedDate();
+```
+
+### Dependency signatures: src/main/java/org/apache/commons/compress/archivers/ArchiveOutputStream.java
+```java
+package org.apache.commons.compress.archivers;
+import java.io.File;
+import java.io.IOException;
+import java.io.OutputStream;
+public abstract class ArchiveOutputStream extends OutputStream {
+    private final byte[] oneByte = new byte[1];
+    static final int BYTE_MASK = 0xFF;
+    private long bytesWritten = 0;
+    public abstract void putArchiveEntry(ArchiveEntry entry) throws IOException;
+    public abstract void closeArchiveEntry() throws IOException;
+    public abstract void finish() throws IOException;
+    public abstract ArchiveEntry createArchiveEntry(File inputFile, String entryName) throws IOException;
+    public void write(int b) throws IOException {
+    protected void count(int written) {
+    protected void count(long written) {
+    public int getCount() {
+    public long getBytesWritten() {
+    public boolean canWriteEntryData(ArchiveEntry archiveEntry) {
+```
+
+### Dependency signatures: src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java
+```java
+package org.apache.commons.compress.archivers;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import org.apache.commons.compress.archivers.ar.ArArchiveInputStream;
+import org.apache.commons.compress.archivers.ar.ArArchiveOutputStream;
+import org.apache.commons.compress.archivers.arj.ArjArchiveInputStream;
+import org.apache.commons.compress.archivers.cpio.CpioArchiveInputStream;
+import org.apache.commons.compress.archivers.cpio.CpioArchiveOutputStream;
+import org.apache.commons.compress.archivers.dump.DumpArchiveInputStream;
+import org.apache.commons.compress.archivers.jar.JarArchiveInputStream;
+import org.apache.commons.compress.archivers.jar.JarArchiveOutputStream;
+import org.apache.commons.compress.archivers.sevenz.SevenZFile;
+import org.apache.commons.compress.archivers.tar.TarArchiveInputStream;
+import org.apache.commons.compress.archivers.tar.TarArchiveOutputStream;
+import org.apache.commons.compress.archivers.zip.ZipArchiveInputStream;
+import org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream;
+import org.apache.commons.compress.utils.IOUtils;
+public class ArchiveStreamFactory {
+    public static final String AR = "ar";
+    public static final String ARJ = "arj";
+    public static final String CPIO = "cpio";
+    public static final String DUMP = "dump";
+    public static final String JAR = "jar";
+    public static final String TAR = "tar";
+    public static final String ZIP = "zip";
+    public static final String SEVEN_Z = "7z";
+    private String entryEncoding = null;
+    public String getEntryEncoding() {
+    public void setEntryEncoding(String entryEncoding) {
+    public ArchiveInputStream createArchiveInputStream(
+            final String archiverName, final InputStream in)
+    public ArchiveOutputStream createArchiveOutputStream(
+            final String archiverName, final OutputStream out)
+    public ArchiveInputStream createArchiveInputStream(final InputStream in)
+        final byte[] signature = new byte[12];
+            final byte[] dumpsig = new byte[32];
+            final byte[] tarheader = new byte[512];
+```
+
+### Dependency signatures: src/main/java/org/apache/commons/compress/archivers/jar/JarArchiveOutputStream.java
+```java
+package org.apache.commons.compress.archivers.jar;
+import java.io.IOException;
+import java.io.OutputStream;
+import org.apache.commons.compress.archivers.ArchiveEntry;
+import org.apache.commons.compress.archivers.zip.JarMarker;
+import org.apache.commons.compress.archivers.zip.ZipArchiveEntry;
+import org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream;
+public class JarArchiveOutputStream extends ZipArchiveOutputStream {
+    private boolean jarMarkerAdded = false;
+    public JarArchiveOutputStream(final OutputStream out) {
+    public void putArchiveEntry(ArchiveEntry ze) throws IOException {
+```
+
+### Dependency signatures: src/main/java/org/apache/commons/compress/archivers/zip/ExtraFieldUtils.java
+```java
+package org.apache.commons.compress.archivers.zip;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.zip.ZipException;
+public class ExtraFieldUtils {
+    private static final int WORD = 4;
+    private static final Map<ZipShort, Class<?>> implementations;
+    static {
+    public static void register(Class<?> c) {
+    public static ZipExtraField createExtraField(ZipShort headerId)
+    public static ZipExtraField[] parse(byte[] data) throws ZipException {
+    public static ZipExtraField[] parse(byte[] data, boolean local)
+    public static ZipExtraField[] parse(byte[] data, boolean local,
+                default:
+    public static byte[] mergeLocalFileDataData(ZipExtraField[] data) {
+        final boolean lastIsUnparseableHolder = data.length > 0
+    public static byte[] mergeCentralDirectoryData(ZipExtraField[] data) {
+        final boolean lastIsUnparseableHolder = data.length > 0
+    public static final class UnparseableExtraField {
+        public static final int THROW_KEY = 0;
+        public static final int SKIP_KEY = 1;
+        public static final int READ_KEY = 2;
+        public static final UnparseableExtraField THROW
+        public static final UnparseableExtraField SKIP
+        public static final UnparseableExtraField READ
+        private final int key;
+        private UnparseableExtraField(int k) {
+        public int getKey() { return key; }
+```
+
+### Dependency signatures: src/main/java/org/apache/commons/compress/archivers/zip/GeneralPurposeBit.java
+```java
+package org.apache.commons.compress.archivers.zip;
+public final class GeneralPurposeBit {
+    private static final int ENCRYPTION_FLAG = 1 << 0;
+    private static final int SLIDING_DICTIONARY_SIZE_FLAG = 1 << 1;
+    private static final int NUMBER_OF_SHANNON_FANO_TREES_FLAG = 1 << 2;
+    private static final int DATA_DESCRIPTOR_FLAG = 1 << 3;
+    private static final int STRONG_ENCRYPTION_FLAG = 1 << 6;
+    public static final int UFT8_NAMES_FLAG = 1 << 11;
+    private boolean languageEncodingFlag = false;
+    private boolean dataDescriptorFlag = false;
+    private boolean encryptionFlag = false;
+    private boolean strongEncryptionFlag = false;
+    private int slidingDictionarySize;
+    private int numberOfShannonFanoTrees;
+    public GeneralPurposeBit() {
+    public boolean usesUTF8ForNames() {
+    public void useUTF8ForNames(boolean b) {
+    public boolean usesDataDescriptor() {
+    public void useDataDescriptor(boolean b) {
+    public boolean usesEncryption() {
+    public void useEncryption(boolean b) {
+    public boolean usesStrongEncryption() {
+    public void useStrongEncryption(boolean b) {
+    public byte[] encode() {
+    public static GeneralPurposeBit parse(final byte[] data, final int offset) {
+        final int generalPurposeFlag = ZipShort.getValue(data, offset);
+    public int hashCode() {
+    public boolean equals(Object o) {
+```
+
+### Dependency signatures: src/main/java/org/apache/commons/compress/archivers/zip/UnicodeCommentExtraField.java
+```java
+package org.apache.commons.compress.archivers.zip;
+public class UnicodeCommentExtraField extends AbstractUnicodeExtraField {
+    public static final ZipShort UCOM_ID = new ZipShort(0x6375);
+    public UnicodeCommentExtraField () {
+    public UnicodeCommentExtraField(String text, byte[] bytes, int off,
+    public UnicodeCommentExtraField(String comment, byte[] bytes) {
+    public ZipShort getHeaderId() {
+```
+
+### Dependency signatures: src/main/java/org/apache/commons/compress/archivers/zip/UnicodePathExtraField.java
+```java
+package org.apache.commons.compress.archivers.zip;
+public class UnicodePathExtraField extends AbstractUnicodeExtraField {
+    public static final ZipShort UPATH_ID = new ZipShort(0x7075);
+    public UnicodePathExtraField () {
+    public UnicodePathExtraField(String text, byte[] bytes, int off, int len) {
+    public UnicodePathExtraField(String name, byte[] bytes) {
+    public ZipShort getHeaderId() {
+```
+
+### Dependency signatures: src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java
+```java
+package org.apache.commons.compress.archivers.zip;
+import java.util.zip.ZipException;
+import static org.apache.commons.compress.archivers.zip.ZipConstants.DWORD;
+import static org.apache.commons.compress.archivers.zip.ZipConstants.WORD;
+public class Zip64ExtendedInformationExtraField implements ZipExtraField {
+    static final ZipShort HEADER_ID = new ZipShort(0x0001);
+    private static final String LFH_MUST_HAVE_BOTH_SIZES_MSG =
+    private static final byte[] EMPTY = new byte[0];
+    private ZipEightByteInteger size, compressedSize, relativeHeaderOffset;
+    private ZipLong diskStart;
+    private byte[] rawCentralDirectoryData;
+    public Zip64ExtendedInformationExtraField() { }
+    public Zip64ExtendedInformationExtraField(ZipEightByteInteger size,
+    public Zip64ExtendedInformationExtraField(ZipEightByteInteger size,
+    public ZipShort getHeaderId() {
+    public ZipShort getLocalFileDataLength() {
+    public ZipShort getCentralDirectoryLength() {
+    public byte[] getLocalFileDataData() {
+    public byte[] getCentralDirectoryData() {
+    public void parseFromLocalFileData(byte[] buffer, int offset, int length)
+    public void parseFromCentralDirectoryData(byte[] buffer, int offset,
+    public void reparseCentralDirectoryData(boolean hasUncompressedSize,
+    public ZipEightByteInteger getSize() {
+    public void setSize(ZipEightByteInteger size) {
+    public ZipEightByteInteger getCompressedSize() {
+    public void setCompressedSize(ZipEightByteInteger compressedSize) {
+    public ZipEightByteInteger getRelativeHeaderOffset() {
+    public void setRelativeHeaderOffset(ZipEightByteInteger rho) {
+    public ZipLong getDiskStartNumber() {
+    public void setDiskStartNumber(ZipLong ds) {
+    private int addSizes(byte[] data) {
+```
+
+### Dependency signatures: src/main/java/org/apache/commons/compress/archivers/zip/Zip64Mode.java
+```java
+package org.apache.commons.compress.archivers.zip;
+public enum Zip64Mode {
+```
+
+### Dependency signatures: src/main/java/org/apache/commons/compress/archivers/zip/Zip64RequiredException.java
+```java
+package org.apache.commons.compress.archivers.zip;
+import java.util.zip.ZipException;
+public class Zip64RequiredException extends ZipException {
+    private static final long serialVersionUID = 20110809L;
+    static String getEntryTooBigMessage(ZipArchiveEntry ze) {
+    static final String ARCHIVE_TOO_BIG_MESSAGE =
+    static final String TOO_MANY_ENTRIES_MESSAGE =
+    public Zip64RequiredException(String reason) {
+```
+
+### Dependency signatures: src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java
+```java
+package org.apache.commons.compress.archivers.zip;
+import org.apache.commons.compress.archivers.ArchiveEntry;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+i
+... [truncated]
+```
+
+## Task
+Using the information above, return the JSON object now: up to 10 predictions, most likely first, every path copied exactly from the allowed candidate paths list.

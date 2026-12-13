@@ -1,0 +1,208 @@
+{
+  "artifact_type": "context_ablation_run",
+  "is_synthetic": false,
+  "task": {
+    "task_id": "ripple-ant-ivy-IVY-681",
+    "source_name": "Ripple issue-linked change dataset (record instance-00028; used for candidate discovery and cross-check only)",
+    "source_url": "https://github.com/se-doubleblind/ripple",
+    "repository_url": "https://github.com/apache/ant-ivy",
+    "issue_url": "https://issues.apache.org/jira/browse/IVY-681",
+    "issue_text_source": "ASF Jira REST API v2 issue IVY-681 fields created,summary,description; retrieved 2026-11-06T02:43:53+00:00; https://issues.apache.org/jira/rest/api/2/issue/IVY-681?fields=created,summary,description",
+    "issue_created_at": "2007-12-19T18:46:47.671+00:00",
+    "target_sha": "8b9280c8ab2b26ca717c5aaa0b82352f8dcf130f",
+    "parent_sha": "56c3991ddafc2ec189b159cdaebabede72040ba4",
+    "target_first_parent": "56c3991ddafc2ec189b159cdaebabede72040ba4",
+    "target_committer_at": "2008-04-05T08:56:51Z",
+    "changed_paths_reference": [
+      "CHANGES.txt",
+      "src/java/org/apache/ivy/core/resolve/IvyNode.java",
+      "src/java/org/apache/ivy/core/resolve/ResolveEngine.java",
+      "src/java/org/apache/ivy/core/resolve/VisitNode.java",
+      "test/java/org/apache/ivy/core/resolve/ResolveTest.java",
+      "test/repositories/2/mod5.1/art51A-4.3.jar",
+      "test/repositories/2/mod5.1/ivy-4.3.xml",
+      "test/repositories/2/mod6.1/ivy-1.4.xml"
+    ],
+    "selection_decision": "From scripts/screen_tasks.py: Jira creation time precedes the target commit, the recorded parent is the target's first parent, and labels are the complete parent-to-target Git diff path set. Confirmed by the reviewers named in cleaning_decisions. Ripple impact-set-files is not used as ground truth.",
+    "cleaning_decisions": [
+      "Ground truth is the exact Git diff path set from parent to target; do not substitute Ripple impact-set-files.",
+      "Issue text is the Jira summary and opening problem statement, manually cleaned: follow-up discussion, contact details and any fix description removed; no patch, commit message or changed-file list is included.",
+      "Reviewed by Atharva + Janvi on 2026-12-12."
+    ]
+  },
+  "predictor_input_policy": {
+    "condition": "C2_CAND",
+    "allowed": [
+      "cleaned issue text",
+      "candidate paths selected from the parent tree (production Java, tests, non-Java text files; label-free rule)",
+      "seed and lexically retrieved source files",
+      "dependency signatures"
+    ],
+    "context_manifest": "20261213T090059.203572Z_C2_CAND_context.json",
+    "prompt_file": "20261213T090059.203572Z_C2_CAND_prompt.txt",
+    "target_sha_or_patch_content_in_prompt": false,
+    "ground_truth_label_list_in_prompt": false,
+    "changed_paths_appear_only_as_parent_tree_entries": true,
+    "constraint_type": "candidate-list prompt constraint; strict validation still enforced after generation"
+  },
+  "run_meta": {
+    "repeat_index": 1,
+    "prompt_chars": 50485,
+    "prompt_truncation_suspected": null,
+    "environment": {
+      "python_version": "3.11.9",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "ollama_version": "0.40.22",
+      "cia_git_commit": "c103021b95796feb725773eadc5fa502d374c965"
+    }
+  },
+  "baselines": {
+    "seed_path": "src/java/org/apache/ivy/core/resolve/ResolveEngine.java",
+    "seed_selection": "first deterministic lexical source rank from request text against parent snapshot",
+    "dependency": {
+      "ranked_paths": [
+        "src/java/org/apache/ivy/core/resolve/ResolveEngine.java",
+        "src/java/org/apache/ivy/Ivy.java",
+        "src/java/org/apache/ivy/core/check/CheckEngine.java",
+        "src/java/org/apache/ivy/core/install/InstallEngine.java",
+        "src/java/org/apache/ivy/core/report/ConfigurationResolveReport.java",
+        "src/java/org/apache/ivy/core/repository/RepositoryManagementEngine.java",
+        "src/java/org/apache/ivy/core/resolve/ResolveData.java",
+        "src/java/org/apache/ivy/core/resolve/ResolveOptions.java",
+        "src/java/org/apache/ivy/core/resolve/VisitNode.java",
+        "src/java/org/apache/ivy/plugins/parser/m2/PomModuleDescriptorParser.java"
+      ],
+      "metrics": {
+        "precision": 0.2,
+        "recall": 0.25,
+        "f1": 0.22222222222222224,
+        "recall_at_5": 0.125,
+        "recall_at_10": 0.25,
+        "true_positives": 2,
+        "predicted_count": 10,
+        "reference_count": 8
+      }
+    },
+    "historical_cochange": {
+      "ranked_paths": [
+        "src/java/org/apache/ivy/core/resolve/ResolveEngine.java",
+        "CHANGES.txt",
+        "src/java/org/apache/ivy/core/resolve/IvyNode.java",
+        "test/java/org/apache/ivy/core/resolve/ResolveTest.java",
+        "src/java/org/apache/ivy/core/settings/IvySettings.java",
+        "src/java/org/apache/ivy/Ivy.java",
+        "src/java/org/apache/ivy/core/install/InstallEngine.java",
+        "src/java/org/apache/ivy/core/resolve/DownloadOptions.java",
+        "src/java/org/apache/ivy/core/resolve/ResolveData.java",
+        "src/java/org/apache/ivy/core/retrieve/RetrieveEngine.java"
+      ],
+      "history_anchor_commit": "56c3991ddafc2ec189b159cdaebabede72040ba4",
+      "metrics": {
+        "precision": 0.4,
+        "recall": 0.5,
+        "f1": 0.4444444444444445,
+        "recall_at_5": 0.5,
+        "recall_at_10": 0.5,
+        "true_positives": 4,
+        "predicted_count": 10,
+        "reference_count": 8
+      }
+    }
+  },
+  "model_run": {
+    "task_id": "ripple-ant-ivy-IVY-681",
+    "run_kind": "context_ablation_run",
+    "run_started_at": "2026-12-13T09:00:40.041Z",
+    "condition": "C2_CAND",
+    "source_commit": "56c3991ddafc2ec189b159cdaebabede72040ba4",
+    "provider_name": "ollama",
+    "model_id": "qwen2.5-coder:7b",
+    "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "status": "ok",
+    "prompt_sha256": "e186d97ce55f9c1a2d1ff01563331bb274b7be4aa6a633725ea3f5c4e5d14dab",
+    "temperature": 0.0,
+    "max_output_tokens": 2048,
+    "latency_ms": 19161.728,
+    "input_tokens": 10673,
+    "output_tokens": 640,
+    "generation_settings": {
+      "temperature": 0.0,
+      "seed": 42,
+      "top_p": 1.0,
+      "top_k": 40,
+      "repeat_penalty": 1.0,
+      "num_ctx": 32768,
+      "num_predict": 2048,
+      "format": "json",
+      "stream": false
+    },
+    "provider_metrics": {
+      "total_duration_ns": 19116135000,
+      "load_duration_ns": 21037000,
+      "prompt_eval_duration_ns": 1378764000,
+      "eval_duration_ns": 17602812000
+    },
+    "predictions": [
+      {
+        "path": "src/java/org/apache/ivy/core/resolve/ResolveEngine.java",
+        "rationale": "The change request involves resolving multiple versions of a module and Ivy uses the first set of configurations it sees. This suggests that changes might be made to the ResolveEngine to handle configuration settings more accurately."
+      },
+      {
+        "path": "src/java/org/apache/ivy/core/resolve/IvyNode.java",
+        "rationale": "IvyNode is involved in the resolution process, and changes to how configurations are handled might affect this class. It's likely that IvyNode will need to be updated to correctly manage configuration settings."
+      },
+      {
+        "path": "src/java/org/apache/ivy/core/resolve/VisitNode.java",
+        "rationale": "VisitNode is used during the resolution process to visit and process nodes. Changes to how configurations are handled might require updates to VisitNode to ensure it respects the correct configuration settings."
+      },
+      {
+        "path": "src/java/org/apache/ivy/core/cache/DefaultRepositoryCacheManager.java",
+        "rationale": "The cache manager is responsible for managing cached artifacts and metadata. Changes to how configurations are handled might affect how artifacts are cached and retrieved."
+      },
+      {
+        "path": "src/java/org/apache/ivy/core/module/descriptor/ModuleDescriptor.java",
+        "rationale": "ModuleDescriptor contains metadata about a module, including its configurations. Changes to how configurations are handled might require updates to ModuleDescriptor to ensure it correctly represents the module's configuration."
+      },
+      {
+        "path": "src/java/org/apache/ivy/core/module/descriptor/Configuration.java",
+        "rationale": "Configuration represents a configuration of a module. Changes to how configurations are handled might require updates to Configuration to ensure it correctly represents and manages configurations."
+      },
+      {
+        "path": "src/java/org/apache/ivy/core/module/descriptor/DefaultDependencyDescriptor.java",
+        "rationale": "DefaultDependencyDescriptor represents a dependency on another module. Changes to how configurations are handled might require updates to DefaultDependencyDescriptor to ensure it correctly represents and manages configurations."
+      },
+      {
+        "path": "src/java/org/apache/ivy/core/module/descriptor/Artifact.java",
+        "rationale": "Artifact represents an artifact produced by a module. Changes to how configurations are handled might require updates to Artifact to ensure it correctly represents and manages artifacts."
+      },
+      {
+        "path": "src/java/org/apache/ivy/core/module/descriptor/DependencyDescriptor.java",
+        "rationale": "DependencyDescriptor represents a dependency on another module. Changes to how configurations are handled might require updates to DependencyDescriptor to ensure it correctly represents and manages configurations."
+      },
+      {
+        "path": "src/java/org/apache/ivy/core/resolve/ResolveData.java",
+        "rationale": "ResolveData contains data about the current resolution process, including the configurations being resolved. Changes to how configurations are handled might require updates to ResolveData to ensure it correctly represents and manages configurations."
+      }
+    ],
+    "error": null,
+    "raw_response": "{\n  \"predictions\": [\n    {\n      \"path\": \"src/java/org/apache/ivy/core/resolve/ResolveEngine.java\",\n      \"rationale\": \"The change request involves resolving multiple versions of a module and Ivy uses the first set of configurations it sees. This suggests that changes might be made to the ResolveEngine to handle configuration settings more accurately.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/core/resolve/IvyNode.java\",\n      \"rationale\": \"IvyNode is involved in the resolution process, and changes to how configurations are handled might affect this class. It's likely that IvyNode will need to be updated to correctly manage configuration settings.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/core/resolve/VisitNode.java\",\n      \"rationale\": \"VisitNode is used during the resolution process to visit and process nodes. Changes to how configurations are handled might require updates to VisitNode to ensure it respects the correct configuration settings.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/core/cache/DefaultRepositoryCacheManager.java\",\n      \"rationale\": \"The cache manager is responsible for managing cached artifacts and metadata. Changes to how configurations are handled might affect how artifacts are cached and retrieved.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/core/module/descriptor/ModuleDescriptor.java\",\n      \"rationale\": \"ModuleDescriptor contains metadata about a module, including its configurations. Changes to how configurations are handled might require updates to ModuleDescriptor to ensure it correctly represents the module's configuration.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/core/module/descriptor/Configuration.java\",\n      \"rationale\": \"Configuration represents a configuration of a module. Changes to how configurations are handled might require updates to Configuration to ensure it correctly represents and manages configurations.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/core/module/descriptor/DefaultDependencyDescriptor.java\",\n      \"rationale\": \"DefaultDependencyDescriptor represents a dependency on another module. Changes to how configurations are handled might require updates to DefaultDependencyDescriptor to ensure it correctly represents and manages configurations.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/core/module/descriptor/Artifact.java\",\n      \"rationale\": \"Artifact represents an artifact produced by a module. Changes to how configurations are handled might require updates to Artifact to ensure it correctly represents and manages artifacts.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/core/module/descriptor/DependencyDescriptor.java\",\n      \"rationale\": \"DependencyDescriptor represents a dependency on another module. Changes to how configurations are handled might require updates to DependencyDescriptor to ensure it correctly represents and manages configurations.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/core/resolve/ResolveData.java\",\n      \"rationale\": \"ResolveData contains data about the current resolution process, including the configurations being resolved. Changes to how configurations are handled might require updates to ResolveData to ensure it correctly represents and manages configurations.\"\n    }\n  ]\n}",
+    "path_diagnostics": null
+  },
+  "model_metrics": {
+    "precision": 0.3,
+    "recall": 0.375,
+    "f1": 0.33333333333333326,
+    "recall_at_5": 0.375,
+    "recall_at_10": 0.375,
+    "true_positives": 3,
+    "predicted_count": 10,
+    "reference_count": 8
+  },
+  "artifact_created_at": "2026-12-13T09:00:59.276Z",
+  "limitations": [
+    "A single model call is one sample; repeated calls can differ in lower ranks.",
+    "Changed-path labels are not a complete oracle for every file potentially affected.",
+    "Issue cleaning decisions are recorded in the task manifest.",
+    "C0_CONSTRAINED is a candidate-list prompt condition, not a hard decoding constraint; invalid paths are still rejected."
+  ]
+}

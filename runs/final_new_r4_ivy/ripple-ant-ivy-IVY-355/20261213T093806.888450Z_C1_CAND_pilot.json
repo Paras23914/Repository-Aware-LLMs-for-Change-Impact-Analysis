@@ -1,0 +1,203 @@
+{
+  "artifact_type": "context_ablation_run",
+  "is_synthetic": false,
+  "task": {
+    "task_id": "ripple-ant-ivy-IVY-355",
+    "source_name": "Ripple issue-linked change dataset (record instance-00167; used for candidate discovery and cross-check only)",
+    "source_url": "https://github.com/se-doubleblind/ripple",
+    "repository_url": "https://github.com/apache/ant-ivy",
+    "issue_url": "https://issues.apache.org/jira/browse/IVY-355",
+    "issue_text_source": "ASF Jira REST API v2 issue IVY-355 fields created,summary,description; retrieved 2026-11-06T02:43:01+00:00; https://issues.apache.org/jira/rest/api/2/issue/IVY-355?fields=created,summary,description",
+    "issue_created_at": "2006-12-15T12:32:04.000+00:00",
+    "target_sha": "10b00b578d67219dea8bf6b24e37d370dfd263e8",
+    "parent_sha": "794066bd8a2666ef7fd1e1e22f4c48295a6fee9d",
+    "target_first_parent": "794066bd8a2666ef7fd1e1e22f4c48295a6fee9d",
+    "target_committer_at": "2007-02-23T09:50:53Z",
+    "changed_paths_reference": [
+      "src/java/org/apache/ivy/core/resolve/IvyNode.java",
+      "src/java/org/apache/ivy/core/resolve/IvyNodeEviction.java",
+      "src/java/org/apache/ivy/core/resolve/ResolveEngine.java",
+      "src/java/org/apache/ivy/core/resolve/VisitNode.java"
+    ],
+    "selection_decision": "From scripts/screen_tasks.py: Jira creation time precedes the target commit, the recorded parent is the target's first parent, and labels are the complete parent-to-target Git diff path set. Confirmed by the reviewers named in cleaning_decisions. Ripple impact-set-files is not used as ground truth.",
+    "cleaning_decisions": [
+      "Ground truth is the exact Git diff path set from parent to target; do not substitute Ripple impact-set-files.",
+      "Issue text is the Jira summary and opening problem statement, manually cleaned: follow-up discussion, contact details and any fix description removed; no patch, commit message or changed-file list is included.",
+      "Reviewed by Atharva + Janvi on 2026-12-12."
+    ]
+  },
+  "predictor_input_policy": {
+    "condition": "C1_CAND",
+    "allowed": [
+      "cleaned issue text",
+      "candidate paths selected from the parent tree (production Java, tests, non-Java text files; label-free rule)",
+      "seed and lexically retrieved source files"
+    ],
+    "context_manifest": "20261213T093806.888450Z_C1_CAND_context.json",
+    "prompt_file": "20261213T093806.888450Z_C1_CAND_prompt.txt",
+    "target_sha_or_patch_content_in_prompt": false,
+    "ground_truth_label_list_in_prompt": false,
+    "changed_paths_appear_only_as_parent_tree_entries": true,
+    "constraint_type": "candidate-list prompt constraint; strict validation still enforced after generation"
+  },
+  "run_meta": {
+    "repeat_index": 1,
+    "prompt_chars": 39476,
+    "prompt_truncation_suspected": null,
+    "environment": {
+      "python_version": "3.11.9",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "ollama_version": "0.40.22",
+      "cia_git_commit": "c103021b95796feb725773eadc5fa502d374c965"
+    }
+  },
+  "baselines": {
+    "seed_path": "src/java/org/apache/ivy/core/settings/IvySettings.java",
+    "seed_selection": "first deterministic lexical source rank from request text against parent snapshot",
+    "dependency": {
+      "ranked_paths": [
+        "src/java/org/apache/ivy/core/settings/IvySettings.java",
+        "src/java/org/apache/ivy/Ivy.java",
+        "src/java/org/apache/ivy/Main.java",
+        "src/java/org/apache/ivy/ant/IvyArtifactProperty.java",
+        "src/java/org/apache/ivy/ant/IvyArtifactReport.java",
+        "src/java/org/apache/ivy/ant/IvyBuildList.java",
+        "src/java/org/apache/ivy/ant/IvyBuildNumber.java",
+        "src/java/org/apache/ivy/ant/IvyConfigure.java",
+        "src/java/org/apache/ivy/ant/IvyConvertPom.java",
+        "src/java/org/apache/ivy/ant/IvyDeliver.java"
+      ],
+      "metrics": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "true_positives": 0,
+        "predicted_count": 10,
+        "reference_count": 4
+      }
+    },
+    "historical_cochange": {
+      "ranked_paths": [
+        "src/java/org/apache/ivy/core/settings/IvySettings.java",
+        "src/java/org/apache/ivy/Ivy.java",
+        "src/java/org/apache/ivy/Main.java",
+        "src/java/org/apache/ivy/ant/IvyArtifactProperty.java",
+        "src/java/org/apache/ivy/ant/IvyArtifactReport.java",
+        "src/java/org/apache/ivy/ant/IvyBuildList.java",
+        "src/java/org/apache/ivy/ant/IvyBuildNumber.java",
+        "src/java/org/apache/ivy/ant/IvyCacheFileset.java",
+        "src/java/org/apache/ivy/ant/IvyCachePath.java",
+        "src/java/org/apache/ivy/ant/IvyCacheTask.java"
+      ],
+      "history_anchor_commit": "794066bd8a2666ef7fd1e1e22f4c48295a6fee9d",
+      "metrics": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "true_positives": 0,
+        "predicted_count": 10,
+        "reference_count": 4
+      }
+    }
+  },
+  "model_run": {
+    "task_id": "ripple-ant-ivy-IVY-355",
+    "run_kind": "context_ablation_run",
+    "run_started_at": "2026-12-13T09:37:48.612Z",
+    "condition": "C1_CAND",
+    "source_commit": "794066bd8a2666ef7fd1e1e22f4c48295a6fee9d",
+    "provider_name": "ollama",
+    "model_id": "qwen2.5-coder:7b",
+    "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "status": "ok",
+    "prompt_sha256": "1b619f1abf17dee4bef878722c21f77b8152cbd24c52aebc108588be252eae03",
+    "temperature": 0.0,
+    "max_output_tokens": 2048,
+    "latency_ms": 18274.578,
+    "input_tokens": 8486,
+    "output_tokens": 577,
+    "generation_settings": {
+      "temperature": 0.0,
+      "seed": 42,
+      "top_p": 1.0,
+      "top_k": 40,
+      "repeat_penalty": 1.0,
+      "num_ctx": 32768,
+      "num_predict": 2048,
+      "format": "json",
+      "stream": false
+    },
+    "provider_metrics": {
+      "total_duration_ns": 18230042400,
+      "load_duration_ns": 22114000,
+      "prompt_eval_duration_ns": 3341595000,
+      "eval_duration_ns": 14769821000
+    },
+    "predictions": [
+      {
+        "path": "src/java/org/apache/ivy/Main.java",
+        "rationale": "The retrieved file Main.java is a key component of Ivy, the dependency management tool. It is likely to be impacted by changes that affect Ivy's overall functionality."
+      },
+      {
+        "path": "src/java/org/apache/ivy/plugins/resolver/BasicResolver.java",
+        "rationale": "BasicResolver.java is a fundamental resolver in Ivy. Changes to this file could affect how Ivy resolves dependencies, which is a core functionality."
+      },
+      {
+        "path": "src/java/org/apache/ivy/Ivy.java",
+        "rationale": "Ivy.java is the main class of Ivy, providing the entry point for all Ivy operations. Changes to this file could have wide-ranging impacts on the entire Ivy system."
+      },
+      {
+        "path": "src/java/org/apache/ivy/core/settings/IvySettings.java",
+        "rationale": "IvySettings.java manages Ivy's configuration. Changes to this file could affect how Ivy is configured and initialized, which is essential for its operation."
+      },
+      {
+        "path": "src/java/org/apache/ivy/plugins/parser/xml/XmlModuleDescriptorParser.java",
+        "rationale": "XmlModuleDescriptorParser.java is responsible for parsing Ivy module descriptors. Changes to this file could affect how Ivy handles module metadata."
+      },
+      {
+        "path": "src/java/org/apache/ivy/plugins/resolver/ChainResolver.java",
+        "rationale": "ChainResolver.java is a resolver that chains multiple resolvers. Changes to this file could affect how Ivy resolves dependencies using multiple resolvers."
+      },
+      {
+        "path": "src/java/org/apache/ivy/plugins/resolver/AbstractResolver.java",
+        "rationale": "AbstractResolver.java provides a base implementation for resolvers. Changes to this file could affect the behavior of all resolver implementations."
+      },
+      {
+        "path": "src/java/org/apache/ivy/plugins/resolver/RepositoryResolver.java",
+        "rationale": "RepositoryResolver.java is a resolver that retrieves artifacts from a repository. Changes to this file could affect how Ivy retrieves artifacts from repositories."
+      },
+      {
+        "path": "src/java/org/apache/ivy/plugins/resolver/IBiblioResolver.java",
+        "rationale": "IBiblioResolver.java is a resolver that retrieves artifacts from the Maven repository. Changes to this file could affect how Ivy retrieves artifacts from the Maven repository."
+      },
+      {
+        "path": "src/java/org/apache/ivy/plugins/resolver/CacheResolver.java",
+        "rationale": "CacheResolver.java is a resolver that retrieves artifacts from the local cache. Changes to this file could affect how Ivy retrieves artifacts from the cache."
+      }
+    ],
+    "error": null,
+    "raw_response": "{\n  \"predictions\": [\n    {\n      \"path\": \"src/java/org/apache/ivy/Main.java\",\n      \"rationale\": \"The retrieved file Main.java is a key component of Ivy, the dependency management tool. It is likely to be impacted by changes that affect Ivy's overall functionality.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/plugins/resolver/BasicResolver.java\",\n      \"rationale\": \"BasicResolver.java is a fundamental resolver in Ivy. Changes to this file could affect how Ivy resolves dependencies, which is a core functionality.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/Ivy.java\",\n      \"rationale\": \"Ivy.java is the main class of Ivy, providing the entry point for all Ivy operations. Changes to this file could have wide-ranging impacts on the entire Ivy system.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/core/settings/IvySettings.java\",\n      \"rationale\": \"IvySettings.java manages Ivy's configuration. Changes to this file could affect how Ivy is configured and initialized, which is essential for its operation.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/plugins/parser/xml/XmlModuleDescriptorParser.java\",\n      \"rationale\": \"XmlModuleDescriptorParser.java is responsible for parsing Ivy module descriptors. Changes to this file could affect how Ivy handles module metadata.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/plugins/resolver/ChainResolver.java\",\n      \"rationale\": \"ChainResolver.java is a resolver that chains multiple resolvers. Changes to this file could affect how Ivy resolves dependencies using multiple resolvers.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/plugins/resolver/AbstractResolver.java\",\n      \"rationale\": \"AbstractResolver.java provides a base implementation for resolvers. Changes to this file could affect the behavior of all resolver implementations.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/plugins/resolver/RepositoryResolver.java\",\n      \"rationale\": \"RepositoryResolver.java is a resolver that retrieves artifacts from a repository. Changes to this file could affect how Ivy retrieves artifacts from repositories.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/plugins/resolver/IBiblioResolver.java\",\n      \"rationale\": \"IBiblioResolver.java is a resolver that retrieves artifacts from the Maven repository. Changes to this file could affect how Ivy retrieves artifacts from the Maven repository.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/plugins/resolver/CacheResolver.java\",\n      \"rationale\": \"CacheResolver.java is a resolver that retrieves artifacts from the local cache. Changes to this file could affect how Ivy retrieves artifacts from the cache.\"\n    }\n  ]\n}",
+    "path_diagnostics": null
+  },
+  "model_metrics": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "recall_at_5": 0.0,
+    "recall_at_10": 0.0,
+    "true_positives": 0,
+    "predicted_count": 10,
+    "reference_count": 4
+  },
+  "artifact_created_at": "2026-12-13T09:38:06.977Z",
+  "limitations": [
+    "A single model call is one sample; repeated calls can differ in lower ranks.",
+    "Changed-path labels are not a complete oracle for every file potentially affected.",
+    "Issue cleaning decisions are recorded in the task manifest.",
+    "C0_CONSTRAINED is a candidate-list prompt condition, not a hard decoding constraint; invalid paths are still rejected."
+  ]
+}

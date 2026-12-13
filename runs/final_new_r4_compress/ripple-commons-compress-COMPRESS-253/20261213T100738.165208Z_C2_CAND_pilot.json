@@ -1,0 +1,199 @@
+{
+  "artifact_type": "context_ablation_run",
+  "is_synthetic": false,
+  "task": {
+    "task_id": "ripple-commons-compress-COMPRESS-253",
+    "source_name": "Ripple issue-linked change dataset (record instance-00395; used for candidate discovery and cross-check only)",
+    "source_url": "https://github.com/se-doubleblind/ripple",
+    "repository_url": "https://github.com/apache/commons-compress",
+    "issue_url": "https://issues.apache.org/jira/browse/COMPRESS-253",
+    "issue_text_source": "ASF Jira REST API v2 issue COMPRESS-253 fields created,summary,description; retrieved 2026-11-08T21:13:28+00:00; https://issues.apache.org/jira/rest/api/2/issue/COMPRESS-253?fields=created,summary,description",
+    "issue_created_at": "2014-01-07T10:09:12.566+00:00",
+    "target_sha": "71e4eeadcfc5eb390eca1142fc1f6ee5b1b4d5c1",
+    "parent_sha": "ad634c0c24e883ec4ba509122df4679c2245e37b",
+    "target_first_parent": "ad634c0c24e883ec4ba509122df4679c2245e37b",
+    "target_committer_at": "2014-01-20T13:26:08Z",
+    "changed_paths_reference": [
+      "src/changes/changes.xml",
+      "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+      "src/test/java/org/apache/commons/compress/compressors/bzip2/PythonTruncatedBzip2Test.java"
+    ],
+    "selection_decision": "From scripts/screen_tasks.py: Jira creation time precedes the target commit, the recorded parent is the target's first parent, and labels are the complete parent-to-target Git diff path set. Confirmed by the reviewers named in cleaning_decisions. Ripple impact-set-files is not used as ground truth.",
+    "cleaning_decisions": [
+      "Ground truth is the exact Git diff path set from parent to target; do not substitute Ripple impact-set-files.",
+      "Issue text is the Jira summary and opening problem statement, manually cleaned: follow-up discussion, contact details and any fix description removed; no patch, commit message or changed-file list is included.",
+      "Reviewed by Atharva + Janvi on 2026-12-12."
+    ]
+  },
+  "predictor_input_policy": {
+    "condition": "C2_CAND",
+    "allowed": [
+      "cleaned issue text",
+      "candidate paths selected from the parent tree (production Java, tests, non-Java text files; label-free rule)",
+      "seed and lexically retrieved source files",
+      "dependency signatures"
+    ],
+    "context_manifest": "20261213T100738.165208Z_C2_CAND_context.json",
+    "prompt_file": "20261213T100738.165208Z_C2_CAND_prompt.txt",
+    "target_sha_or_patch_content_in_prompt": false,
+    "ground_truth_label_list_in_prompt": false,
+    "changed_paths_appear_only_as_parent_tree_entries": true,
+    "constraint_type": "candidate-list prompt constraint; strict validation still enforced after generation"
+  },
+  "run_meta": {
+    "repeat_index": 1,
+    "prompt_chars": 51605,
+    "prompt_truncation_suspected": null,
+    "environment": {
+      "python_version": "3.11.9",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "ollama_version": "0.40.22",
+      "cia_git_commit": "c103021b95796feb725773eadc5fa502d374c965"
+    }
+  },
+  "baselines": {
+    "seed_path": "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+    "seed_selection": "first deterministic lexical source rank from request text against parent snapshot",
+    "dependency": {
+      "ranked_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/changes/ChangeSetPerformer.java",
+        "src/test/java/org/apache/commons/compress/archivers/ZipTestCase.java",
+        "src/test/java/org/apache/commons/compress/archivers/jar/JarArchiveOutputStreamTest.java",
+        "src/test/java/org/apache/commons/compress/archivers/zip/EncryptedArchiveTest.java",
+        "src/test/java/org/apache/commons/compress/archivers/zip/ExplodeSupportTest.java"
+      ],
+      "metrics": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "true_positives": 0,
+        "predicted_count": 10,
+        "reference_count": 3
+      }
+    },
+    "historical_cochange": {
+      "ranked_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+        "src/changes/changes.xml",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipUtil.java",
+        "src/test/java/org/apache/commons/compress/archivers/zip/UTF8ZipFilesTest.java",
+        "src/test/java/org/apache/commons/compress/archivers/zip/ZipFileTest.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipLong.java",
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java"
+      ],
+      "history_anchor_commit": "ad634c0c24e883ec4ba509122df4679c2245e37b",
+      "metrics": {
+        "precision": 0.1,
+        "recall": 0.3333333333333333,
+        "f1": 0.15384615384615383,
+        "recall_at_5": 0.3333333333333333,
+        "recall_at_10": 0.3333333333333333,
+        "true_positives": 1,
+        "predicted_count": 10,
+        "reference_count": 3
+      }
+    }
+  },
+  "model_run": {
+    "task_id": "ripple-commons-compress-COMPRESS-253",
+    "run_kind": "context_ablation_run",
+    "run_started_at": "2026-12-13T10:07:20.561Z",
+    "condition": "C2_CAND",
+    "source_commit": "ad634c0c24e883ec4ba509122df4679c2245e37b",
+    "provider_name": "ollama",
+    "model_id": "qwen2.5-coder:7b",
+    "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "status": "ok",
+    "prompt_sha256": "025acf9d735ba2caee168a08080db605a253701e53138edfdeda8f86af5c0153",
+    "temperature": 0.0,
+    "max_output_tokens": 2048,
+    "latency_ms": 17599.993,
+    "input_tokens": 11726,
+    "output_tokens": 618,
+    "generation_settings": {
+      "temperature": 0.0,
+      "seed": 42,
+      "top_p": 1.0,
+      "top_k": 40,
+      "repeat_penalty": 1.0,
+      "num_ctx": 32768,
+      "num_predict": 2048,
+      "format": "json",
+      "stream": false
+    },
+    "provider_metrics": {
+      "total_duration_ns": 17542956900,
+      "load_duration_ns": 22768800,
+      "prompt_eval_duration_ns": 1366237000,
+      "eval_duration_ns": 16026975000
+    },
+    "predictions": [
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+        "rationale": "The change request mentions issues with BZip2CompressorInputStream, and the retrieved source files include ZipArchiveInputStream.java, which is related to handling archive entries, including ZIP files."
+      },
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java",
+        "rationale": "The change request involves reading fewer bytes from truncated files, and ZipArchiveOutputStream.java is responsible for writing archive entries, which could be affected by the issue."
+      },
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+        "rationale": "ZipFile.java is the primary class for reading ZIP files, and the change request mentions issues with BZip2CompressorInputStream, which could affect how ZIP files are read."
+      },
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+        "rationale": "ZipArchiveEntry.java represents individual entries in a ZIP archive, and the change request involves issues with BZip2CompressorInputStream, which could affect how these entries are handled."
+      },
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/zip/GeneralPurposeBit.java",
+        "rationale": "GeneralPurposeBit.java is used to handle general purpose flags in ZIP entries, and the change request mentions issues with BZip2CompressorInputStream, which could affect how these flags are interpreted."
+      },
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java",
+        "rationale": "Zip64ExtendedInformationExtraField.java handles ZIP64 extensions, which could be relevant if the issue affects large files or archives."
+      },
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/zip/UnshrinkingInputStream.java",
+        "rationale": "UnshrinkingInputStream.java is related to decompressing data, and the change request mentions issues with BZip2CompressorInputStream, which could affect how data is decompressed."
+      },
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/zip/ExplodingInputStream.java",
+        "rationale": "ExplodingInputStream.java is related to decompressing data, and the change request mentions issues with BZip2CompressorInputStream, which could affect how data is decompressed."
+      },
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/zip/ExtraFieldUtils.java",
+        "rationale": "ExtraFieldUtils.java handles extra fields in ZIP entries, and the change request mentions issues with BZip2CompressorInputStream, which could affect how extra fields are parsed."
+      }
+    ],
+    "error": null,
+    "raw_response": "{\n  \"predictions\": [\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java\",\n      \"rationale\": \"The change request mentions issues with BZip2CompressorInputStream, and the retrieved source files include ZipArchiveInputStream.java, which is related to handling archive entries, including ZIP files.\"\n    },\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java\",\n      \"rationale\": \"The change request involves reading fewer bytes from truncated files, and ZipArchiveOutputStream.java is responsible for writing archive entries, which could be affected by the issue.\"\n    },\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java\",\n      \"rationale\": \"ZipFile.java is the primary class for reading ZIP files, and the change request mentions issues with BZip2CompressorInputStream, which could affect how ZIP files are read.\"\n    },\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java\",\n      \"rationale\": \"ZipArchiveEntry.java represents individual entries in a ZIP archive, and the change request involves issues with BZip2CompressorInputStream, which could affect how these entries are handled.\"\n    },\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/zip/GeneralPurposeBit.java\",\n      \"rationale\": \"GeneralPurposeBit.java is used to handle general purpose flags in ZIP entries, and the change request mentions issues with BZip2CompressorInputStream, which could affect how these flags are interpreted.\"\n    },\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java\",\n      \"rationale\": \"Zip64ExtendedInformationExtraField.java handles ZIP64 extensions, which could be relevant if the issue affects large files or archives.\"\n    },\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/zip/UnshrinkingInputStream.java\",\n      \"rationale\": \"UnshrinkingInputStream.java is related to decompressing data, and the change request mentions issues with BZip2CompressorInputStream, which could affect how data is decompressed.\"\n    },\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/zip/ExplodingInputStream.java\",\n      \"rationale\": \"ExplodingInputStream.java is related to decompressing data, and the change request mentions issues with BZip2CompressorInputStream, which could affect how data is decompressed.\"\n    },\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/zip/ExtraFieldUtils.java\",\n      \"rationale\": \"ExtraFieldUtils.java handles extra fields in ZIP entries, and the change request mentions issues with BZip2CompressorInputStream, which could affect how extra fields are parsed.\"\n    }\n  ]\n}",
+    "path_diagnostics": null
+  },
+  "model_metrics": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "recall_at_5": 0.0,
+    "recall_at_10": 0.0,
+    "true_positives": 0,
+    "predicted_count": 9,
+    "reference_count": 3
+  },
+  "artifact_created_at": "2026-12-13T10:07:38.249Z",
+  "limitations": [
+    "A single model call is one sample; repeated calls can differ in lower ranks.",
+    "Changed-path labels are not a complete oracle for every file potentially affected.",
+    "Issue cleaning decisions are recorded in the task manifest.",
+    "C0_CONSTRAINED is a candidate-list prompt condition, not a hard decoding constraint; invalid paths are still rejected."
+  ]
+}

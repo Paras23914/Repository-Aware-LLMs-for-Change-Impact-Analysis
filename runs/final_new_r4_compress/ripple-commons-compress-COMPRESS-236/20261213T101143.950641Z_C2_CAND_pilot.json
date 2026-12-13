@@ -1,0 +1,202 @@
+{
+  "artifact_type": "context_ablation_run",
+  "is_synthetic": false,
+  "task": {
+    "task_id": "ripple-commons-compress-COMPRESS-236",
+    "source_name": "Ripple issue-linked change dataset (record instance-00400; used for candidate discovery and cross-check only)",
+    "source_url": "https://github.com/se-doubleblind/ripple",
+    "repository_url": "https://github.com/apache/commons-compress",
+    "issue_url": "https://issues.apache.org/jira/browse/COMPRESS-236",
+    "issue_text_source": "ASF Jira REST API v2 issue COMPRESS-236 fields created,summary,description; retrieved 2026-11-08T21:18:48+00:00; https://issues.apache.org/jira/rest/api/2/issue/COMPRESS-236?fields=created,summary,description",
+    "issue_created_at": "2013-08-02T10:31:14.612+00:00",
+    "target_sha": "040e42d0f0bebc15ca80cb80fb6db53804b2e082",
+    "parent_sha": "a671a703fe86b69adb8c61495a915065c186362d",
+    "target_first_parent": "a671a703fe86b69adb8c61495a915065c186362d",
+    "target_committer_at": "2013-08-08T16:18:45Z",
+    "changed_paths_reference": [
+      "src/changes/changes.xml",
+      "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java",
+      "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java",
+      "src/main/java/org/apache/commons/compress/archivers/cpio/CpioUtil.java",
+      "src/test/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStreamTest.java",
+      "src/test/resources/redline.cpio"
+    ],
+    "selection_decision": "From scripts/screen_tasks.py: Jira creation time precedes the target commit, the recorded parent is the target's first parent, and labels are the complete parent-to-target Git diff path set. Confirmed by the reviewers named in cleaning_decisions. Ripple impact-set-files is not used as ground truth.",
+    "cleaning_decisions": [
+      "Ground truth is the exact Git diff path set from parent to target; do not substitute Ripple impact-set-files.",
+      "Issue text is the Jira summary and opening problem statement, manually cleaned: follow-up discussion, contact details and any fix description removed; no patch, commit message or changed-file list is included.",
+      "Reviewed by Atharva + Janvi on 2026-12-12."
+    ]
+  },
+  "predictor_input_policy": {
+    "condition": "C2_CAND",
+    "allowed": [
+      "cleaned issue text",
+      "candidate paths selected from the parent tree (production Java, tests, non-Java text files; label-free rule)",
+      "seed and lexically retrieved source files",
+      "dependency signatures"
+    ],
+    "context_manifest": "20261213T101143.950641Z_C2_CAND_context.json",
+    "prompt_file": "20261213T101143.950641Z_C2_CAND_prompt.txt",
+    "target_sha_or_patch_content_in_prompt": false,
+    "ground_truth_label_list_in_prompt": false,
+    "changed_paths_appear_only_as_parent_tree_entries": true,
+    "constraint_type": "candidate-list prompt constraint; strict validation still enforced after generation"
+  },
+  "run_meta": {
+    "repeat_index": 1,
+    "prompt_chars": 51136,
+    "prompt_truncation_suspected": null,
+    "environment": {
+      "python_version": "3.11.9",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "ollama_version": "0.40.22",
+      "cia_git_commit": "c103021b95796feb725773eadc5fa502d374c965"
+    }
+  },
+  "baselines": {
+    "seed_path": "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java",
+    "seed_selection": "first deterministic lexical source rank from request text against parent snapshot",
+    "dependency": {
+      "ranked_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveOutputStream.java",
+        "src/test/java/org/apache/commons/compress/IOMethodsTest.java",
+        "src/test/java/org/apache/commons/compress/archivers/ArchiveOutputStreamTest.java",
+        "src/test/java/org/apache/commons/compress/archivers/CpioTestCase.java",
+        "src/test/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStreamTest.java",
+        "src/test/java/org/apache/commons/compress/archivers/cpio/CpioArchiveOutputStreamTest.java",
+        "src/test/java/org/apache/commons/compress/changes/ChangeSetTestCase.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java"
+      ],
+      "metrics": {
+        "precision": 0.3,
+        "recall": 0.5,
+        "f1": 0.37499999999999994,
+        "recall_at_5": 0.3333333333333333,
+        "recall_at_10": 0.5,
+        "true_positives": 3,
+        "predicted_count": 10,
+        "reference_count": 6
+      }
+    },
+    "historical_cochange": {
+      "ranked_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java",
+        "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveOutputStream.java"
+      ],
+      "history_anchor_commit": "a671a703fe86b69adb8c61495a915065c186362d",
+      "metrics": {
+        "precision": 0.2,
+        "recall": 0.3333333333333333,
+        "f1": 0.25,
+        "recall_at_5": 0.16666666666666666,
+        "recall_at_10": 0.3333333333333333,
+        "true_positives": 2,
+        "predicted_count": 10,
+        "reference_count": 6
+      }
+    }
+  },
+  "model_run": {
+    "task_id": "ripple-commons-compress-COMPRESS-236",
+    "run_kind": "context_ablation_run",
+    "run_started_at": "2026-12-13T10:11:25.432Z",
+    "condition": "C2_CAND",
+    "source_commit": "a671a703fe86b69adb8c61495a915065c186362d",
+    "provider_name": "ollama",
+    "model_id": "qwen2.5-coder:7b",
+    "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "status": "ok",
+    "prompt_sha256": "8c6988b367902b1aef46e18a298be34fb3938641a6ddcef5d21f34d8ec2d4587",
+    "temperature": 0.0,
+    "max_output_tokens": 2048,
+    "latency_ms": 18516.517,
+    "input_tokens": 12158,
+    "output_tokens": 637,
+    "generation_settings": {
+      "temperature": 0.0,
+      "seed": 42,
+      "top_p": 1.0,
+      "top_k": 40,
+      "repeat_penalty": 1.0,
+      "num_ctx": 32768,
+      "num_predict": 2048,
+      "format": "json",
+      "stream": false
+    },
+    "provider_metrics": {
+      "total_duration_ns": 18473494300,
+      "load_duration_ns": 20102400,
+      "prompt_eval_duration_ns": 1423253000,
+      "eval_duration_ns": 16915443000
+    },
+    "predictions": [
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java",
+        "rationale": "The change request is about fixing an IllegalArgumentException when reading a CPIO archive. The SEED file is CpioArchiveEntry.java, which is directly related to CPIO archive handling."
+      },
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+        "rationale": "The SEED file is CpioArchiveEntry.java, but the change request mentions CPIO archives. ZipArchiveEntry.java is also related to archive handling and could be affected by the same issue."
+      },
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveEntry.java",
+        "rationale": "The SEED file is CpioArchiveEntry.java, but the change request mentions CPIO archives. TarArchiveEntry.java is also related to archive handling and could be affected by the same issue."
+      },
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+        "rationale": "The SEED file is CpioArchiveEntry.java, but the change request mentions CPIO archives. ZipFile.java is also related to archive handling and could be affected by the same issue."
+      },
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java",
+        "rationale": "The SEED file is CpioArchiveEntry.java, but the change request mentions CPIO archives. ZipArchiveOutputStream.java is also related to archive handling and could be affected by the same issue."
+      },
+      {
+        "path": "src/test/java/org/apache/commons/compress/archivers/ArchiveOutputStreamTest.java",
+        "rationale": "The SEED file is CpioArchiveEntry.java, but the change request mentions CPIO archives. ArchiveOutputStreamTest.java tests archive output, which could be affected by the same issue."
+      },
+      {
+        "path": "src/test/java/org/apache/commons/compress/archivers/CpioTestCase.java",
+        "rationale": "The SEED file is CpioArchiveEntry.java, and the change request mentions CPIO archives. CpioTestCase.java tests CPIO archive handling, which could be affected by the same issue."
+      },
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/cpio/CpioConstants.java",
+        "rationale": "The SEED file is CpioArchiveEntry.java, and the change request mentions CPIO archives. CpioConstants.java contains constants used in CPIO archive handling."
+      },
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/ArchiveEntry.java",
+        "rationale": "The SEED file is CpioArchiveEntry.java, and the change request mentions CPIO archives. ArchiveEntry.java is the base interface for archive entries, which could be affected by the same issue."
+      }
+    ],
+    "error": null,
+    "raw_response": "{\n  \"predictions\": [\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java\",\n      \"rationale\": \"The change request is about fixing an IllegalArgumentException when reading a CPIO archive. The SEED file is CpioArchiveEntry.java, which is directly related to CPIO archive handling.\"\n    },\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java\",\n      \"rationale\": \"The SEED file is CpioArchiveEntry.java, but the change request mentions CPIO archives. ZipArchiveEntry.java is also related to archive handling and could be affected by the same issue.\"\n    },\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveEntry.java\",\n      \"rationale\": \"The SEED file is CpioArchiveEntry.java, but the change request mentions CPIO archives. TarArchiveEntry.java is also related to archive handling and could be affected by the same issue.\"\n    },\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java\",\n      \"rationale\": \"The SEED file is CpioArchiveEntry.java, but the change request mentions CPIO archives. ZipFile.java is also related to archive handling and could be affected by the same issue.\"\n    },\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java\",\n      \"rationale\": \"The SEED file is CpioArchiveEntry.java, but the change request mentions CPIO archives. ZipArchiveOutputStream.java is also related to archive handling and could be affected by the same issue.\"\n    },\n    {\n      \"path\": \"src/test/java/org/apache/commons/compress/archivers/ArchiveOutputStreamTest.java\",\n      \"rationale\": \"The SEED file is CpioArchiveEntry.java, but the change request mentions CPIO archives. ArchiveOutputStreamTest.java tests archive output, which could be affected by the same issue.\"\n    },\n    {\n      \"path\": \"src/test/java/org/apache/commons/compress/archivers/CpioTestCase.java\",\n      \"rationale\": \"The SEED file is CpioArchiveEntry.java, and the change request mentions CPIO archives. CpioTestCase.java tests CPIO archive handling, which could be affected by the same issue.\"\n    },\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/cpio/CpioConstants.java\",\n      \"rationale\": \"The SEED file is CpioArchiveEntry.java, and the change request mentions CPIO archives. CpioConstants.java contains constants used in CPIO archive handling.\"\n    },\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/ArchiveEntry.java\",\n      \"rationale\": \"The SEED file is CpioArchiveEntry.java, and the change request mentions CPIO archives. ArchiveEntry.java is the base interface for archive entries, which could be affected by the same issue.\"\n    }\n  ]\n}",
+    "path_diagnostics": null
+  },
+  "model_metrics": {
+    "precision": 0.1111111111111111,
+    "recall": 0.16666666666666666,
+    "f1": 0.13333333333333333,
+    "recall_at_5": 0.16666666666666666,
+    "recall_at_10": 0.16666666666666666,
+    "true_positives": 1,
+    "predicted_count": 9,
+    "reference_count": 6
+  },
+  "artifact_created_at": "2026-12-13T10:11:44.032Z",
+  "limitations": [
+    "A single model call is one sample; repeated calls can differ in lower ranks.",
+    "Changed-path labels are not a complete oracle for every file potentially affected.",
+    "Issue cleaning decisions are recorded in the task manifest.",
+    "C0_CONSTRAINED is a candidate-list prompt condition, not a hard decoding constraint; invalid paths are still rejected."
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "artifact_type": "context_ablation_run",
+  "is_synthetic": false,
+  "task": {
+    "task_id": "ripple-commons-compress-COMPRESS-289",
+    "source_name": "Ripple issue-linked change dataset (record instance-00389; used for candidate discovery and cross-check only)",
+    "source_url": "https://github.com/se-doubleblind/ripple",
+    "repository_url": "https://github.com/apache/commons-compress",
+    "issue_url": "https://issues.apache.org/jira/browse/COMPRESS-289",
+    "issue_text_source": "ASF Jira REST API v2 issue COMPRESS-289 fields created,summary,description; retrieved 2026-11-08T21:13:14+00:00; https://issues.apache.org/jira/rest/api/2/issue/COMPRESS-289?fields=created,summary,description",
+    "issue_created_at": "2014-09-17T19:48:19.177+00:00",
+    "target_sha": "dd71368488dd8e0fb0bf8f7aabd4f702502d5615",
+    "parent_sha": "50cd7550e2b6634c42b93a4c321aae900a672db0",
+    "target_first_parent": "50cd7550e2b6634c42b93a4c321aae900a672db0",
+    "target_committer_at": "2014-09-19T17:38:15Z",
+    "changed_paths_reference": [
+      "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveOutputStream.java",
+      "src/test/java/org/apache/commons/compress/archivers/tar/TarArchiveOutputStreamTest.java"
+    ],
+    "selection_decision": "From scripts/screen_tasks.py: Jira creation time precedes the target commit, the recorded parent is the target's first parent, and labels are the complete parent-to-target Git diff path set. Confirmed by the reviewers named in cleaning_decisions. Ripple impact-set-files is not used as ground truth.",
+    "cleaning_decisions": [
+      "Ground truth is the exact Git diff path set from parent to target; do not substitute Ripple impact-set-files.",
+      "Issue text is the Jira summary and opening problem statement, manually cleaned: follow-up discussion, contact details and any fix description removed; no patch, commit message or changed-file list is included.",
+      "Reviewed by Atharva + Janvi on 2026-12-12."
+    ]
+  },
+  "predictor_input_policy": {
+    "condition": "C1_CAND",
+    "allowed": [
+      "cleaned issue text",
+      "candidate paths selected from the parent tree (production Java, tests, non-Java text files; label-free rule)",
+      "seed and lexically retrieved source files"
+    ],
+    "context_manifest": "20261213T090508.685205Z_C1_CAND_context.json",
+    "prompt_file": "20261213T090508.685205Z_C1_CAND_prompt.txt",
+    "target_sha_or_patch_content_in_prompt": false,
+    "ground_truth_label_list_in_prompt": false,
+    "changed_paths_appear_only_as_parent_tree_entries": true,
+    "constraint_type": "candidate-list prompt constraint; strict validation still enforced after generation"
+  },
+  "run_meta": {
+    "repeat_index": 1,
+    "prompt_chars": 40359,
+    "prompt_truncation_suspected": null,
+    "environment": {
+      "python_version": "3.11.9",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "ollama_version": "0.40.22",
+      "cia_git_commit": "c103021b95796feb725773eadc5fa502d374c965"
+    }
+  },
+  "baselines": {
+    "seed_path": "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java",
+    "seed_selection": "first deterministic lexical source rank from request text against parent snapshot",
+    "dependency": {
+      "ranked_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java",
+        "src/main/java/org/apache/commons/compress/archivers/jar/JarArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/GeneralPurposeBit.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/Zip64Mode.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/Zip64RequiredException.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+        "src/test/java/org/apache/commons/compress/archivers/ZipTestCase.java",
+        "src/test/java/org/apache/commons/compress/archivers/zip/UTF8ZipFilesTest.java"
+      ],
+      "metrics": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "true_positives": 0,
+        "predicted_count": 10,
+        "reference_count": 2
+      }
+    },
+    "historical_cochange": {
+      "ranked_paths": [
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+        "src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/jar/JarArchiveOutputStream.java",
+        "src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java"
+      ],
+      "history_anchor_commit": "50cd7550e2b6634c42b93a4c321aae900a672db0",
+      "metrics": {
+        "precision": 0.1,
+        "recall": 0.5,
+        "f1": 0.16666666666666669,
+        "recall_at_5": 0.5,
+        "recall_at_10": 0.5,
+        "true_positives": 1,
+        "predicted_count": 10,
+        "reference_count": 2
+      }
+    }
+  },
+  "model_run": {
+    "task_id": "ripple-commons-compress-COMPRESS-289",
+    "run_kind": "context_ablation_run",
+    "run_started_at": "2026-12-13T09:04:48.453Z",
+    "condition": "C1_CAND",
+    "source_commit": "50cd7550e2b6634c42b93a4c321aae900a672db0",
+    "provider_name": "ollama",
+    "model_id": "qwen2.5-coder:7b",
+    "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "status": "ok",
+    "prompt_sha256": "2d3d84a752a516502ac4b1762e1888e8ebcd282c0ac821dcf2513651dfed5496",
+    "temperature": 0.0,
+    "max_output_tokens": 2048,
+    "latency_ms": 20231.597,
+    "input_tokens": 9759,
+    "output_tokens": 596,
+    "generation_settings": {
+      "temperature": 0.0,
+      "seed": 42,
+      "top_p": 1.0,
+      "top_k": 40,
+      "repeat_penalty": 1.0,
+      "num_ctx": 32768,
+      "num_predict": 2048,
+      "format": "json",
+      "stream": false
+    },
+    "provider_metrics": {
+      "total_duration_ns": 20188183700,
+      "load_duration_ns": 23617700,
+      "prompt_eval_duration_ns": 4155276000,
+      "eval_duration_ns": 15891281000
+    },
+    "predictions": [
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveEntry.java",
+        "rationale": "The change request mentions handling long names in Tar Archive Entries, which is relevant to the TarArchiveEntry class."
+      },
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java",
+        "rationale": "The change request involves including timestamps in long link headers, which is a feature that could be implemented in the ZipArchiveEntry class."
+      },
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java",
+        "rationale": "The change request mentions creating Tar Archive Entries with long names, which is handled by the ZipArchiveOutputStream class."
+      },
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java",
+        "rationale": "The change request involves handling long names, which could be relevant to the CpioArchiveEntry class if it also supports long file names."
+      },
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java",
+        "rationale": "The change request involves creating archives with the same contents but different MD5 checksums, which could be related to how ZipFile handles file timestamps and metadata."
+      },
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java",
+        "rationale": "The change request involves handling long names, which could be relevant to utility methods in TarUtils for processing archive entries."
+      },
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java",
+        "rationale": "The change request involves creating archives with the same contents but different MD5 checksums, which could be related to how ZipArchiveInputStream handles file timestamps and metadata."
+      },
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/zip/ZipEightByteInteger.java",
+        "rationale": "The change request involves handling timestamps, which could be relevant to the ZipEightByteInteger class for representing timestamps in archive entries."
+      },
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/zip/GeneralPurposeBit.java",
+        "rationale": "The change request involves handling timestamps, which could be relevant to the GeneralPurposeBit class for managing general purpose flags in archive entries."
+      },
+      {
+        "path": "src/main/java/org/apache/commons/compress/archivers/zip/ZipLong.java",
+        "rationale": "The change request involves handling timestamps, which could be relevant to the ZipLong class for representing long integers in archive entries."
+      }
+    ],
+    "error": null,
+    "raw_response": "{\n  \"predictions\": [\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveEntry.java\",\n      \"rationale\": \"The change request mentions handling long names in Tar Archive Entries, which is relevant to the TarArchiveEntry class.\"\n    },\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java\",\n      \"rationale\": \"The change request involves including timestamps in long link headers, which is a feature that could be implemented in the ZipArchiveEntry class.\"\n    },\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java\",\n      \"rationale\": \"The change request mentions creating Tar Archive Entries with long names, which is handled by the ZipArchiveOutputStream class.\"\n    },\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java\",\n      \"rationale\": \"The change request involves handling long names, which could be relevant to the CpioArchiveEntry class if it also supports long file names.\"\n    },\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java\",\n      \"rationale\": \"The change request involves creating archives with the same contents but different MD5 checksums, which could be related to how ZipFile handles file timestamps and metadata.\"\n    },\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java\",\n      \"rationale\": \"The change request involves handling long names, which could be relevant to utility methods in TarUtils for processing archive entries.\"\n    },\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java\",\n      \"rationale\": \"The change request involves creating archives with the same contents but different MD5 checksums, which could be related to how ZipArchiveInputStream handles file timestamps and metadata.\"\n    },\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/zip/ZipEightByteInteger.java\",\n      \"rationale\": \"The change request involves handling timestamps, which could be relevant to the ZipEightByteInteger class for representing timestamps in archive entries.\"\n    },\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/zip/GeneralPurposeBit.java\",\n      \"rationale\": \"The change request involves handling timestamps, which could be relevant to the GeneralPurposeBit class for managing general purpose flags in archive entries.\"\n    },\n    {\n      \"path\": \"src/main/java/org/apache/commons/compress/archivers/zip/ZipLong.java\",\n      \"rationale\": \"The change request involves handling timestamps, which could be relevant to the ZipLong class for representing long integers in archive entries.\"\n    }\n  ]\n}",
+    "path_diagnostics": null
+  },
+  "model_metrics": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "recall_at_5": 0.0,
+    "recall_at_10": 0.0,
+    "true_positives": 0,
+    "predicted_count": 10,
+    "reference_count": 2
+  },
+  "artifact_created_at": "2026-12-13T09:05:08.762Z",
+  "limitations": [
+    "A single model call is one sample; repeated calls can differ in lower ranks.",
+    "Changed-path labels are not a complete oracle for every file potentially affected.",
+    "Issue cleaning decisions are recorded in the task manifest.",
+    "C0_CONSTRAINED is a candidate-list prompt condition, not a hard decoding constraint; invalid paths are still rejected."
+  ]
+}

@@ -1,0 +1,16 @@
+{"logged_at": "2026-12-12T20:40:31+00:00", "task_id": "ripple-commons-compress-COMPRESS-74", "condition": "C0_CAND", "repeat": 1, "exit_code": 2, "error": null, "seconds": 28.4}
+{"logged_at": "2026-12-12T20:41:06+00:00", "task_id": "ripple-commons-compress-COMPRESS-74", "condition": "C1_CAND", "repeat": 1, "exit_code": 0, "error": null, "seconds": 34.9}
+{"logged_at": "2026-12-12T20:41:40+00:00", "task_id": "ripple-commons-compress-COMPRESS-74", "condition": "C2_CAND", "repeat": 1, "exit_code": 0, "error": null, "seconds": 34.7}
+{"logged_at": "2026-12-12T20:42:12+00:00", "task_id": "ripple-commons-compress-COMPRESS-74", "condition": "C3_CAND", "repeat": 1, "exit_code": 0, "error": null, "seconds": 31.9}
+{"logged_at": "2026-12-12T20:42:40+00:00", "task_id": "ripple-commons-compress-COMPRESS-119", "condition": "C0_CAND", "repeat": 1, "exit_code": 2, "error": null, "seconds": 27.3}
+{"logged_at": "2026-12-12T20:43:14+00:00", "task_id": "ripple-commons-compress-COMPRESS-119", "condition": "C1_CAND", "repeat": 1, "exit_code": 0, "error": null, "seconds": 34.2}
+{"logged_at": "2026-12-12T20:43:47+00:00", "task_id": "ripple-commons-compress-COMPRESS-119", "condition": "C2_CAND", "repeat": 1, "exit_code": 0, "error": null, "seconds": 33.2}
+{"logged_at": "2026-12-12T20:44:23+00:00", "task_id": "ripple-commons-compress-COMPRESS-119", "condition": "C3_CAND", "repeat": 1, "exit_code": 0, "error": null, "seconds": 35.6}
+{"logged_at": "2026-12-12T20:45:06+00:00", "task_id": "ripple-commons-compress-COMPRESS-276", "condition": "C0_CAND", "repeat": 1, "exit_code": 2, "error": null, "seconds": 43.1}
+{"logged_at": "2026-12-12T20:46:00+00:00", "task_id": "ripple-commons-compress-COMPRESS-276", "condition": "C1_CAND", "repeat": 1, "exit_code": 0, "error": null, "seconds": 54.1}
+{"logged_at": "2026-12-12T20:46:45+00:00", "task_id": "ripple-commons-compress-COMPRESS-276", "condition": "C2_CAND", "repeat": 1, "exit_code": 0, "error": null, "seconds": 45.3}
+{"logged_at": "2026-12-12T20:47:33+00:00", "task_id": "ripple-commons-compress-COMPRESS-276", "condition": "C3_CAND", "repeat": 1, "exit_code": 0, "error": null, "seconds": 48.2}
+{"logged_at": "2026-12-12T20:48:37+00:00", "task_id": "ripple-commons-compress-COMPRESS-469", "condition": "C0_CAND", "repeat": 1, "exit_code": 0, "error": null, "seconds": 64.2}
+{"logged_at": "2026-12-12T20:49:48+00:00", "task_id": "ripple-commons-compress-COMPRESS-469", "condition": "C1_CAND", "repeat": 1, "exit_code": 0, "error": null, "seconds": 70.8}
+{"logged_at": "2026-12-12T20:51:03+00:00", "task_id": "ripple-commons-compress-COMPRESS-469", "condition": "C2_CAND", "repeat": 1, "exit_code": 2, "error": null, "seconds": 74.3}
+{"logged_at": "2026-12-12T20:52:12+00:00", "task_id": "ripple-commons-compress-COMPRESS-469", "condition": "C3_CAND", "repeat": 1, "exit_code": 2, "error": null, "seconds": 69.1}

@@ -1,0 +1,206 @@
+{
+  "artifact_type": "context_ablation_run",
+  "is_synthetic": false,
+  "task": {
+    "task_id": "ripple-ant-ivy-IVY-355",
+    "source_name": "Ripple issue-linked change dataset (record instance-00167; used for candidate discovery and cross-check only)",
+    "source_url": "https://github.com/se-doubleblind/ripple",
+    "repository_url": "https://github.com/apache/ant-ivy",
+    "issue_url": "https://issues.apache.org/jira/browse/IVY-355",
+    "issue_text_source": "ASF Jira REST API v2 issue IVY-355 fields created,summary,description; retrieved 2026-11-06T02:43:01+00:00; https://issues.apache.org/jira/rest/api/2/issue/IVY-355?fields=created,summary,description",
+    "issue_created_at": "2006-12-15T12:32:04.000+00:00",
+    "target_sha": "10b00b578d67219dea8bf6b24e37d370dfd263e8",
+    "parent_sha": "794066bd8a2666ef7fd1e1e22f4c48295a6fee9d",
+    "target_first_parent": "794066bd8a2666ef7fd1e1e22f4c48295a6fee9d",
+    "target_committer_at": "2007-02-23T09:50:53Z",
+    "changed_paths_reference": [
+      "src/java/org/apache/ivy/core/resolve/IvyNode.java",
+      "src/java/org/apache/ivy/core/resolve/IvyNodeEviction.java",
+      "src/java/org/apache/ivy/core/resolve/ResolveEngine.java",
+      "src/java/org/apache/ivy/core/resolve/VisitNode.java"
+    ],
+    "selection_decision": "From scripts/screen_tasks.py: Jira creation time precedes the target commit, the recorded parent is the target's first parent, and labels are the complete parent-to-target Git diff path set. Confirmed by the reviewers named in cleaning_decisions. Ripple impact-set-files is not used as ground truth.",
+    "cleaning_decisions": [
+      "Ground truth is the exact Git diff path set from parent to target; do not substitute Ripple impact-set-files.",
+      "Issue text is the Jira summary and opening problem statement, manually cleaned: follow-up discussion, contact details and any fix description removed; no patch, commit message or changed-file list is included.",
+      "Reviewed by Atharva + Janvi on 2026-12-12."
+    ]
+  },
+  "predictor_input_policy": {
+    "condition": "C3_CAND",
+    "allowed": [
+      "cleaned issue text",
+      "candidate paths selected from the parent tree (production Java, tests, non-Java text files; label-free rule)",
+      "seed and lexically retrieved source files",
+      "dependency signatures",
+      "related tests and documentation",
+      "pre-parent co-change counts"
+    ],
+    "context_manifest": "20261213T084653.718997Z_C3_CAND_context.json",
+    "prompt_file": "20261213T084653.718997Z_C3_CAND_prompt.txt",
+    "target_sha_or_patch_content_in_prompt": false,
+    "ground_truth_label_list_in_prompt": false,
+    "changed_paths_appear_only_as_parent_tree_entries": true,
+    "constraint_type": "candidate-list prompt constraint; strict validation still enforced after generation"
+  },
+  "run_meta": {
+    "repeat_index": 1,
+    "prompt_chars": 60199,
+    "prompt_truncation_suspected": null,
+    "environment": {
+      "python_version": "3.11.9",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "ollama_version": "0.40.22",
+      "cia_git_commit": "c103021b95796feb725773eadc5fa502d374c965"
+    }
+  },
+  "baselines": {
+    "seed_path": "src/java/org/apache/ivy/core/settings/IvySettings.java",
+    "seed_selection": "first deterministic lexical source rank from request text against parent snapshot",
+    "dependency": {
+      "ranked_paths": [
+        "src/java/org/apache/ivy/core/settings/IvySettings.java",
+        "src/java/org/apache/ivy/Ivy.java",
+        "src/java/org/apache/ivy/Main.java",
+        "src/java/org/apache/ivy/ant/IvyArtifactProperty.java",
+        "src/java/org/apache/ivy/ant/IvyArtifactReport.java",
+        "src/java/org/apache/ivy/ant/IvyBuildList.java",
+        "src/java/org/apache/ivy/ant/IvyBuildNumber.java",
+        "src/java/org/apache/ivy/ant/IvyConfigure.java",
+        "src/java/org/apache/ivy/ant/IvyConvertPom.java",
+        "src/java/org/apache/ivy/ant/IvyDeliver.java"
+      ],
+      "metrics": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "true_positives": 0,
+        "predicted_count": 10,
+        "reference_count": 4
+      }
+    },
+    "historical_cochange": {
+      "ranked_paths": [
+        "src/java/org/apache/ivy/core/settings/IvySettings.java",
+        "src/java/org/apache/ivy/Ivy.java",
+        "src/java/org/apache/ivy/Main.java",
+        "src/java/org/apache/ivy/ant/IvyArtifactProperty.java",
+        "src/java/org/apache/ivy/ant/IvyArtifactReport.java",
+        "src/java/org/apache/ivy/ant/IvyBuildList.java",
+        "src/java/org/apache/ivy/ant/IvyBuildNumber.java",
+        "src/java/org/apache/ivy/ant/IvyCacheFileset.java",
+        "src/java/org/apache/ivy/ant/IvyCachePath.java",
+        "src/java/org/apache/ivy/ant/IvyCacheTask.java"
+      ],
+      "history_anchor_commit": "794066bd8a2666ef7fd1e1e22f4c48295a6fee9d",
+      "metrics": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "true_positives": 0,
+        "predicted_count": 10,
+        "reference_count": 4
+      }
+    }
+  },
+  "model_run": {
+    "task_id": "ripple-ant-ivy-IVY-355",
+    "run_kind": "context_ablation_run",
+    "run_started_at": "2026-12-13T08:46:37.291Z",
+    "condition": "C3_CAND",
+    "source_commit": "794066bd8a2666ef7fd1e1e22f4c48295a6fee9d",
+    "provider_name": "ollama",
+    "model_id": "qwen2.5-coder:7b",
+    "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "status": "ok",
+    "prompt_sha256": "ed581ce19c39a87a061a3bf346656a9368723320cace77088abc27eaa3607054",
+    "temperature": 0.0,
+    "max_output_tokens": 2048,
+    "latency_ms": 16426.61,
+    "input_tokens": 13152,
+    "output_tokens": 513,
+    "generation_settings": {
+      "temperature": 0.0,
+      "seed": 42,
+      "top_p": 1.0,
+      "top_k": 40,
+      "repeat_penalty": 1.0,
+      "num_ctx": 32768,
+      "num_predict": 2048,
+      "format": "json",
+      "stream": false
+    },
+    "provider_metrics": {
+      "total_duration_ns": 16358919800,
+      "load_duration_ns": 24551000,
+      "prompt_eval_duration_ns": 1555735000,
+      "eval_duration_ns": 14640613000
+    },
+    "predictions": [
+      {
+        "path": "src/java/org/apache/ivy/Main.java",
+        "rationale": "Main.java is a key entry point for Ivy, and changes here could affect the overall functionality of the tool."
+      },
+      {
+        "path": "src/java/org/apache/ivy/Ivy.java",
+        "rationale": "Ivy.java is the core class of the Ivy library, and changes here could have a significant impact on the entire system."
+      },
+      {
+        "path": "src/java/org/apache/ivy/ant/IvyArtifactProperty.java",
+        "rationale": "IvyArtifactProperty.java is an important Ant task for handling artifact properties, and changes here could affect dependency resolution."
+      },
+      {
+        "path": "src/java/org/apache/ivy/ant/IvyArtifactReport.java",
+        "rationale": "IvyArtifactReport.java is an Ant task for generating artifact reports, and changes here could affect reporting functionality."
+      },
+      {
+        "path": "src/java/org/apache/ivy/ant/IvyBuildList.java",
+        "rationale": "IvyBuildList.java is an Ant task for building a list of modules, and changes here could affect build processes."
+      },
+      {
+        "path": "src/java/org/apache/ivy/ant/IvyBuildNumber.java",
+        "rationale": "IvyBuildNumber.java is an Ant task for managing build numbers, and changes here could affect versioning."
+      },
+      {
+        "path": "src/java/org/apache/ivy/ant/IvyCacheFileset.java",
+        "rationale": "IvyCacheFileset.java is an Ant task for caching files, and changes here could affect caching behavior."
+      },
+      {
+        "path": "src/java/org/apache/ivy/ant/IvyCachePath.java",
+        "rationale": "IvyCachePath.java is an Ant task for managing cache paths, and changes here could affect caching."
+      },
+      {
+        "path": "src/java/org/apache/ivy/ant/IvyCacheTask.java",
+        "rationale": "IvyCacheTask.java is an Ant task for caching tasks, and changes here could affect caching operations."
+      },
+      {
+        "path": "src/java/org/apache/ivy/ant/IvyConfigure.java",
+        "rationale": "IvyConfigure.java is an Ant task for configuring Ivy, and changes here could affect configuration management."
+      }
+    ],
+    "error": null,
+    "raw_response": "{\n  \"predictions\": [\n    {\n      \"path\": \"src/java/org/apache/ivy/Main.java\",\n      \"rationale\": \"Main.java is a key entry point for Ivy, and changes here could affect the overall functionality of the tool.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/Ivy.java\",\n      \"rationale\": \"Ivy.java is the core class of the Ivy library, and changes here could have a significant impact on the entire system.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/ant/IvyArtifactProperty.java\",\n      \"rationale\": \"IvyArtifactProperty.java is an important Ant task for handling artifact properties, and changes here could affect dependency resolution.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/ant/IvyArtifactReport.java\",\n      \"rationale\": \"IvyArtifactReport.java is an Ant task for generating artifact reports, and changes here could affect reporting functionality.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/ant/IvyBuildList.java\",\n      \"rationale\": \"IvyBuildList.java is an Ant task for building a list of modules, and changes here could affect build processes.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/ant/IvyBuildNumber.java\",\n      \"rationale\": \"IvyBuildNumber.java is an Ant task for managing build numbers, and changes here could affect versioning.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/ant/IvyCacheFileset.java\",\n      \"rationale\": \"IvyCacheFileset.java is an Ant task for caching files, and changes here could affect caching behavior.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/ant/IvyCachePath.java\",\n      \"rationale\": \"IvyCachePath.java is an Ant task for managing cache paths, and changes here could affect caching.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/ant/IvyCacheTask.java\",\n      \"rationale\": \"IvyCacheTask.java is an Ant task for caching tasks, and changes here could affect caching operations.\"\n    },\n    {\n      \"path\": \"src/java/org/apache/ivy/ant/IvyConfigure.java\",\n      \"rationale\": \"IvyConfigure.java is an Ant task for configuring Ivy, and changes here could affect configuration management.\"\n    }\n  ]\n}",
+    "path_diagnostics": null
+  },
+  "model_metrics": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "recall_at_5": 0.0,
+    "recall_at_10": 0.0,
+    "true_positives": 0,
+    "predicted_count": 10,
+    "reference_count": 4
+  },
+  "artifact_created_at": "2026-12-13T08:46:53.792Z",
+  "limitations": [
+    "A single model call is one sample; repeated calls can differ in lower ranks.",
+    "Changed-path labels are not a complete oracle for every file potentially affected.",
+    "Issue cleaning decisions are recorded in the task manifest.",
+    "C0_CONSTRAINED is a candidate-list prompt condition, not a hard decoding constraint; invalid paths are still rejected."
+  ]
+}

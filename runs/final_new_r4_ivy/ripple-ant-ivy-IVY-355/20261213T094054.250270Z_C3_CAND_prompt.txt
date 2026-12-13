@@ -1,0 +1,1260 @@
+You are analyzing likely file impact for a software maintenance request.
+Return only a JSON object with a 'predictions' array containing up to 10 objects of the form {"path": string, "rationale": string}, most likely first.
+Every path must be copied exactly from the candidate path list below.
+Do not output any path that is not in that list. Do not repeat paths.
+
+## Change request
+NPE when reporting trouble
+
+Nice little stack trace at the tail of a resolution failure.
+
+
+ivy-init:
+parsing buildfile jar:file:/home/slo/Java/Apache/ant/lib/ant.jar!/org/apache/tools/ant/types/conditions/antlib.xml with URI = jar:file:/home/slo/Java/Apache/ant/lib/ant.jar!/org/apache/tools/ant/types/conditions/antlib.xml
+[ivy:configure] Loading jar:file:/home/slo/Java/Apache/ant/lib/ivy-1.4.1.jar!/fr/jayasoft/ivy/ivy.properties
+Override ignored for property "ivy.lib.dir"
+[ivy:configure] jakarta commons httpclient not found: using jdk url handling
+[ivy:configure] :: configuring :: file = /home/slo/Projects/SmartFrog/Forge/core/antbuild/ivy/ivyconf.xml
+[ivy:configure] no default ivy user dir defined: set to /home/slo/.ivy
+[ivy:configure] no default cache defined: set to /home/slo/.ivy/cache
+[ivy:configure] including url: jar:file:/home/slo/Java/Apache/ant/lib/ivy-1.4.1.jar!/fr/jayasoft/ivy/conf/ivyconf-local.xml
+[ivy:configure] configuration done (23ms)
+[ivy:configure]         default cache: /home/slo/.ivy/cache
+[ivy:configure]         default resolver: default
+[ivy:configure]         -- 5 resolvers:
+[ivy:configure]         local [file]
+[ivy:configure]         maven2 [ibiblio]
+[ivy:configure]         team [file]
+[ivy:configure]         default [chain] [local, team, maven2]
+[ivy:configure]         internal [chain] [local, team]
+
+## Allowed candidate paths (pre-change repository)
+src/java/org/apache/ivy/core/settings/IvySettings.java
+src/java/org/apache/ivy/Main.java
+src/java/org/apache/ivy/plugins/resolver/BasicResolver.java
+src/java/org/apache/ivy/Ivy.java
+src/java/org/apache/ivy/core/resolve/ResolveEngine.java
+src/java/org/apache/ivy/Ivy14.java
+src/java/org/apache/ivy/ant/IvyTask.java
+src/java/org/apache/ivy/plugins/parser/xml/XmlModuleDescriptorParser.java
+src/java/org/apache/ivy/ant/IvyReport.java
+src/java/org/apache/ivy/ant/IvyArtifactReport.java
+src/java/org/apache/ivy/ant/IvyDeliver.java
+src/java/org/apache/ivy/ant/IvyResolve.java
+src/java/org/apache/ivy/ant/IvyPublish.java
+src/java/org/apache/ivy/plugins/resolver/IvyRepResolver.java
+src/java/org/apache/ivy/plugins/resolver/AbstractResolver.java
+src/java/org/apache/ivy/core/resolve/IvyNode.java
+src/java/org/apache/ivy/ant/IvyRepositoryReport.java
+src/java/org/apache/ivy/core/retrieve/RetrieveEngine.java
+src/java/org/apache/ivy/core/cache/CacheManager.java
+src/java/org/apache/ivy/core/publish/PublishEngine.java
+src/java/org/apache/ivy/ant/IvyPostResolveTask.java
+src/java/org/apache/ivy/ant/IvyBuildList.java
+src/java/org/apache/ivy/core/install/InstallEngine.java
+src/java/org/apache/ivy/plugins/report/XmlReportOutputter.java
+src/java/org/apache/ivy/plugins/resolver/RepositoryResolver.java
+src/java/org/apache/ivy/ant/IvyConfigure.java
+src/java/org/apache/ivy/core/IvyContext.java
+src/java/org/apache/ivy/plugins/parser/xml/XmlModuleDescriptorUpdater.java
+src/java/org/apache/ivy/plugins/parser/m2/PomModuleDescriptorParser.java
+src/java/org/apache/ivy/plugins/resolver/CacheResolver.java
+src/java/org/apache/ivy/plugins/resolver/IBiblioResolver.java
+src/java/org/apache/ivy/core/settings/XmlSettingsParser.java
+src/java/org/apache/ivy/ant/IvyInfo.java
+src/java/org/apache/ivy/core/deliver/DeliverEngine.java
+src/java/org/apache/ivy/core/module/descriptor/DefaultModuleDescriptor.java
+src/java/org/apache/ivy/plugins/resolver/DualResolver.java
+src/java/org/apache/ivy/plugins/repository/vsftp/VsftpRepository.java
+src/java/org/apache/ivy/plugins/resolver/AbstractResourceResolver.java
+src/java/org/apache/ivy/ant/IvyArtifactProperty.java
+src/java/org/apache/ivy/plugins/resolver/ChainResolver.java
+src/java/org/apache/ivy/plugins/repository/vfs/VfsRepository.java
+src/java/org/apache/ivy/core/check/CheckEngine.java
+src/java/org/apache/ivy/ant/IvyInstall.java
+src/java/org/apache/ivy/core/search/SearchEngine.java
+src/java/org/apache/ivy/ant/AntBuildTrigger.java
+src/java/org/apache/ivy/plugins/report/XmlReportParser.java
+src/java/org/apache/ivy/plugins/parser/AbstractModuleDescriptorParser.java
+src/java/org/apache/ivy/ant/IvyListModules.java
+src/java/org/apache/ivy/core/module/descriptor/ModuleDescriptor.java
+src/java/org/apache/ivy/ant/IvyFindRevision.java
+src/java/org/apache/ivy/core/resolve/VisitNode.java
+src/java/org/apache/ivy/plugins/repository/ssh/SshRepository.java
+src/java/org/apache/ivy/core/report/ConfigurationResolveReport.java
+src/java/org/apache/ivy/core/IvyPatternHelper.java
+src/java/org/apache/ivy/ant/IvyBuildNumber.java
+src/java/org/apache/ivy/ant/AntCallTrigger.java
+src/java/org/apache/ivy/ant/IvyCheck.java
+src/java/org/apache/ivy/plugins/repository/ssh/SshCache.java
+src/java/org/apache/ivy/util/FileUtil.java
+src/java/org/apache/ivy/plugins/repository/ssh/Scp.java
+src/java/org/apache/ivy/util/url/HttpClientHandler.java
+src/java/org/apache/ivy/plugins/parser/xml/XmlModuleDescriptorWriter.java
+src/java/org/apache/ivy/core/module/descriptor/DefaultDependencyDescriptor.java
+src/java/org/apache/ivy/plugins/resolver/DependencyResolver.java
+src/java/org/apache/ivy/ant/IvyConvertPom.java
+src/java/org/apache/ivy/plugins/namespace/NameSpaceHelper.java
+src/java/org/apache/ivy/ant/IvyExtractFromSources.java
+src/java/org/apache/ivy/ant/IvyCacheTask.java
+src/java/org/apache/ivy/ant/IvyVar.java
+src/java/org/apache/ivy/plugins/repository/url/URLRepository.java
+src/java/org/apache/ivy/plugins/repository/sftp/SFTPRepository.java
+src/java/org/apache/ivy/core/event/IvyEventFilter.java
+src/java/org/apache/ivy/core/event/IvyEvent.java
+src/java/org/apache/ivy/plugins/resolver/util/ResolverHelper.java
+src/java/org/apache/ivy/plugins/repository/file/FileRepository.java
+test/java/org/apache/ivy/core/resolve/ResolveTest.java
+test/java/org/apache/ivy/ant/IvyPublishTest.java
+test/java/org/apache/ivy/ant/IvyRetrieveTest.java
+test/java/org/apache/ivy/plugins/resolver/FileSystemResolverTest.java
+test/java/org/apache/ivy/core/install/InstallTest.java
+test/java/org/apache/ivy/ant/IvyDeliverTest.java
+test/java/org/apache/ivy/ant/IvyResolveTest.java
+test/java/org/apache/ivy/plugins/parser/xml/XmlModuleDescriptorParserTest.java
+test/java/org/apache/ivy/plugins/resolver/ChainResolverTest.java
+test/java/org/apache/ivy/plugins/resolver/IvyRepResolverTest.java
+CHANGES.txt
+build.xml
+ivy.xml
+LICENSE.txt
+build.properties
+ivyconf.xml
+doc/doc/tutorial/build-repository/advanced2.html
+doc/doc/tutorial/build-repository/basic.html
+doc/doc/tutorial/defaultconf.html
+doc/doc/releasenotes/1.4-RC1.html
+doc/doc/ant.html
+doc/doc/tutorial/conf.html
+doc/doc/tutorial/build-repository/advanced1.html
+doc/doc/tutorial/multi-project.html
+doc/doc/releasenotes/1.4.html
+
+## Seed and retrieved source files
+
+### SEED: src/java/org/apache/ivy/core/settings/IvySettings.java
+```java
+package org.apache.ivy.core.settings;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.text.ParseException;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Properties;
+
+import org.apache.ivy.Ivy;
+import org.apache.ivy.core.IvyPatternHelper;
+import org.apache.ivy.core.module.id.ModuleId;
+import org.apache.ivy.core.module.status.StatusManager;
+import org.apache.ivy.plugins.IvyAware;
+import org.apache.ivy.plugins.IvySettingsAware;
+import org.apache.ivy.plugins.circular.CircularDependencyStrategy;
+import org.apache.ivy.plugins.circular.ErrorCircularDependencyStrategy;
+import org.apache.ivy.plugins.circular.IgnoreCircularDependencyStrategy;
+import org.apache.ivy.plugins.circular.WarnCircularDependencyStrategy;
+import org.apache.ivy.plugins.conflict.ConflictManager;
+import org.apache.ivy.plugins.conflict.LatestConflictManager;
+import org.apache.ivy.plugins.conflict.NoConflictManager;
+import org.apache.ivy.plugins.conflict.StrictConflictManager;
+import org.apache.ivy.plugins.latest.LatestLexicographicStrategy;
+import org.apache.ivy.plugins.latest.LatestRevisionStrategy;
+import org.apache.ivy.plugins.latest.LatestStrategy;
+import org.apache.ivy.plugins.latest.LatestTimeStrategy;
+import org.apache.ivy.plugins.matcher.ExactOrRegexpPatternMatcher;
+import org.apache.ivy.plugins.matcher.ExactPatternMatcher;
+import org.apache.ivy.plugins.matcher.GlobPatternMatcher;
+import org.apache.ivy.plugins.matcher.ModuleIdMatcher;
+import org.apache.ivy.plugins.matcher.PatternMatcher;
+import org.apache.ivy.plugins.matcher.RegexpPatternMatcher;
+import org.apache.ivy.plugins.namespace.Namespace;
+import org.apache.ivy.plugins.parser.ModuleDescriptorParser;
+import org.apache.ivy.plugins.parser.ModuleDescriptorParserRegistry;
+import org.apache.ivy.plugins.report.LogReportOutputter;
+import org.apache.ivy.plugins.report.ReportOutputter;
+import org.apache.ivy.plugins.report.XmlReportOutputter;
+import org.apache.ivy.plugins.resolver.ChainResolver;
+import org.apache.ivy.plugins.resolver.DependencyResolver;
+import org.apache.ivy.plugins.resolver.DualResolver;
+import org.apache.ivy.plugins.trigger.Trigger;
+import org.apache.ivy.plugins.version.ChainVersionMatcher;
+import org.apache.ivy.plugins.version.ExactVersionMatcher;
+import org.apache.ivy.plugins.version.LatestVersionMatcher;
+import org.apache.ivy.plugins.version.SubVersionMatcher;
+import org.apache.ivy.plugins.version.VersionMatcher;
+import org.apache.ivy.plugins.version.VersionRangeMatcher;
+import org.apache.ivy.util.Message;
+import org.apache.ivy.util.url.URLHandlerRegistry;
+
+public class IvySettings {
+    private static final String DEFAULT_CACHE_ARTIFACT_PATTERN = "[organisation]/[module]/[type]s/[artifact]-[revision](.[ext])";
+    private static final String DEFAULT_CACHE_DATA_FILE_PATTERN = "[organisation]/[module]/ivydata-[revision].properties";
+    private static final String DEFAULT_CACHE_IVY_PATTERN = "[organisation]/[module]/ivy-[revision].xml";
+    private static final String DEFAULT_CACHE_RESOLVED_IVY_PATTERN = "resolved-[organisation]-[module]-[revision].xml";
+    private static final String DEFAULT_CACHE_RESOLVED_IVY_PROPERTIES_PATTERN = "resolved-[organisation]-[module]-[revision].properties";
+
+    private Map _typeDefs = new HashMap();
+    private Map _resolversMap = new HashMap();
+    private DependencyResolver _defaultResolver;
+    private DependencyResolver _dictatorResolver = null;
+    
+    private String _defaultResolverName;
+    private File _defaultCache;
+
+	private String _defaultBranch = null;
+
+    private boolean _checkUpToDate = true;
+    private Map _moduleConfigurations = new LinkedHashMap(); // Map (ModuleIdMatcher -> ModuleSettings)
+    
+    private Map _conflictsManager = new HashMap(); // Map (String conflictManagerName -> ConflictManager)
+    private Map _latestStrategies = new HashMap(); // Map (String latestStrategyName -> LatestStrategy)
+    private Map _namespaces = new HashMap(); // Map (String namespaceName -> Namespace)
+    private Map _matchers = new HashMap(); // Map (String matcherName -> Matcher)
+    private Map _reportOutputters = new HashMap(); // Map (String outputterName -> ReportOutputter)
+    private Map _versionMatchers = new HashMap(); // Map (String matcherName -> VersionMatcher)
+    private Map _circularDependencyStrategies = new HashMap(); // Map (String name -> CircularDependencyStrategy)
+    private List _triggers = new ArrayList(); // List (Trigger)
+    
+    private Map _variables = new HashMap();
+
+    private String _cacheIvyPattern = DEFAULT_CACHE_IVY_PATTERN;
+    private String _cacheResolvedIvyPattern = DEFAULT_CACHE_RESOLVED_IVY_PATTERN;
+    private String _cacheResolvedIvyPropertiesPattern = DEFAULT_CACHE_RESOLVED_IVY_PROPERTIES_PATTERN;
+    private String _cacheArtifactPattern = DEFAULT_CACHE_ARTIFACT_PATTERN;
+    private String _cacheDataFilePattern = DEFAULT_CACHE_DATA_FILE_PATTERN;
+
+    private boolean _validate = true;
+
+    private LatestStrategy _defaultLatestStrategy = null;
+    private ConflictManager _defaultConflictManager = null;
+    private CircularDependencyStrategy _circularDependencyStrategy = null;
+    
+    private List _listingIgnore = new ArrayList();
+
+    private boolean _repositoriesConfigured;
+
+    private boolean _useRemoteConfig = false;
+
+    private File _defaultUserDir;
+    
+
+    private List _classpathURLs = new ArrayList();
+
+    private ClassLoader _classloader;
+    
+	private long _interruptTimeout = 2000;
+	private Boolean _debugConflictResolution;
+	private boolean _logNotConvertedExclusionRule;
+	private VersionMatcher _versionMatcher;
+	private StatusManager _statusManager;
+	
+	public IvySettings() {
+        setVariable("ivy.default.conf.dir", getDefaultConfigurationDir(), true);
+        
+        String ivyTypeDefs = System.getProperty("ivy.typedef.files");
+        if (ivyTypeDefs != null) {
+            String[] files = ivyTypeDefs.split("\\,");
+            for (int i = 0; i < files.length; i++) {
+                try {
+                    typeDefs(new FileInputStream(new File(files[i].trim())), true);
+                } catch (FileNotFoundException e) {
+                    Message.warn("typedefs file not found: "+files[i].trim());
+                } catch (IOException e) {
+                    Message.warn("problem with typedef file: "+files[i].trim()+": "+e.getMessage());
+                }
+            }
+        } else {
+            try {
+                typeDefs(getSettingsURL("typedef.properties").openStream(), true);
+            } catch (IOException e) {
+                Message.warn("impossible to load default type defs");
+            }
+        }
+        LatestLexicographicStrategy latestLexicographicStrategy = new LatestLexicographicStrategy();
+        LatestRevisionStrategy latestRevisionStrategy = new LatestRevisionStrategy();
+        LatestTimeStrategy latestTimeStrategy = new LatestTimeStrategy();
+
+        addLatestStrategy("latest-revision", latestRevisionStrategy);
+        addLatestStrategy("latest-lexico", latestLexicographicStrategy);
+        addLatestStrategy("latest-time", latestTimeStrategy);
+
+        addConflictManager("latest-revision", new LatestConflictManager("latest-revision", latestRevisionStrategy));
+        addConflictManager("latest-time", new LatestConflictManager("latest-time", latestTimeStrategy));
+        addConflictManager("all", new NoConflictManager());    
+        addConflictManager("strict", new StrictConflictManager());
+        
+        addMatcher(ExactPatternMatcher.INSTANCE);
+        addMatcher(Reg
+... [truncated]
+```
+
+### RETRIEVED: src/java/org/apache/ivy/Main.java
+```java
+/*
+ *  Licensed to the Apache Software Foundation (ASF) under one or more
+ *  contributor license agreements.  See the NOTICE file distributed with
+ *  this work for additional information regarding copyright ownership.
+ *  The ASF licenses this file to You under the Apache License, Version 2.0
+ *  (the "License"); you may not use this file except in compliance with
+ *  the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ *
+ */
+package org.apache.ivy;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.PrintWriter;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+
+import org.apache.commons.cli.CommandLine;
+import org.apache.commons.cli.CommandLineParser;
+import org.apache.commons.cli.GnuParser;
+import org.apache.commons.cli.HelpFormatter;
+import org.apache.commons.cli.Option;
+import org.apache.commons.cli.OptionBuilder;
+import org.apache.commons.cli.Options;
+import org.apache.commons.cli.ParseException;
+import org.apache.ivy.core.cache.CacheManager;
+import org.apache.ivy.core.deliver.DeliverOptions;
+import org.apache.ivy.core.module.descriptor.Artifact;
+import org.apache.ivy.core.module.descriptor.DefaultDependencyDescriptor;
+import org.apache.ivy.core.module.descriptor.DefaultModuleDescriptor;
+import org.apache.ivy.core.module.descriptor.ModuleDescriptor;
+import org.apache.ivy.core.module.id.ModuleRevisionId;
+import org.apache.ivy.core.publish.PublishOptions;
+import org.apache.ivy.core.report.ResolveReport;
+import org.apache.ivy.core.resolve.ResolveOptions;
+import org.apache.ivy.core.retrieve.RetrieveOptions;
+import org.apache.ivy.core.settings.IvySettings;
+import org.apache.ivy.plugins.parser.xml.XmlModuleDescriptorWriter;
+import org.apache.ivy.plugins.report.XmlReportParser;
+import org.apache.ivy.util.DefaultMessageImpl;
+import org.apache.ivy.util.Message;
+import org.apache.ivy.util.url.CredentialsStore;
+import org.apache.ivy.util.url.URLHandler;
+import org.apache.ivy.util.url.URLHandlerDispatcher;
+import org.apache.ivy.util.url.URLHandlerRegistry;
+
+
+/**
+ * class used to launch ivy as a standalone tool
+ * arguments are :
+ * -conf <conffile> : indicates the path to the ivy configuration file
+ *                  ivyconf.xml is assumed if not given
+ * -cache <cachedir> : indicates the path to the cache directory
+ *                   cache is assumed if not given
+ * -ivy <ivyfile> : indicates the path to the ivy file to use
+ *                  ivy.xml is assumed if not given
+ * -retrieve <retrievepattern> : when used, retrieve is also done using the given retrievepattern
+ * -revision <revision> : the revision with which the module should be published, required to publish
+ * -status <status> :   the status with which the module should be published, 
+ *                      release is assumed if not given
+ * -publish <publishpattern> :  the pattern used to publish the resolved ivy file, 
+ *                              ivy-[revision].xml is assumed if not given
+ */
+public class Main {
+    private static Options getOptions() {
+        Option conf = OptionBuilder.withArgName( "conffile" )
+            .hasArg()
+            .withDescription(  "use given file for configuration" )
+            .create( "conf" );
+        Option cache = OptionBuilder.withArgName( "cachedir" )
+            .hasArg()
+            .withDescription(  "use given directory for cache" )
+            .create( "cache" );
+        Option ivyfile = OptionBuilder.withArgName( "ivyfile" )
+            .hasArg()
+            .withDescription(  "use given file as ivy file" )
+            .create( "ivy" );
+        Option dependency = OptionBuilder.withArgName( "organisation module revision" )
+            .hasArgs()
+            .withDescription(  "use this instead of ivy file to do the rest of the work with this as a dependency." )
+            .create( "dependency" );
+        Option confs = OptionBuilder.withArgName( "configurations" )
+            .hasArgs()
+            .withDescription(  "resolve given configurations" )
+            .create( "confs" );
+        Option retrieve = OptionBuilder.withArgName( "retrievepattern" )
+            .hasArg()
+            .withDescription(  "use given pattern as retrieve pattern" )
+            .create( "retrieve" );
+        Option cachepath = OptionBuilder.withArgName( "cachepathfile" )
+            .hasArg()
+            .withDescription(  "outputs a classpath consisting of all dependencies in cache (including transitive ones) of the given ivy file to the given cachepathfile" )
+            .create( "cachepath" );
+        Option revision = OptionBuilder.withArgName( "revision" )
+            .hasArg()
+            .withDescription(  "use given revision to publish the module" )
+            .create( "revision" );
+        Option status = OptionBuilder.withArgName( "status" )
+            .hasArg()
+            .withDescription(  "use given status to publish the module" )
+            .create( "status" );
+        Option deliver = OptionBuilder.withArgName( "ivypattern" )
+            .hasArg()
+            .withDescription(  "use given pattern as resolved ivy file pattern" )
+            .create( "deliverto" );
+        Option publishResolver = OptionBuilder.withArgName( "resolvername" )
+            .hasArg()
+            .withDescription(  "use given resolver to publish to" )
+            .create( "publish" );
+        Option publishPattern = OptionBuilder.withArgName( "artpattern" )
+            .hasArg()
+            .withDescription(  "use given pattern to find artifacts to publish" )
+            .create( "publishpattern" );
+        Option realm = OptionBuilder.withArgName( "realm" )
+            .hasArg()
+            .withDescription(  "use given realm for HTTP AUTH" )
+            .create( "realm" );
+        Option host = OptionBuilder.withArgName( "host" )
+            .hasArg()
+            .withDescription(  "use given host for HTTP AUTH" )
+            .create( "host" );
+        Option username = OptionBuilder.withArgName( "username" )
+            .hasArg()
+            .withDescription(  "use given username for HTTP AUTH" )
+            .create( "username" );
+        Option passwd = OptionBuilder.withArgName( "passwd" )
+            .hasArg()
+            .withDescription(  "use given password for HTTP AUTH" )
+            .create( "passwd" );
+        Option main = OptionBuilder.withArgName("main")
+	    	.hasArg()
+	    	.withDescription("the main class to runtime process")
+	    	.create("main");
+	    Option args = OptionBuilder.withArgName("args")
+	    	.hasArgs()
+	    	.withDescription("the arguments to runtime process")
+	    	.create("args");
+        
+        Options options = new Options();
+
+        options.addOption("debug", false, "set message level to debug");
+        options.addOption("verbose", false, "set message level to verbose");
+        options.addOption("warn", false, "set message level to warn");
+        options.addOption("error", false, "set message level to error");
+        options.addOption("novalidate", false, "do not validate ivy files against xsd");
+        options.addOption("useOrigin", false, "use original artifact location with local resolvers instead of copying to the cache");
+        options.addOption("sync", false, "in conjo
+... [truncated]
+```
+
+### RETRIEVED: src/java/org/apache/ivy/plugins/resolver/BasicResolver.java
+```java
+/*
+ *  Licensed to the Apache Software Foundation (ASF) under one or more
+ *  contributor license agreements.  See the NOTICE file distributed with
+ *  this work for additional information regarding copyright ownership.
+ *  The ASF licenses this file to You under the Apache License, Version 2.0
+ *  (the "License"); you may not use this file except in compliance with
+ *  the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ *
+ */
+package org.apache.ivy.plugins.resolver;
+
+import java.io.File;
+import java.io.IOException;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Map;
+
+import org.apache.ivy.core.IvyPatternHelper;
+import org.apache.ivy.core.cache.ArtifactOrigin;
+import org.apache.ivy.core.cache.CacheManager;
+import org.apache.ivy.core.event.EventManager;
+import org.apache.ivy.core.event.download.EndArtifactDownloadEvent;
+import org.apache.ivy.core.event.download.NeedArtifactEvent;
+import org.apache.ivy.core.event.download.StartArtifactDownloadEvent;
+import org.apache.ivy.core.module.descriptor.Artifact;
+import org.apache.ivy.core.module.descriptor.DefaultArtifact;
+import org.apache.ivy.core.module.descriptor.DefaultModuleDescriptor;
+import org.apache.ivy.core.module.descriptor.DependencyDescriptor;
+import org.apache.ivy.core.module.descriptor.ModuleDescriptor;
+import org.apache.ivy.core.module.id.ModuleId;
+import org.apache.ivy.core.module.id.ModuleRevisionId;
+import org.apache.ivy.core.report.ArtifactDownloadReport;
+import org.apache.ivy.core.report.DownloadReport;
+import org.apache.ivy.core.report.DownloadStatus;
+import org.apache.ivy.core.resolve.DefaultModuleRevision;
+import org.apache.ivy.core.resolve.DownloadOptions;
+import org.apache.ivy.core.resolve.IvyNode;
+import org.apache.ivy.core.resolve.ResolveData;
+import org.apache.ivy.core.resolve.ResolvedModuleRevision;
+import org.apache.ivy.core.search.ModuleEntry;
+import org.apache.ivy.core.search.OrganisationEntry;
+import org.apache.ivy.core.search.RevisionEntry;
+import org.apache.ivy.plugins.parser.ModuleDescriptorParser;
+import org.apache.ivy.plugins.parser.ModuleDescriptorParserRegistry;
+import org.apache.ivy.plugins.parser.xml.XmlModuleDescriptorParser;
+import org.apache.ivy.plugins.parser.xml.XmlModuleDescriptorWriter;
+import org.apache.ivy.plugins.repository.Resource;
+import org.apache.ivy.plugins.repository.ResourceHelper;
+import org.apache.ivy.plugins.repository.url.URLRepository;
+import org.apache.ivy.plugins.repository.url.URLResource;
+import org.apache.ivy.plugins.resolver.util.MDResolvedResource;
+import org.apache.ivy.plugins.resolver.util.ResolvedResource;
+import org.apache.ivy.plugins.resolver.util.ResourceMDParser;
+import org.apache.ivy.util.ChecksumHelper;
+import org.apache.ivy.util.HostUtil;
+import org.apache.ivy.util.Message;
+
+
+/**
+ * @author Xavier Hanin
+ *
+ */
+public abstract class BasicResolver extends AbstractResolver {
+    public static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("yyyyMMddHHmmss");
+
+    protected String _workspaceName;
+    /**
+     * True if the files resolved are dependent of the environment from which they have been resolved, false otherwise. In general, relative paths are dependent of the environment, and absolute paths including machine reference are not. 
+     */
+    private boolean _envDependent = true;
+
+    private List _ivyattempts = new ArrayList();
+    private Map _artattempts = new HashMap();
+
+    private Boolean _checkmodified = null;
+
+    private boolean _checkconsistency = true;
+
+    private boolean _allownomd = true;
+    
+    private String _checksums = null;
+
+	private URLRepository _extartifactrep = new URLRepository(); // used only to download external artifacts
+    
+    public BasicResolver() {
+        _workspaceName = HostUtil.getLocalHostName();
+    }
+
+    public String getWorkspaceName() {
+        return _workspaceName;
+    }
+
+    public void setWorkspaceName(String workspaceName) {
+        _workspaceName = workspaceName;
+    }
+
+    public boolean isEnvDependent() {
+        return _envDependent;
+    }
+
+    public void setEnvDependent(boolean envDependent) {
+        _envDependent = envDependent;
+    }
+
+    /**
+     * True if this resolver should check lastmodified date to know if ivy files are up to date.
+     * @return
+     */
+    public boolean isCheckmodified() {
+        if (_checkmodified == null) {
+            if (getSettings() != null) {
+                String check = getSettings().getVariable("ivy.resolver.default.check.modified");
+                return check != null ? Boolean.valueOf(check).booleanValue() : false;
+            } else {
+                return false;
+            }
+        } else {
+            return _checkmodified.booleanValue();
+        }
+    }
+    
+
+    public void setCheckmodified(boolean check) {
+        _checkmodified = Boolean.valueOf(check);
+    }
+    
+    public ResolvedModuleRevision getDependency(DependencyDescriptor dd, ResolveData data) throws ParseException {
+        DependencyDescriptor systemDd = dd;
+        dd = fromSystem(dd);
+        
+        clearIvyAttempts();
+        boolean downloaded = false;
+        boolean searched = false;
+        ModuleRevisionId mrid = dd.getDependencyRevisionId();
+    	// check revision
+		int index = mrid.getRevision().indexOf("@");
+		if (index != -1 && !mrid.getRevision().substring(index+1).equals(_workspaceName)) {
+            Message.verbose("\t"+getName()+": unhandled revision => "+mrid.getRevision());
+            return null;
+		}
+        
+        boolean isDynamic = getSettings().getVersionMatcher().isDynamic(mrid);
+		if (isDynamic && !acceptLatest()) {
+            Message.error("dynamic revisions not handled by "+getClass().getName()+". impossible to resolve "+mrid);
+            return null;
+        }
+    	
+        boolean isChangingRevision = getChangingMatcher().matches(mrid.getRevision());        
+        boolean isChangingDependency = isChangingRevision || dd.isChanging();
+
+        // if we do not have to check modified and if the revision is exact and not changing,  
+        // we first search for it in cache
+        ResolvedModuleRevision cachedRmr = null;
+        boolean checkedCache = false;
+        if (!isDynamic && !isCheckmodified() && !isChangingDependency) {
+            cachedRmr = findModuleInCache(data, mrid);
+            checkedCache = true;
+            if (cachedRmr != null) {
+                if (cachedRmr.getDescriptor().isDefault() && cachedRmr.getResolver() != this) {
+                    Message.verbose("\t"+getName()+": found revision in cache: "+mrid+" (resolved by "+cachedRmr.getResolver().getName()+"): but it's a default one, maybe we can find a better one");
+                } else {
+                    Message.verbose("\t"+getName()+": revision in cache: "+mrid);
+                    return toSystem(cachedRmr);
+                }
+            }
+        }
+        checkInterrupted();
+        URL cachedIvyURL = null;
+        ResolvedResource ivyRef = findIvyFileRef(dd, data);
+        checkInterrupted();
+        searched = true;
+        
+        // get module descriptor
+        ModuleDescriptorParser parser;
+        ModuleDescriptor md;
+        ModuleDescr
+... [truncated]
+```
+
+### RETRIEVED: src/java/org/apache/ivy/Ivy.java
+```java
+/*
+ *  Licensed to the Apache Software Foundation (ASF) under one or more
+ *  contributor license agreements.  See the NOTICE file distributed with
+ *  this work for additional information regarding copyright ownership.
+ *  The ASF licenses this file to You under the Apache License, Version 2.0
+ *  (the "License"); you may not use this file except in compliance with
+ *  the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ *
+ */
+package org.apache.ivy;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.net.URL;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+
+import org.apache.ivy.core.IvyContext;
+import org.apache.ivy.core.cache.CacheManager;
+import org.apache.ivy.core.check.CheckEngine;
+import org.apache.ivy.core.deliver.DeliverEngine;
+import org.apache.ivy.core.deliver.DeliverOptions;
+import org.apache.ivy.core.event.EventManager;
+import org.apache.ivy.core.install.InstallEngine;
+import org.apache.ivy.core.module.descriptor.ModuleDescriptor;
+import org.apache.ivy.core.module.id.ModuleId;
+import org.apache.ivy.core.module.id.ModuleRevisionId;
+import org.apache.ivy.core.publish.PublishEngine;
+import org.apache.ivy.core.publish.PublishOptions;
+import org.apache.ivy.core.report.ResolveReport;
+import org.apache.ivy.core.resolve.ResolveEngine;
+import org.apache.ivy.core.resolve.ResolveOptions;
+import org.apache.ivy.core.resolve.ResolvedModuleRevision;
+import org.apache.ivy.core.retrieve.RetrieveEngine;
+import org.apache.ivy.core.retrieve.RetrieveOptions;
+import org.apache.ivy.core.search.ModuleEntry;
+import org.apache.ivy.core.search.OrganisationEntry;
+import org.apache.ivy.core.search.RevisionEntry;
+import org.apache.ivy.core.search.SearchEngine;
+import org.apache.ivy.core.settings.IvySettings;
+import org.apache.ivy.core.sort.SortEngine;
+import org.apache.ivy.plugins.matcher.PatternMatcher;
+import org.apache.ivy.plugins.repository.TransferEvent;
+import org.apache.ivy.plugins.repository.TransferListener;
+import org.apache.ivy.plugins.trigger.Trigger;
+import org.apache.ivy.util.HostUtil;
+import org.apache.ivy.util.Message;
+import org.apache.ivy.util.filter.Filter;
+
+
+/**
+ * <a href="http://incubator.apache.org/ivy/">Ivy</a> is a free java based dependency manager.
+ * 
+ * This class is the main class of Ivy, which acts as a Facade to all services offered by Ivy:
+ * <ul>
+ * <li>resolve dependencies</li>
+ * <li>retrieve artifacts to a local location</li>
+ * <li>deliver and publish modules</li>
+ * <li>repository search and listing</li>
+ * </li>
+ * 
+ * Here is one typical usage:
+ * Ivy ivy = Ivy.newInstance();
+ * ivy.configure(new URL("ivyconf.xml"));
+ * ivy.resolve(new URL("ivy.xml"));
+ *  
+ * @author Xavier Hanin
+ */
+public class Ivy {
+    public static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("yyyyMMddHHmmss");
+
+	public static Ivy newInstance() {
+		Ivy ivy = new Ivy();
+		ivy.bind();
+		return ivy;
+	}
+
+	/**
+	 * True if the current processing has been requested to be interrupted,
+	 * false otherwise
+	 */
+    private boolean _interrupted;
+    /**
+     * True if this instance of Ivy hass already been bound to its dependencies,
+     * false otherwise.
+     * @see bind()
+     */
+    private boolean _bound;
+
+    /* 
+     * Following are dependencies of the Ivy instance on
+     * instances of engines and manager which actually do the work
+     * 
+     * The attributes can be set either manually using the corresponding setters,
+     * or all at once with the default implementations using the bind method
+     */
+	private IvySettings _settings;
+
+	private EventManager _eventManager;
+	private SortEngine _sortEngine;
+	private SearchEngine _searchEngine;
+	private CheckEngine _checkEngine;
+	private ResolveEngine _resolveEngine;
+	private RetrieveEngine _retrieveEngine;
+	private DeliverEngine _deliverEngine;
+	private PublishEngine _publishEngine;
+	private InstallEngine _installEngine;
+    
+	/**
+	 * The default constructor of Ivy allows to create an instance of Ivy with none of 
+	 * its dependencies (engines, settings, ...) created.
+	 * If you use this constructor, it's your responsibility to set the dependencies
+	 * of Ivy using the appropriate setters (setResolveEngine, ...).
+	 * You can also call the bind method to set all the dependencies except those that you 
+	 * have provided using the setters.
+	 * 
+	 * If you want to get an instance ready to use, prefer the use of Ivy.newInstance().
+	 */
+    public Ivy() {
+    }
+    
+	/**
+	 * This method is used to bind this Ivy instance to 
+	 * required dependencies, i.e. instance of settings, engines, and so on.
+	 * After thes call Ivy is still not configured, which means that the settings
+	 * object is still empty.
+	 */
+	public void bind() {
+        IvyContext.getContext().setIvy(this);
+        if (_settings == null) {
+        	_settings = new IvySettings();
+        }
+        if (_eventManager == null) {
+        	_eventManager = new EventManager();
+        }
+        if (_sortEngine == null) {
+        	_sortEngine = new SortEngine(_settings);
+        }
+        if (_searchEngine == null) {
+        	_searchEngine = new SearchEngine(_settings);
+        }
+        if (_resolveEngine == null) {
+        	_resolveEngine = new ResolveEngine(_settings, _eventManager, _sortEngine);
+        }
+        if (_retrieveEngine == null) {
+        	_retrieveEngine = new RetrieveEngine(_settings);
+        }
+        if (_deliverEngine == null) {
+        	_deliverEngine = new DeliverEngine(_settings);
+        }
+        if (_publishEngine == null) {
+        	_publishEngine = new PublishEngine(_settings);
+        }
+        if (_installEngine == null) {
+        	_installEngine = new InstallEngine(_settings, _searchEngine, _resolveEngine, _publishEngine);
+        }
+		
+		_eventManager.addTransferListener(new TransferListener() {
+            public void transferProgress(TransferEvent evt) {
+                switch (evt.getEventType()) {
+                case TransferEvent.TRANSFER_PROGRESS:
+                    Message.progress();
+                    break;
+                case TransferEvent.TRANSFER_COMPLETED:
+                    Message.endProgress(" ("+(evt.getTotalLength() / 1024)+"kB)");
+                    break;
+                default:
+                    break;
+                }
+            }
+        });
+
+		_bound = true;
+	}
+
+	/////////////////////////////////////////////////////////////////////////
+    //                         LOAD SETTINGS
+    /////////////////////////////////////////////////////////////////////////
+	public void configure(File settingsFile) throws ParseException, IOException {
+		assertBound();
+		_settings.load(settingsFile);
+		postConfigure();
+	}
+
+	public void configure(URL settingsURL) throws ParseException, IOException {
+		assertBound();
+		_settings.load(settingsURL);
+		postConfigure();
+	}
+
+	public void configureDefault() throws ParseException, IOException {
+		assertBound();
+		_settings.loadDefault();
+		postConfigure();
+	}
+	
+	/////////////////////////////////////////////////////////////////////////
+    //                         CHECK
+    /////////////////////////////////////////////////////////////////////////
+	public boolean check(URL ivyFile, String resolvername) {
+		return _checkEngine.check(ivyFile, resolvername
+... [truncated]
+```
+
+## Dependency information (parent revision)
+
+### Dependency signatures: src/java/org/apache/ivy/ant/IvyArtifactProperty.java
+```java
+package org.apache.ivy.ant;
+import java.io.File;
+import org.apache.ivy.core.IvyPatternHelper;
+import org.apache.ivy.core.module.descriptor.Artifact;
+import org.apache.ivy.core.module.id.ModuleId;
+import org.apache.ivy.core.settings.IvySettings;
+import org.apache.ivy.plugins.report.XmlReportParser;
+import org.apache.tools.ant.BuildException;
+public class IvyArtifactProperty extends IvyTask {
+    private String _conf;
+    private String _name;
+    private String _value;
+    private String _organisation;
+    private String _module;
+    private boolean _haltOnFailure = true;
+    private File _cache;
+    public String getConf() {
+    public void setConf(String conf) {
+    public String getName() {
+    public void setName(String name) {
+    public String getValue() {
+    public void setValue(String value) {
+    public String getModule() {
+    public void setModule(String module) {
+    public String getOrganisation() {
+    public void setOrganisation(String organisation) {
+    public boolean isHaltonfailure() {
+    public void setHaltonfailure(boolean haltOnFailure) {
+    public File getCache() {
+    public void setCache(File cache) {
+    public void execute() throws BuildException {
+```
+
+### Dependency signatures: src/java/org/apache/ivy/ant/IvyArtifactReport.java
+```java
+package org.apache.ivy.ant;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.text.ParseException;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
+import javax.xml.transform.OutputKeys;
+import javax.xml.transform.TransformerConfigurationException;
+import javax.xml.transform.TransformerFactoryConfigurationError;
+import javax.xml.transform.sax.SAXTransformerFactory;
+import javax.xml.transform.sax.TransformerHandler;
+import javax.xml.transform.stream.StreamResult;
+import org.apache.ivy.Ivy;
+import org.apache.ivy.core.cache.ArtifactOrigin;
+import org.apache.ivy.core.cache.CacheManager;
+import org.apache.ivy.core.module.descriptor.Artifact;
+import org.apache.ivy.core.module.descriptor.ModuleDescriptor;
+import org.apache.ivy.core.module.id.ModuleRevisionId;
+import org.apache.ivy.core.resolve.IvyNode;
+import org.apache.ivy.core.resolve.ResolveOptions;
+import org.apache.ivy.core.retrieve.RetrieveOptions;
+import org.apache.ivy.core.settings.IvySettings;
+import org.apache.tools.ant.BuildException;
+import org.apache.tools.ant.Project;
+import org.xml.sax.SAXException;
+import org.xml.sax.helpers.AttributesImpl;
+public class IvyArtifactReport extends IvyTask {
+    private File _tofile;
+    private String _conf;
+    private String _pattern;
+    private boolean _haltOnFailure = true;
+    private File _cache;
+    public File getTofile() {
+    public void setTofile(File tofile) {
+    public String getConf() {
+    public void setConf(String conf) {
+    public String getPattern() {
+    public void setPattern(String pattern) {
+    public boolean isHaltonfailure() {
+    public void setHaltonfailure(boolean haltOnFailure) {
+    public File getCache() {
+    public void setCache(File cache) {
+    public void execute() throws BuildException {
+    private void generateXml(CacheManager cache, IvyNode[] dependencies, Map moduleRevToArtifactsMap, Map artifactsToCopy) {
+    private TransformerHandler createTransformerHandler(FileOutputStream fileOuputStream) throws TransformerFactoryConfigurationError, TransformerConfigurationException, SAXException {
+    private void startModule(TransformerHandler saxHandler, IvyNode dependency) throws SAXException {
+    private void startArtifact(TransformerHandler saxHandler, Artifact artifact) throws SAXException {
+    private void writeOriginLocationIfPresent(CacheManager cache, TransformerHandler saxHandler, Artifact artifact) thr
+... [truncated]
+```
+
+### Dependency signatures: src/java/org/apache/ivy/ant/IvyBuildList.java
+```java
+package org.apache.ivy.ant;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Map;
+import java.util.Set;
+import java.util.StringTokenizer;
+import org.apache.ivy.Ivy;
+import org.apache.ivy.core.module.descriptor.DependencyDescriptor;
+import org.apache.ivy.core.module.descriptor.ModuleDescriptor;
+import org.apache.ivy.core.module.id.ModuleId;
+import org.apache.ivy.core.settings.IvySettings;
+import org.apache.ivy.plugins.parser.ModuleDescriptorParserRegistry;
+import org.apache.ivy.util.Message;
+import org.apache.tools.ant.BuildException;
+import org.apache.tools.ant.DirectoryScanner;
+import org.apache.tools.ant.types.FileList;
+import org.apache.tools.ant.types.FileSet;
+import org.apache.tools.ant.types.Path;
+public class IvyBuildList extends IvyTask {
+    private List _buildFiles = new ArrayList(); // List (FileSet)
+    private String _reference;
+    private boolean _haltOnError = true;
+    private boolean _skipBuildWithoutIvy = false;
+    private boolean _reverse = false;
+    private String _ivyFilePath;
+    private String _root = "*";
+    private boolean _excludeRoot = false;
+    private String _leaf = "*";
+    private String _delimiter = ",";
+    private boolean _excludeLeaf = false;
+    public void addFileset(FileSet buildFiles) {
+    public String getReference() {
+    public void setReference(String reference) {
+    public String getRoot() {
+    public void setRoot(String root) {
+    public boolean isExcludeRoot() {
+    public void setExcludeRoot(boolean root) {
+	public String getLeaf() {
+	public void setLeaf(String leaf) {
+	public boolean isExcludeLeaf() {
+	public void setExcludeLeaf(boolean excludeLeaf) {
+	public String getDelimiter() {
+	public void setDelimiter(String delimiter) {
+    public void execute() throws BuildException {
+	private List convertModuleNamesToModuleDescriptors(Map mdsMap, Set moduleNames, String kind) {
+    private Collection filterModulesFromRoot(Collection mds, List rootmds) {
+    private void processFilterNodeFromRoot(ModuleDescriptor node, Set toKeep, Map moduleIdMap) {
+    private Collection filterModulesFromLeaf(Collection mds, List leafmds) {
+    private void processFilterNodeFromLeaf(ModuleDescriptor node, Set toKeep, Map moduleIdMap) {
+    private void addBuildFile(Path path, File 
+... [truncated]
+```
+
+### Dependency signatures: src/java/org/apache/ivy/ant/IvyBuildNumber.java
+```java
+package org.apache.ivy.ant;
+import org.apache.ivy.Ivy;
+import org.apache.ivy.core.module.id.ModuleId;
+import org.apache.ivy.core.module.id.ModuleRevisionId;
+import org.apache.ivy.core.resolve.ResolvedModuleRevision;
+import org.apache.ivy.core.settings.IvySettings;
+import org.apache.tools.ant.BuildException;
+public class IvyBuildNumber extends IvyTask {
+	private String _organisation;
+	private String _module;
+	private String _branch;
+	private String _revision;
+	private String _revSep = ".";
+	private String _prefix = "ivy.";
+	private String _default = "0";
+	private String _defaultBuildNumber = "0";
+	public String getModule() {
+	public void setModule(String module) {
+	public String getOrganisation() {
+	public void setOrganisation(String organisation) {
+	public String getRevision() {
+	public void setRevision(String revision) {
+	public String getBranch() {
+	public void setBranch(String branch) {
+	public String getDefault() {
+	public void setDefault(String default1) {
+	public String getPrefix() {
+	public void setPrefix(String prefix) {
+	public void execute() throws BuildException {
+	private void setProperty(String propertyName, String value) {
+	private NewRevision computeNewRevision(String revision) {
+	private Range findFirstNumber(String str, int startIndex) {
+	private Range findLastNumber(String str) {
+	private static class Range {
+		private int startIndex;
+		private int endIndex;
+		public Range(int startIndex, int endIndex) {
+	private static class NewRevision {
+		private String revision;
+		private String newRevision;
+		private String buildNumber;
+		private String newBuildNumber;
+		public NewRevision(String revision, String newRevision, String buildNumber, String newBuildNumber) {
+	public String getRevSep() {
+	public void setRevSep(String revSep) {
+	public String getDefaultBuildNumber() {
+	public void setDefaultBuildNumber(String defaultBuildNumber) {
+```
+
+### Dependency signatures: src/java/org/apache/ivy/ant/IvyConfigure.java
+```java
+package org.apache.ivy.ant;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.util.Properties;
+import org.apache.ivy.Ivy;
+import org.apache.ivy.core.settings.IvySettings;
+import org.apache.ivy.util.Message;
+import org.apache.ivy.util.url.CredentialsStore;
+import org.apache.ivy.util.url.URLHandler;
+import org.apache.ivy.util.url.URLHandlerDispatcher;
+import org.apache.ivy.util.url.URLHandlerRegistry;
+import org.apache.tools.ant.BuildException;
+import org.apache.tools.ant.taskdefs.Property;
+public class IvyConfigure extends IvyTask {
+    public static class Credentials {
+    	private String _realm;
+    	private String _host;
+    	private String _username;
+    	private String _passwd;
+        public String getPasswd() {
+        public void setPasswd(String passwd) {
+        public String getRealm() {
+        public void setRealm(String realm) {
+        public String getHost() {
+        public void setHost(String host) {
+        public String getUsername() {
+        public void setUsername(String userName) {
+	private File _file = null;
+    private URL _url = null;
+    private String _realm = null;
+    private String _host = null;
+    private String _userName = null;
+    private String _passwd = null;
+    public File getFile() {
+    public void setFile(File conf) {
+    public URL getUrl() {
+    public void setUrl(String url) throws MalformedURLException {
+    public String getPasswd() {
+    public void setPasswd(String passwd) {
+    public String getRealm() {
+    public void setRealm(String realm) {
+    public String getHost() {
+    public void setHost(String host) {
+    public String getUsername() {
+    public void setUsername(String userName) {
+    private static String format(String str) {
+    public void addConfiguredCredentials(Credentials  c) {
+    public void exec
+... [truncated]
+```
+
+## Tests, documentation, and prior co-change (parent history only)
+
+### Relevant documentation: doc/apache-proposal.txt
+```
+= Ivy Proposal =
+
+The following presents the proposal for creating a new Ivy project within the Apache Software Foundation.
+
+== Abstract ==
+Ivy (http://www.jayasoft.org/ivy) is a java based tool for tracking, resolving and managing project dependencies.
+
+== Proposal ==
+Ivy is a tool for managing (recording, tracking, resolving and reporting)  project dependencies. It is characterized by the following:
+ 1) flexibility and configurability - Ivy is essentially process agnostic and is not tied to any methodology or structure. Instead it provides the necessary flexibility and configurability to be adapted to a broad range of dependency management and build processes.
+ 2) tight integration with Apache Ant - while available as a standalone tool, Ivy works particularly well with Apache Ant providing a number of powerful Ant tasks ranging from dependency resolution to dependency reporting and publication.
+
+== Rationale ==
+
+Software development is increasingly characterized by leveraging externally provided components/capabilities and by a rapid release cycle. As a result it is not unusual for a project to depend on numerous third-party components which themselves may be dependent on a multitude of third-party of different or identical third-party components. Managing these dependencies - determining what the dependencies are, how they are used, the impact of a change, conflicts among dependencies, etc. - is extremely difficult and absolutely necessary. Ivy is one of a handful of tools addressing this need. While often compared to Maven - which has similar Ant tasks - Ivy differs from Maven in both its focus and philosophy. Ivy is solely focused on dependency management and is designed from the ground up to adapt to a wide range of requirements and scenarios. Examples include multiple aritfacts per module, plugin resolvers, configurable repository configurations and conflict managers.
+
+The maintainers of Ivy are interested in joining the Apache Software Foundation for several reasons:
+    * Ivy has been hosted since its beginning in 2004 by a private company, which make people feel like it's a corporate product, thus slowing the contribution by the community. We strongly believe in the open source movement, and would like to make Ivy independent from Jayasoft.
+    * We'd like to enjoy the benefits of utilizing Apache's infrastructure and legal protection.
+    * It might open the door for cooperation with other projects, such as Ant or Maven.
+    * We strongly believe in Apache philosophy, especially Meritocracy.
+
+== Current status ==
+=== Meritocracy ===
+
+Ivy was originally created by Xavier Hanin in September 2004. Since then more than 20 users have contributed patches, and one of them has been promoted to the status of committer based on his merit through patch contribution.
+
+=== Community ===
+
+Ivy already has a growing user community, with more than 10,000 downloads since its 1.0 version and more than 500 users registered on the forum.
+
+=== Core Developers ===
+
+Ivy has only two core developers for the moment, but we hope joining the ASF will help increase this number.
+
+Xavier Hanin is the creator of the project, is an independant consultant and co founder of Jayasoft. He has an experience of 9 years in Java software development, uses open source projects intensively, and started his real participation in open source development with Ivy.
+Maarten Coene has joined the committer team in may 2006. He has an exper
+... [truncated]
+```
+
+### Prior co-change counts
+src/java/org/apache/ivy/Ivy.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/Main.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/ant/IvyArtifactProperty.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/ant/IvyArtifactReport.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/ant/IvyBuildList.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/ant/IvyBuildNumber.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/ant/IvyCacheFileset.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/ant/IvyCachePath.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/ant/IvyCacheTask.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/ant/IvyConfigure.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/ant/IvyConvertPom.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/ant/IvyDeliver.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/ant/IvyFindRevision.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/ant/IvyInfo.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/ant/IvyInstall.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/ant/IvyListModules.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/ant/IvyPostResolveTask.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/ant/IvyPublish.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/ant/IvyReport.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/ant/IvyRepositoryReport.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/ant/IvyResolve.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/ant/IvyRetrieve.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/ant/IvyTask.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/ant/IvyVar.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/IvyContext.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/IvyPatternHelper.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/cache/CacheManager.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/event/EventManager.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/event/IvyEvent.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/event/download/DownloadEvent.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/event/download/EndArtifactDownloadEvent.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/event/download/NeedArtifactEvent.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/event/download/PrepareDownloadEvent.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/event/download/StartArtifactDownloadEvent.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/event/resolve/EndResolveDependencyEvent.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/event/resolve/EndResolveEvent.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/event/resolve/ResolveDependencyEvent.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/event/resolve/ResolveEvent.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/event/resolve/StartResolveDependencyEvent.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/event/resolve/StartResolveEvent.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/module/id/ModuleRevisionId.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/module/status/StatusManager.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/report/ConfigurationResolveReport.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/resolve/DownloadOptions.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/resolve/IvyNode.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/resolve/ResolveData.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/resolve/ResolveEngine.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/settings/XmlSettingsParser.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/sort/ModuleDescriptorSorter.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/core/sort/SortEngine.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/plugins/IvySettingsAware.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/plugins/conflict/AbstractConflictManager.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/plugins/conflict/LatestConflictManager.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/plugins/conflict/StrictConflictManager.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/plugins/matcher/GlobPatternMatcher.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/plugins/parser/AbstractModuleDescriptorParser.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/plugins/parser/ModuleDescriptorParser.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/plugins/parser/ModuleDescriptorParserRegistry.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/plugins/parser/m2/PomModuleDescriptorParser.java: co-changed with seed in 1 prior non-merge commit(s)
+src/java/org/apache/ivy/plugins/report/XmlReportOutputter.java: co-changed with seed in 1 prior non-merge commit(s)
+
+## Task
+Using the information above, return the JSON object now: up to 10 predictions, most likely first, every path copied exactly from the allowed candidate paths list.

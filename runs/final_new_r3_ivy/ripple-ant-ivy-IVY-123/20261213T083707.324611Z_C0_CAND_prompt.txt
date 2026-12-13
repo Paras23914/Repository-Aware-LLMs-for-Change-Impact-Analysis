@@ -1,0 +1,134 @@
+You are analyzing likely file impact for a software maintenance request.
+Return only a JSON object with a 'predictions' array containing up to 10 objects of the form {"path": string, "rationale": string}, most likely first.
+Every path must be copied exactly from the candidate path list below.
+Do not output any path that is not in that list. Do not repeat paths.
+
+## Change request
+artifactproperty does not set the [conf] token in the pattern to the correct value. It is always set to 'default'.
+
+When I use the following ant task, the [conf] token is always default. 
+
+    <ivy:artifactproperty conf="src" name="[organisation].[module].[artifact]"
+          value="/[conf]/[artifact]-[revision].[ext]"/>
+
+The problem is in the way IvyArtifactProperty is calling IvyPatternHelper.substitute.
+
+public static String substitute(String pattern, Artifact artifact) {
+        return substitute(pattern, 
+                artifact.getModuleRevisionId().getOrganisation(),
+                artifact.getModuleRevisionId().getName(),
+                artifact.getModuleRevisionId().getRevision(),
+                artifact.getName(),
+                artifact.getType(),
+                artifact.getExt(),
+                null);
+    }
+
+The last parameter of null causes the [conf] token to be substituted with default.
+
+The following change to IvyArtifactProperty.execute() fixed this bug.
+
+## Allowed candidate paths (pre-change repository)
+src/java/fr/jayasoft/ivy/Ivy.java
+src/java/fr/jayasoft/ivy/IvyNode.java
+src/java/fr/jayasoft/ivy/resolver/AbstractURLResolver.java
+src/java/fr/jayasoft/ivy/resolver/BasicResolver.java
+src/java/fr/jayasoft/ivy/util/IvyPatternHelper.java
+src/java/fr/jayasoft/ivy/xml/XmlModuleDescriptorParser.java
+src/java/fr/jayasoft/ivy/util/Configurator.java
+src/java/fr/jayasoft/ivy/DefaultModuleDescriptor.java
+src/java/fr/jayasoft/ivy/resolver/AbstractResourceResolver.java
+src/java/fr/jayasoft/ivy/Main.java
+src/java/fr/jayasoft/ivy/resolver/ResolverHelper.java
+src/java/fr/jayasoft/ivy/resolver/IvyRepResolver.java
+src/java/fr/jayasoft/ivy/resolver/RepositoryResolver.java
+src/java/fr/jayasoft/ivy/ant/IvyReport.java
+src/java/fr/jayasoft/ivy/xml/XmlModuleDescriptorUpdater.java
+src/java/fr/jayasoft/ivy/resolver/DualResolver.java
+src/java/fr/jayasoft/ivy/external/m2/PomModuleDescriptorParser.java
+src/java/fr/jayasoft/ivy/resolver/IBiblioResolver.java
+src/java/fr/jayasoft/ivy/url/ApacheURLLister.java
+src/java/fr/jayasoft/ivy/repository/Repository.java
+src/java/fr/jayasoft/ivy/xml/XmlIvyConfigurationParser.java
+src/java/fr/jayasoft/ivy/resolver/AbstractResolver.java
+src/java/fr/jayasoft/ivy/ant/IvyPublish.java
+src/java/fr/jayasoft/ivy/DefaultDependencyDescriptor.java
+src/java/fr/jayasoft/ivy/ModuleDescriptor.java
+src/java/fr/jayasoft/ivy/ant/IvyDeliver.java
+src/java/fr/jayasoft/ivy/repository/TransferEvent.java
+src/java/fr/jayasoft/ivy/ant/IvyBuildList.java
+src/java/fr/jayasoft/ivy/ant/IvyArtifactProperty.java
+src/java/fr/jayasoft/ivy/repository/Resource.java
+src/java/fr/jayasoft/ivy/DependencyArtifactDescriptor.java
+src/java/fr/jayasoft/ivy/resolver/ChainResolver.java
+src/java/fr/jayasoft/ivy/url/URLHandler.java
+src/java/fr/jayasoft/ivy/ant/IvyCacheTask.java
+src/java/fr/jayasoft/ivy/xml/XmlReportParser.java
+src/java/fr/jayasoft/ivy/ModuleRevisionId.java
+src/java/fr/jayasoft/ivy/xml/XmlModuleDescriptorWriter.java
+src/java/fr/jayasoft/ivy/DependencyResolver.java
+src/java/fr/jayasoft/ivy/resolver/CacheResolver.java
+src/java/fr/jayasoft/ivy/ant/IvyTask.java
+src/java/fr/jayasoft/ivy/ant/IvyRetrieve.java
+src/java/fr/jayasoft/ivy/namespace/NameSpaceHelper.java
+src/java/fr/jayasoft/ivy/ant/IvyResolve.java
+src/java/fr/jayasoft/ivy/ant/IvyInstall.java
+src/java/fr/jayasoft/ivy/report/ConfigurationResolveReport.java
+src/java/fr/jayasoft/ivy/Configuration.java
+src/java/fr/jayasoft/ivy/DefaultArtifact.java
+src/java/fr/jayasoft/ivy/report/XmlReportOutputter.java
+src/java/fr/jayasoft/ivy/url/HttpClientHandler.java
+src/example/dependence/standalone/src/standalone/Main.java
+src/java/fr/jayasoft/ivy/ModuleDescriptorSorter.java
+src/java/fr/jayasoft/ivy/ant/IvyConfigure.java
+src/java/fr/jayasoft/ivy/DefaultDependencyArtifactDescriptor.java
+src/java/fr/jayasoft/ivy/parser/AbstractModuleDescriptorParser.java
+src/java/fr/jayasoft/ivy/ant/IvyExtractFromSources.java
+src/java/fr/jayasoft/ivy/Artifact.java
+src/java/fr/jayasoft/ivy/ArtifactId.java
+src/java/fr/jayasoft/ivy/ArtifactRevisionId.java
+src/java/fr/jayasoft/ivy/LatestStrategy.java
+src/java/fr/jayasoft/ivy/ant/IvyVar.java
+src/java/fr/jayasoft/ivy/util/Message.java
+src/java/fr/jayasoft/ivy/parser/ModuleDescriptorParserRegistry.java
+src/java/fr/jayasoft/ivy/MDArtifact.java
+src/java/fr/jayasoft/ivy/report/ArtifactDownloadReport.java
+src/java/fr/jayasoft/ivy/AbstractArtifact.java
+src/java/fr/jayasoft/ivy/latest/LatestRevisionStrategy.java
+src/java/fr/jayasoft/ivy/namespace/MRIDTransformationRule.java
+src/java/fr/jayasoft/ivy/ConflictManager.java
+src/java/fr/jayasoft/ivy/PublishingDependencyRevisionResolver.java
+src/java/fr/jayasoft/ivy/util/FileUtil.java
+src/java/fr/jayasoft/ivy/matcher/MatcherHelper.java
+src/java/fr/jayasoft/ivy/event/DownloadEvent.java
+src/java/fr/jayasoft/ivy/ModuleId.java
+src/java/fr/jayasoft/ivy/latest/LatestLexicographicStrategy.java
+src/java/fr/jayasoft/ivy/conflict/LatestConflictManager.java
+test/java/fr/jayasoft/ivy/ResolveTest.java
+test/java/fr/jayasoft/ivy/xml/XmlModuleDescriptorParserTest.java
+test/java/fr/jayasoft/ivy/resolver/FileSystemResolverTest.java
+test/java/fr/jayasoft/ivy/resolver/URLResolverTest.java
+test/java/fr/jayasoft/ivy/resolver/IBiblioResolverTest.java
+test/java/fr/jayasoft/ivy/external/m2/PomModuleDescriptorParserTest.java
+test/java/fr/jayasoft/ivy/resolver/IvyRepResolverTest.java
+test/java/fr/jayasoft/ivy/xml/XmlIvyConfigurationParserTest.java
+test/java/fr/jayasoft/ivy/RetrieveTest.java
+test/java/fr/jayasoft/ivy/resolver/ChainResolverTest.java
+CHANGES.txt
+LICENSE.txt
+ivy.xml
+build.xml
+build.properties
+src/java/fr/jayasoft/ivy/report/ivy-report.xsl
+src/example/multi-project/common/common.xml
+doc/conflict-solving-algo.html
+src/example/build-a-ivy-repository/config/ivy-maven2-ivyconf.xml
+doc/announce/announce-1.3-RC1.txt
+src/example/build-a-ivy-repository/config/ivy-maven1-ivyconf.xml
+src/example/configurations/multi-projects/filter-framework/build.xml
+doc/announce/announce-1.3-RC2.txt
+src/example/configurations/jdbc-example/ivy.xml
+src/java/fr/jayasoft/ivy/conf/ivyconf-local.xml
+
+## Task
+Using the information above, return the JSON object now: up to 10 predictions, most likely first, every path copied exactly from the allowed candidate paths list.

@@ -1,0 +1,116 @@
+You are analyzing likely file impact for a software maintenance request.
+Return only a JSON object with a 'predictions' array containing up to 10 objects of the form {"path": string, "rationale": string}, most likely first.
+Every path must be copied exactly from the candidate path list below.
+Do not output any path that is not in that list. Do not repeat paths.
+
+## Change request
+TarArchiveOutputStream includes timestamp in long link headers
+
+When I create a Tar Archive Entry with a long name, the Long Link Entry contains a default modification date of the current Date.
+
+This results in two archives with the same contents having different MD5 checksums.
+
+## Allowed candidate paths (pre-change repository)
+src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java
+src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java
+src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveEntry.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java
+src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java
+src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java
+src/main/java/org/apache/commons/compress/archivers/zip/X5455_ExtendedTimestamp.java
+src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveOutputStream.java
+src/main/java/org/apache/commons/compress/archivers/dump/DumpArchiveEntry.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java
+src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveOutputStream.java
+src/main/java/org/apache/commons/compress/compressors/bzip2/BlockSort.java
+src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZArchiveEntry.java
+src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZFile.java
+src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorOutputStream.java
+src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java
+src/main/java/org/apache/commons/compress/archivers/sevenz/SevenZOutputFile.java
+src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java
+src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java
+src/main/java/org/apache/commons/compress/compressors/snappy/SnappyCompressorInputStream.java
+src/main/java/org/apache/commons/compress/archivers/tar/TarConstants.java
+src/main/java/org/apache/commons/compress/archivers/dump/DumpArchiveInputStream.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipUtil.java
+src/main/java/org/apache/commons/compress/archivers/zip/AsiExtraField.java
+src/main/java/org/apache/commons/compress/archivers/zip/X7875_NewUnix.java
+src/main/java/org/apache/commons/compress/changes/ChangeSetPerformer.java
+src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipEightByteInteger.java
+src/main/java/org/apache/commons/compress/archivers/ArchiveOutputStream.java
+src/main/java/org/apache/commons/compress/archivers/dump/DumpArchiveSummary.java
+src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java
+src/main/java/org/apache/commons/compress/compressors/gzip/GzipCompressorInputStream.java
+src/main/java/org/apache/commons/compress/archivers/zip/BinaryTree.java
+src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveEntry.java
+src/main/java/org/apache/commons/compress/compressors/CompressorStreamFactory.java
+src/main/java/org/apache/commons/compress/utils/IOUtils.java
+src/main/java/org/apache/commons/compress/compressors/FileNameUtil.java
+src/main/java/org/apache/commons/compress/compressors/pack200/Pack200CompressorInputStream.java
+src/main/java/org/apache/commons/compress/archivers/dump/TapeInputStream.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipLong.java
+src/main/java/org/apache/commons/compress/archivers/zip/ExtraFieldUtils.java
+src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java
+src/main/java/org/apache/commons/compress/archivers/zip/GeneralPurposeBit.java
+src/main/java/org/apache/commons/compress/archivers/arj/ArjArchiveEntry.java
+src/main/java/org/apache/commons/compress/archivers/zip/UnsupportedZipFeatureException.java
+src/main/java/org/apache/commons/compress/utils/Charsets.java
+src/main/java/org/apache/commons/compress/archivers/zip/AbstractUnicodeExtraField.java
+src/main/java/org/apache/commons/compress/compressors/xz/XZUtils.java
+src/main/java/org/apache/commons/compress/archivers/zip/Simple8BitZipEncoding.java
+src/main/java/org/apache/commons/compress/archivers/cpio/CpioConstants.java
+src/main/java/org/apache/commons/compress/archivers/zip/UnrecognizedExtraField.java
+src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveOutputStream.java
+src/main/java/org/apache/commons/compress/archivers/zip/ExplodingInputStream.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipEncodingHelper.java
+src/main/java/org/apache/commons/compress/changes/ChangeSet.java
+src/main/java/org/apache/commons/compress/utils/ArchiveUtils.java
+src/main/java/org/apache/commons/compress/compressors/snappy/FramedSnappyCompressorInputStream.java
+src/main/java/org/apache/commons/compress/archivers/arj/ArjArchiveInputStream.java
+src/main/java/org/apache/commons/compress/archivers/zip/BitStream.java
+src/main/java/org/apache/commons/compress/compressors/xz/XZCompressorInputStream.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipShort.java
+src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2Utils.java
+src/main/java/org/apache/commons/compress/utils/ChecksumVerifyingInputStream.java
+src/main/java/org/apache/commons/compress/compressors/gzip/GzipUtils.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipExtraField.java
+src/main/java/org/apache/commons/compress/changes/ChangeSetResults.java
+src/main/java/org/apache/commons/compress/archivers/ArchiveEntry.java
+src/main/java/org/apache/commons/compress/compressors/gzip/GzipCompressorOutputStream.java
+src/main/java/org/apache/commons/compress/compressors/pack200/Pack200Utils.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipEncoding.java
+src/main/java/org/apache/commons/compress/compressors/z/_internal_/InternalLZWInputStream.java
+src/main/java/org/apache/commons/compress/archivers/sevenz/Folder.java
+src/main/java/org/apache/commons/compress/archivers/zip/UnicodePathExtraField.java
+src/main/java/org/apache/commons/compress/compressors/gzip/GzipParameters.java
+src/test/java/org/apache/commons/compress/changes/ChangeSetTestCase.java
+src/test/java/org/apache/commons/compress/archivers/zip/Zip64SupportIT.java
+src/test/java/org/apache/commons/compress/archivers/sevenz/SevenZOutputFileTest.java
+src/test/java/org/apache/commons/compress/AbstractTestCase.java
+src/test/java/org/apache/commons/compress/archivers/zip/X5455_ExtendedTimestampTest.java
+src/test/java/org/apache/commons/compress/archivers/tar/TarArchiveOutputStreamTest.java
+src/test/java/org/apache/commons/compress/archivers/ZipTestCase.java
+src/test/java/org/apache/commons/compress/archivers/TarTestCase.java
+src/test/java/org/apache/commons/compress/archivers/zip/X7875_NewUnixTest.java
+src/test/java/org/apache/commons/compress/archivers/zip/ZipUtilTest.java
+LICENSE.txt
+pom.xml
+findbugs-exclude-filter.xml
+PROPOSAL.txt
+README.txt
+RELEASE-NOTES.txt
+pmd-ruleset.xml
+NOTICE.txt
+src/changes/changes.xml
+src/site/xdoc/zip.xml
+src/site/xdoc/examples.xml
+src/site/xdoc/tar.xml
+src/site/xdoc/index.xml
+src/site/xdoc/limitations.xml
+src/site/xdoc/pack200.xml
+
+## Task
+Using the information above, return the JSON object now: up to 10 predictions, most likely first, every path copied exactly from the allowed candidate paths list.

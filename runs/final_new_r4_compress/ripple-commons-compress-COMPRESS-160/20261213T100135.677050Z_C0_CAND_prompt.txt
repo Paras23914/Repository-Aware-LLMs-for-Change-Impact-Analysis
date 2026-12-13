@@ -1,0 +1,121 @@
+You are analyzing likely file impact for a software maintenance request.
+Return only a JSON object with a 'predictions' array containing up to 10 objects of the form {"path": string, "rationale": string}, most likely first.
+Every path must be copied exactly from the candidate path list below.
+Do not output any path that is not in that list. Do not repeat paths.
+
+## Change request
+TarArchiveOutputStream.getBytesWritten() returns invalid value
+
+It appears the TarArchiveOutputStream.getBytesWritten()returns zero or invalid value when queried.
+In the code sample below, it returns zero, even after an sizeable file was processed.
+I've printed it twice, once before closing the output stream, and once after, just for the reference.
+It is also demonstrable on multiple processed files.
+
+Within the TarArchiveOutputStream.getBytesWritten() implementation, it appears the call for count(numToWrite) is made after the numToWrite is depleted in the process of actual byte writing. When call for count(numToWrite); is moved up, the returned values for TarArchiveOutputStream.getBytesWritten() are getting equal to the sum of the sizes of processed files. This is much closer to expected value ("Returns the current number of bytes written to this stream.") but still not correct, for that number should include the tar header sizes as well.
+
+At any rate, please find the proposed patch below, merely moving count(numToWrite); up a few lines. This makes TarArchiveOutputStream.getBytesWritten() closer to true value.
+
+## Allowed candidate paths (pre-change repository)
+src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveEntry.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipFile.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveOutputStream.java
+src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorOutputStream.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java
+src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveEntry.java
+src/main/java/org/apache/commons/compress/archivers/dump/DumpArchiveEntry.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java
+src/main/java/org/apache/commons/compress/archivers/tar/TarUtils.java
+src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveInputStream.java
+src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java
+src/main/java/org/apache/commons/compress/archivers/tar/TarBuffer.java
+src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveOutputStream.java
+src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveInputStream.java
+src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveOutputStream.java
+src/main/java/org/apache/commons/compress/archivers/tar/TarConstants.java
+src/main/java/org/apache/commons/compress/archivers/cpio/CpioArchiveInputStream.java
+src/main/java/org/apache/commons/compress/archivers/zip/Zip64ExtendedInformationExtraField.java
+src/main/java/org/apache/commons/compress/archivers/zip/AsiExtraField.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipEightByteInteger.java
+src/main/java/org/apache/commons/compress/archivers/ArchiveOutputStream.java
+src/main/java/org/apache/commons/compress/archivers/ArchiveInputStream.java
+src/main/java/org/apache/commons/compress/archivers/dump/DumpArchiveSummary.java
+src/main/java/org/apache/commons/compress/archivers/zip/ExtraFieldUtils.java
+src/main/java/org/apache/commons/compress/archivers/dump/DumpArchiveInputStream.java
+src/main/java/org/apache/commons/compress/compressors/pack200/Pack200CompressorInputStream.java
+src/main/java/org/apache/commons/compress/archivers/dump/TapeInputStream.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipUtil.java
+src/main/java/org/apache/commons/compress/archivers/ArchiveStreamFactory.java
+src/main/java/org/apache/commons/compress/archivers/zip/UnrecognizedExtraField.java
+src/main/java/org/apache/commons/compress/archivers/zip/Simple8BitZipEncoding.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipLong.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipShort.java
+src/main/java/org/apache/commons/compress/archivers/cpio/CpioConstants.java
+src/main/java/org/apache/commons/compress/compressors/gzip/GzipUtils.java
+src/main/java/org/apache/commons/compress/archivers/zip/AbstractUnicodeExtraField.java
+src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2Utils.java
+src/main/java/org/apache/commons/compress/changes/ChangeSetPerformer.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipEncodingHelper.java
+src/main/java/org/apache/commons/compress/compressors/CompressorStreamFactory.java
+src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveEntry.java
+src/main/java/org/apache/commons/compress/changes/ChangeSetResults.java
+src/main/java/org/apache/commons/compress/changes/ChangeSet.java
+src/main/java/org/apache/commons/compress/archivers/zip/UnicodePathExtraField.java
+src/main/java/org/apache/commons/compress/archivers/zip/UnicodeCommentExtraField.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipExtraField.java
+src/main/java/org/apache/commons/compress/archivers/zip/GeneralPurposeBit.java
+src/main/java/org/apache/commons/compress/archivers/zip/UnparseableExtraFieldData.java
+src/main/java/org/apache/commons/compress/compressors/pack200/Pack200Utils.java
+src/main/java/org/apache/commons/compress/utils/ArchiveUtils.java
+src/main/java/org/apache/commons/compress/archivers/zip/JarMarker.java
+src/main/java/org/apache/commons/compress/archivers/zip/ZipEncoding.java
+src/main/java/org/apache/commons/compress/compressors/gzip/GzipCompressorInputStream.java
+src/main/java/org/apache/commons/compress/compressors/pack200/Pack200CompressorOutputStream.java
+src/main/java/org/apache/commons/compress/compressors/CompressorInputStream.java
+src/main/java/org/apache/commons/compress/archivers/cpio/CpioUtil.java
+src/main/java/org/apache/commons/compress/archivers/ar/ArArchiveOutputStream.java
+src/main/java/org/apache/commons/compress/changes/Change.java
+src/main/java/org/apache/commons/compress/archivers/zip/UnsupportedZipFeatureException.java
+src/main/java/org/apache/commons/compress/archivers/ArchiveEntry.java
+src/main/java/org/apache/commons/compress/archivers/zip/FallbackZipEncoding.java
+src/main/java/org/apache/commons/compress/utils/CountingOutputStream.java
+src/main/java/org/apache/commons/compress/archivers/dump/DumpArchiveUtil.java
+src/main/java/org/apache/commons/compress/utils/IOUtils.java
+src/main/java/org/apache/commons/compress/utils/CountingInputStream.java
+src/main/java/org/apache/commons/compress/archivers/zip/NioZipEncoding.java
+src/main/java/org/apache/commons/compress/archivers/jar/JarArchiveInputStream.java
+src/main/java/org/apache/commons/compress/archivers/ArchiveException.java
+src/main/java/org/apache/commons/compress/archivers/Lister.java
+src/main/java/org/apache/commons/compress/compressors/CompressorException.java
+src/main/java/org/apache/commons/compress/archivers/dump/Dirent.java
+src/main/java/org/apache/commons/compress/compressors/bzip2/Rand.java
+src/main/java/org/apache/commons/compress/archivers/dump/DumpArchiveConstants.java
+src/main/java/org/apache/commons/compress/compressors/bzip2/CRC.java
+src/main/java/org/apache/commons/compress/archivers/tar/TarArchiveSparseEntry.java
+src/test/java/org/apache/commons/compress/archivers/zip/Zip64SupportIT.java
+src/test/java/org/apache/commons/compress/changes/ChangeSetTestCase.java
+src/test/java/org/apache/commons/compress/AbstractTestCase.java
+src/test/java/org/apache/commons/compress/archivers/zip/Maven221MultiVolumeTest.java
+src/test/java/org/apache/commons/compress/ArchiveReadTests.java
+src/test/java/org/apache/commons/compress/archivers/zip/TestZipEncodings.java
+src/test/java/org/apache/commons/compress/archivers/LongPathTest.java
+src/test/java/org/apache/commons/compress/archivers/tar/TarUtilsTest.java
+src/test/java/org/apache/commons/compress/archivers/ZipTestCase.java
+src/test/java/org/apache/commons/compress/archivers/zip/ExtraFieldUtilsTest.java
+LICENSE.txt
+PROPOSAL.txt
+pom.xml
+RELEASE-NOTES.txt
+findbugs-exclude-filter.xml
+pmd-ruleset.xml
+README.txt
+NOTICE.txt
+src/site/xdoc/zip.xml
+src/site/xdoc/examples.xml
+src/changes/changes.xml
+src/site/xdoc/index.xml
+src/site/xdoc/pack200.xml
+src/main/java/org/apache/commons/compress/compressors/pack200/package.html
+src/site/xdoc/mail-lists.xml
+
+## Task
+Using the information above, return the JSON object now: up to 10 predictions, most likely first, every path copied exactly from the allowed candidate paths list.

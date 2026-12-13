@@ -1,0 +1,134 @@
+You are analyzing likely file impact for a software maintenance request.
+Return only a JSON object with a 'predictions' array containing up to 10 objects of the form {"path": string, "rationale": string}, most likely first.
+Every path must be copied exactly from the candidate path list below.
+Do not output any path that is not in that list. Do not repeat paths.
+
+## Change request
+NPE when reporting trouble
+
+Nice little stack trace at the tail of a resolution failure.
+
+
+ivy-init:
+parsing buildfile jar:file:/home/slo/Java/Apache/ant/lib/ant.jar!/org/apache/tools/ant/types/conditions/antlib.xml with URI = jar:file:/home/slo/Java/Apache/ant/lib/ant.jar!/org/apache/tools/ant/types/conditions/antlib.xml
+[ivy:configure] Loading jar:file:/home/slo/Java/Apache/ant/lib/ivy-1.4.1.jar!/fr/jayasoft/ivy/ivy.properties
+Override ignored for property "ivy.lib.dir"
+[ivy:configure] jakarta commons httpclient not found: using jdk url handling
+[ivy:configure] :: configuring :: file = /home/slo/Projects/SmartFrog/Forge/core/antbuild/ivy/ivyconf.xml
+[ivy:configure] no default ivy user dir defined: set to /home/slo/.ivy
+[ivy:configure] no default cache defined: set to /home/slo/.ivy/cache
+[ivy:configure] including url: jar:file:/home/slo/Java/Apache/ant/lib/ivy-1.4.1.jar!/fr/jayasoft/ivy/conf/ivyconf-local.xml
+[ivy:configure] configuration done (23ms)
+[ivy:configure]         default cache: /home/slo/.ivy/cache
+[ivy:configure]         default resolver: default
+[ivy:configure]         -- 5 resolvers:
+[ivy:configure]         local [file]
+[ivy:configure]         maven2 [ibiblio]
+[ivy:configure]         team [file]
+[ivy:configure]         default [chain] [local, team, maven2]
+[ivy:configure]         internal [chain] [local, team]
+
+## Allowed candidate paths (pre-change repository)
+src/java/org/apache/ivy/core/settings/IvySettings.java
+src/java/org/apache/ivy/Main.java
+src/java/org/apache/ivy/plugins/resolver/BasicResolver.java
+src/java/org/apache/ivy/Ivy.java
+src/java/org/apache/ivy/core/resolve/ResolveEngine.java
+src/java/org/apache/ivy/Ivy14.java
+src/java/org/apache/ivy/ant/IvyTask.java
+src/java/org/apache/ivy/plugins/parser/xml/XmlModuleDescriptorParser.java
+src/java/org/apache/ivy/ant/IvyReport.java
+src/java/org/apache/ivy/ant/IvyArtifactReport.java
+src/java/org/apache/ivy/ant/IvyDeliver.java
+src/java/org/apache/ivy/ant/IvyResolve.java
+src/java/org/apache/ivy/ant/IvyPublish.java
+src/java/org/apache/ivy/plugins/resolver/IvyRepResolver.java
+src/java/org/apache/ivy/plugins/resolver/AbstractResolver.java
+src/java/org/apache/ivy/core/resolve/IvyNode.java
+src/java/org/apache/ivy/ant/IvyRepositoryReport.java
+src/java/org/apache/ivy/core/retrieve/RetrieveEngine.java
+src/java/org/apache/ivy/core/cache/CacheManager.java
+src/java/org/apache/ivy/core/publish/PublishEngine.java
+src/java/org/apache/ivy/ant/IvyPostResolveTask.java
+src/java/org/apache/ivy/ant/IvyBuildList.java
+src/java/org/apache/ivy/core/install/InstallEngine.java
+src/java/org/apache/ivy/plugins/report/XmlReportOutputter.java
+src/java/org/apache/ivy/plugins/resolver/RepositoryResolver.java
+src/java/org/apache/ivy/ant/IvyConfigure.java
+src/java/org/apache/ivy/core/IvyContext.java
+src/java/org/apache/ivy/plugins/parser/xml/XmlModuleDescriptorUpdater.java
+src/java/org/apache/ivy/plugins/parser/m2/PomModuleDescriptorParser.java
+src/java/org/apache/ivy/plugins/resolver/CacheResolver.java
+src/java/org/apache/ivy/plugins/resolver/IBiblioResolver.java
+src/java/org/apache/ivy/core/settings/XmlSettingsParser.java
+src/java/org/apache/ivy/ant/IvyInfo.java
+src/java/org/apache/ivy/core/deliver/DeliverEngine.java
+src/java/org/apache/ivy/core/module/descriptor/DefaultModuleDescriptor.java
+src/java/org/apache/ivy/plugins/resolver/DualResolver.java
+src/java/org/apache/ivy/plugins/repository/vsftp/VsftpRepository.java
+src/java/org/apache/ivy/plugins/resolver/AbstractResourceResolver.java
+src/java/org/apache/ivy/ant/IvyArtifactProperty.java
+src/java/org/apache/ivy/plugins/resolver/ChainResolver.java
+src/java/org/apache/ivy/plugins/repository/vfs/VfsRepository.java
+src/java/org/apache/ivy/core/check/CheckEngine.java
+src/java/org/apache/ivy/ant/IvyInstall.java
+src/java/org/apache/ivy/core/search/SearchEngine.java
+src/java/org/apache/ivy/ant/AntBuildTrigger.java
+src/java/org/apache/ivy/plugins/report/XmlReportParser.java
+src/java/org/apache/ivy/plugins/parser/AbstractModuleDescriptorParser.java
+src/java/org/apache/ivy/ant/IvyListModules.java
+src/java/org/apache/ivy/core/module/descriptor/ModuleDescriptor.java
+src/java/org/apache/ivy/ant/IvyFindRevision.java
+src/java/org/apache/ivy/core/resolve/VisitNode.java
+src/java/org/apache/ivy/plugins/repository/ssh/SshRepository.java
+src/java/org/apache/ivy/core/report/ConfigurationResolveReport.java
+src/java/org/apache/ivy/core/IvyPatternHelper.java
+src/java/org/apache/ivy/ant/IvyBuildNumber.java
+src/java/org/apache/ivy/ant/AntCallTrigger.java
+src/java/org/apache/ivy/ant/IvyCheck.java
+src/java/org/apache/ivy/plugins/repository/ssh/SshCache.java
+src/java/org/apache/ivy/util/FileUtil.java
+src/java/org/apache/ivy/plugins/repository/ssh/Scp.java
+src/java/org/apache/ivy/util/url/HttpClientHandler.java
+src/java/org/apache/ivy/plugins/parser/xml/XmlModuleDescriptorWriter.java
+src/java/org/apache/ivy/core/module/descriptor/DefaultDependencyDescriptor.java
+src/java/org/apache/ivy/plugins/resolver/DependencyResolver.java
+src/java/org/apache/ivy/ant/IvyConvertPom.java
+src/java/org/apache/ivy/plugins/namespace/NameSpaceHelper.java
+src/java/org/apache/ivy/ant/IvyExtractFromSources.java
+src/java/org/apache/ivy/ant/IvyCacheTask.java
+src/java/org/apache/ivy/ant/IvyVar.java
+src/java/org/apache/ivy/plugins/repository/url/URLRepository.java
+src/java/org/apache/ivy/plugins/repository/sftp/SFTPRepository.java
+src/java/org/apache/ivy/core/event/IvyEventFilter.java
+src/java/org/apache/ivy/core/event/IvyEvent.java
+src/java/org/apache/ivy/plugins/resolver/util/ResolverHelper.java
+src/java/org/apache/ivy/plugins/repository/file/FileRepository.java
+test/java/org/apache/ivy/core/resolve/ResolveTest.java
+test/java/org/apache/ivy/ant/IvyPublishTest.java
+test/java/org/apache/ivy/ant/IvyRetrieveTest.java
+test/java/org/apache/ivy/plugins/resolver/FileSystemResolverTest.java
+test/java/org/apache/ivy/core/install/InstallTest.java
+test/java/org/apache/ivy/ant/IvyDeliverTest.java
+test/java/org/apache/ivy/ant/IvyResolveTest.java
+test/java/org/apache/ivy/plugins/parser/xml/XmlModuleDescriptorParserTest.java
+test/java/org/apache/ivy/plugins/resolver/ChainResolverTest.java
+test/java/org/apache/ivy/plugins/resolver/IvyRepResolverTest.java
+CHANGES.txt
+build.xml
+ivy.xml
+LICENSE.txt
+build.properties
+ivyconf.xml
+doc/doc/tutorial/build-repository/advanced2.html
+doc/doc/tutorial/build-repository/basic.html
+doc/doc/tutorial/defaultconf.html
+doc/doc/releasenotes/1.4-RC1.html
+doc/doc/ant.html
+doc/doc/tutorial/conf.html
+doc/doc/tutorial/build-repository/advanced1.html
+doc/doc/tutorial/multi-project.html
+doc/doc/releasenotes/1.4.html
+
+## Task
+Using the information above, return the JSON object now: up to 10 predictions, most likely first, every path copied exactly from the allowed candidate paths list.
