@@ -33,6 +33,8 @@ from pathlib import Path
 import numpy as np
 from scipy import stats
 
+from rescore_lenient import score_run as lenient_score_run  # same folder; no model calls
+
 CONDITIONS = ["C0_CAND", "C1_CAND", "C2_CAND", "C3_CAND"]
 SHORT = {"C0_CAND": "C0", "C1_CAND": "C1", "C2_CAND": "C2", "C3_CAND": "C3"}
 SEED = 42
@@ -295,13 +297,13 @@ def main():
     L.append("")
 
     MARKS["t4"] = (MARKS["t4"], len(L))
-    # ---------- T5: baselines (read from artifacts of the first repeat) ----------
-    L += ["## Table 5. Model-free baselines (from the first repeat's artifacts)", "",
+    # ---------- T5: baselines (read from each task's first available artifact) ----------
+    L += ["## Table 5. Model-free baselines (from each task's first available artifact)", "",
           "| Baseline | Tasks | Mean F1 ± SD |", "|---|---|---|"]
     base = {"dependency": [], "historical_cochange": []}
-    first = repeats[0][1]
     for t in tasks:
-        art = first.get((t, "C0_CAND"))
+        # baselines are deterministic: take the first repeat that has this task
+        art = next((r[1][(t, "C0_CAND")] for r in repeats if (t, "C0_CAND") in r[1]), None)
         if art:
             for b in base:
                 base[b].append(art["baselines"][b]["metrics"]["f1"])
@@ -521,6 +523,166 @@ def main():
     N["seedTasks"] = len(seed_of)
     N["seedWrongTasks"] = len(wrong)
 
+
+    # ---------- T13: lenient re-score ----------
+    MARKS["t13"] = len(L)
+    L += ["## Table 13. Strict-all-tasks versus lenient scoring (task-level F1, repeats averaged)", "",
+          "Lenient: a rejected run is scored on its valid, first-occurrence paths only (no new model calls); a rejected run without usable paths scores 0.", "",
+          "| Condition | Strict (rejected = 0) | Lenient | Mean paths dropped in rejected runs |", "|---|---|---|---|"]
+    lenient_task = {c: {} for c in CONDITIONS}
+    dropped_all = {c: [] for c in CONDITIONS}
+    for c in CONDITIONS:
+        for t in tasks:
+            vals = []
+            for _, runs, _ in repeats:
+                art = runs.get((t, c))
+                if not art:
+                    continue
+                row = lenient_score_run(art)
+                vals.append(float(row["f1"]) if row else 0.0)
+                if row and row["lenient_applied"]:
+                    dropped_all[c].append(row["dropped"])
+            if vals:
+                lenient_task[c][t] = mean(vals)
+        z, ln = list(task_f1_zero[c].values()), list(lenient_task[c].values())
+        L.append(f"| {SHORT[c]} | {fmt(mean(z))} | {fmt(mean(ln))} | {fmt(mean(dropped_all[c]), 1)} |")
+        N[f"lenF{SHORT[c]}"] = fmt(mean(ln))
+    L.append("")
+    MARKS["t13"] = (MARKS["t13"], len(L))
+    order_strict = sorted(CONDITIONS, key=lambda c: -mean(task_f1_zero[c].values()))
+    order_len = sorted(CONDITIONS, key=lambda c: -mean(lenient_task[c].values()))
+    N["lenSameOrder"] = "the same" if order_strict == order_len else "a different"
+    N["lenOrder"] = " > ".join(SHORT[c] for c in order_len)
+
+
+    # ---------- T14: rank of the first changed file (MRR) and strata ----------
+    MARKS["t14"] = len(L)
+    task_mrr = {}
+    L += ["## Table 14. Mean reciprocal rank of the first changed file (valid runs) and F1 by number of changed paths", "",
+          "| Condition | Valid runs | MRR (valid) | MRR (all runs, lenient) | No hit (valid) | F1: 2 paths | F1: 3-5 paths | F1: 6-12 paths |", "|---|---|---|---|---|---|---|---|"]
+    strata = [("2", lambda n: n == 2), ("3-5", lambda n: 3 <= n <= 5), ("6-12", lambda n: n >= 6)]
+    for c in CONDITIONS:
+        rr, rr_all, nohit, nvalid = [], [], 0, 0
+        per_task_rr = defaultdict(list)
+        for _, runs, _ in repeats:
+            for t in tasks:
+                art = runs.get((t, c))
+                if not art:
+                    continue
+                run_ = art["model_run"]
+                if run_["status"] == "ok":
+                    lp = [x["path"] for x in run_.get("predictions") or []][:10]
+                else:
+                    lp = [x["path"] for x in (run_.get("path_diagnostics") or {}).get("paths", []) if x.get("valid")][:10]
+                rks = [lp.index(g) + 1 for g in gold[t] if g in lp]
+                rr_all.append(1 / min(rks) if rks else 0.0)
+                per_task_rr[t].append(rr_all[-1])
+                if run_["status"] != "ok":
+                    continue
+                nvalid += 1
+                pr = ranked(art)[:10]
+                ranks = [pr.index(g) + 1 for g in gold[t] if g in pr]
+                if ranks:
+                    rr.append(1 / min(ranks))
+                else:
+                    rr.append(0.0)
+                    nohit += 1
+        cells = []
+        for _, f in strata:
+            v = [task_f1_zero[c][t] for t in tasks if t in task_f1_zero[c] and f(len(gold[t]))]
+            cells.append(f"{fmt(mean(v))} (n={len(v)})")
+        L.append(f"| {SHORT[c]} | {nvalid} | {fmt(mean(rr))} | {fmt(mean(rr_all))} | {nohit} | " + " | ".join(cells) + " |")
+        N[f"mrrAll{SHORT[c]}"] = fmt(mean(rr_all))
+        task_mrr[c] = {t: mean(v) for t, v in per_task_rr.items()}
+        N[f"mrr{SHORT[c]}"] = fmt(mean(rr))
+        N[f"nohit{SHORT[c]}"] = nohit
+        N[f"nvalid{SHORT[c]}"] = nvalid
+    L.append("")
+    MARKS["t14"] = (MARKS["t14"], len(L))
+
+    MARKS["t15"] = len(L)
+    L += ["## Table 15. Task-level MRR (lenient, all runs) against C0 (exploratory, added after seeing the F1 results)", "",
+          "| Comparison | n | Mean ΔMRR | 95% CI | dz | p | better/tie/worse |", "|---|---|---|---|---|---|---|"]
+    for c in CONDITIONS[1:]:
+        common = [t for t in tasks if t in task_mrr[c] and t in task_mrr["C0_CAND"]]
+        d = np.array([task_mrr[c][t] - task_mrr["C0_CAND"][t] for t in common])
+        lo, hi = boot_ci(d)
+        dz = d.mean() / d.std(ddof=1) if len(d) > 1 and d.std(ddof=1) > 0 else float("nan")
+        nz = d[d != 0]
+        pv = stats.wilcoxon(nz).pvalue if len(nz) >= 1 else float("nan")
+        L.append(f"| {SHORT[c]} vs C0 | {len(d)} | {d.mean():+.3f} | [{lo:+.3f}, {hi:+.3f}] | {fmt(dz, 2)} | {fmt(pv)} | "
+                 f"{int((d > 0).sum())}/{int((d == 0).sum())}/{int((d < 0).sum())} |")
+        N[f"mrrD{SHORT[c]}"] = f"{d.mean():+.3f}"
+        N[f"mrrP{SHORT[c]}"] = fmt(pv)
+    L.append("")
+    MARKS["t15"] = (MARKS["t15"], len(L))
+
+
+    # ---------- T16: consistency of the experimental environment ----------
+    MARKS["t16"] = len(L)
+    envs = defaultdict(int)
+    digests = defaultdict(int)
+    for _, runs, _ in repeats:
+        for art in runs.values():
+            e = art.get("run_meta", {}).get("environment", {})
+            envs[(e.get("ollama_version"), e.get("python_version"), e.get("platform"))] += 1
+            digests[art["model_run"].get("model_digest", "")[:12]] += 1
+    L += ["## Table 16. Environment and model digest over all runs", "", "| Ollama | Python | Platform | Runs |", "|---|---|---|---|"]
+    for (ol, py, pl), n in sorted(envs.items(), key=lambda kv: -kv[1]):
+        L.append(f"| {ol} | {py} | {pl} | {n} |")
+    L += ["", "Model digests: " + ", ".join(f"{d} ({n} runs)" for d, n in digests.items()), ""]
+    MARKS["t16"] = (MARKS["t16"], len(L))
+    N["envKinds"] = len(envs)
+    N["digestKinds"] = len(digests)
+    # prompt-hash identity across repeats
+    same = total = 0
+    for t in tasks:
+        for c in CONDITIONS:
+            hs = [runs[(t, c)]["model_run"]["prompt_sha256"] for _, runs, _ in repeats if (t, c) in runs]
+            if len(hs) > 1:
+                total += 1
+                same += len(set(hs)) == 1
+    L += [f"Prompt hash identical across all repeats in {same} of {total} cells.", ""]
+    N["hashSame"] = same
+    N["hashTotal"] = total
+
+
+    # ---------- T17: repeat pairs, split by Ollama version ----------
+    MARKS["t17"] = len(L)
+    L += ["## Table 17. Repeat pairs: same Ollama version or not", "",
+          "| Pair | Ollama versions (first / second) | Cells | Identical lists | Mean abs ΔF1 |", "|---|---|---|---|---|"]
+
+    def vers(runs):
+        return sorted({a.get("run_meta", {}).get("environment", {}).get("ollama_version", "?") for a in runs.values()})
+
+    same_ver_cells = same_ver_ident = 0
+    diff_ver_cells = diff_ver_ident = 0
+    for (a, ra, _), (b, rb, _) in itertools.combinations(repeats, 2):
+        va, vb = vers(ra), vers(rb)
+        n = ident = 0
+        ds = []
+        for t in tasks:
+            for c in CONDITIONS:
+                if (t, c) in ra and (t, c) in rb:
+                    n += 1
+                    ident += ranked(ra[(t, c)]) == ranked(rb[(t, c)])
+                    x, y = cell.get((a, t, c)), cell.get((b, t, c))
+                    if x and y and x["valid"] and y["valid"]:
+                        ds.append(abs(float(x["f1"]) - float(y["f1"])))
+        L.append(f"| {a} vs {b} | {'/'.join(va)} vs {'/'.join(vb)} | {n} | {ident} | {fmt(mean(ds))} |")
+        if len(va) == 1 and va == vb:
+            same_ver_cells += n
+            same_ver_ident += ident
+        else:
+            diff_ver_cells += n
+            diff_ver_ident += ident
+    L += ["", f"Same-version pairs: {same_ver_ident}/{same_ver_cells} identical lists. Mixed-version pairs: {diff_ver_ident}/{diff_ver_cells}.", ""]
+    MARKS["t17"] = (MARKS["t17"], len(L))
+    N["sameVerCells"] = same_ver_cells
+    N["sameVerIdent"] = same_ver_ident
+    N["diffVerCells"] = diff_ver_cells
+    N["diffVerIdent"] = diff_ver_ident
+
     for name, (a, b) in MARKS.items():
         tabs = md_tables(L[a:b])
         for i, trows in enumerate(tabs):
@@ -576,6 +738,31 @@ def main():
     ax.set_ylabel("F1 of one task-condition cell")
     fig.tight_layout()
     fig.savefig(out / "fig_repeat.pdf")
+    plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(3.4, 2.2))
+    for i, c in enumerate(CONDITIONS):
+        z = list(task_f1_zero[c].values())
+        x = float(N[f"in{SHORT[c]}"].replace(",", ""))
+        ax.errorbar(x, mean(z), yerr=sd(z) / np.sqrt(len(z)), fmt="o", color="#1f3a5f", capsize=3)
+        ax.annotate(SHORT[c], (x, mean(z)), textcoords="offset points", xytext=(5, 5), fontsize=7)
+    ax.set_xlabel("Mean input tokens per run")
+    ax.set_ylabel("Task F1 (rejected = 0)")
+    ax.set_ylim(bottom=0)
+    fig.tight_layout()
+    fig.savefig(out / "fig_tradeoff.pdf")
+    plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(3.4, 2.2))
+    for i, c in enumerate(CONDITIONS):
+        v = list(task_mrr[c].values())
+        ax.scatter(i + rng.uniform(-0.12, 0.12, len(v)), v, s=7, color="#9aa5b1", zorder=2)
+        ax.errorbar(i, mean(v), yerr=sd(v) / np.sqrt(len(v)), fmt="o", color="#1f3a5f", capsize=3, zorder=3)
+    ax.set_xticks(xs, [SHORT[c] for c in CONDITIONS])
+    ax.set_ylabel("Task MRR of first changed file")
+    ax.set_ylim(-0.02, 1.05)
+    fig.tight_layout()
+    fig.savefig(out / "fig_mrr.pdf")
     plt.close(fig)
     print(f"wrote {out} ({len(rows)} runs, {len(tasks)} tasks, {len(names)} repeats)")
 
