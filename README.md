@@ -1,3 +1,11 @@
+# Final submission: ENGR 5570G, Group 6
+
+**Repository-Aware LLMs for Change Impact Analysis.** This repository is the final reproducibility package for the report (tag `final-submission`). It holds 23 tasks (Apache Ivy and Apache Commons Compress), 288 model runs and the final analysis in `results/final/`.
+
+To reproduce the report's tables, figures and numbers, go to the section [Final submission: how to reproduce the report](#final-submission-how-to-reproduce-the-report) near the end of this file. The Milestone 2, 3 and 4 sections below are kept unchanged as the project history and describe the state at those milestones.
+
+---
+
 # Milestone 4: final direction, validation and reproducibility
 
 **Project track: Applied.** Question: how does the amount and type of repository context given to one fixed local model (Qwen2.5-Coder 7B) change file-level change impact prediction? Milestone 3 results are frozen and unchanged (commit `9384ae1`).
